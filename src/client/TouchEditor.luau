@@ -1,3 +1,4 @@
+local Modes=require(game:GetService("ReplicatedStorage").UmbralShared.Modes)
 local Layout = require(script.Parent.TouchLayout)
 local Editor = {}
 function Editor.create(playerGui, onSave, onClose)
@@ -36,14 +37,19 @@ function Editor.create(playerGui, onSave, onClose)
         TextSize=13,Font=Enum.Font.GothamBold,BackgroundColor3=Color3.fromRGB(44,65,78),TextColor3=Color3.new(1,1,1)})
     local view={gui=gui, ghosts={}, controls={save=save,cancel=cancel,reset=reset,smaller=smaller,larger=larger,faint=faint,solid=solid}}
     local draft, selected, opened = nil, "1", false
+    local modeId="numbers"
     local function dimensions() return area.AbsoluteSize.X, area.AbsoluteSize.Y end
-    local function title(id) return if id=="erase" then "BOR" elseif id=="clear" then "×" elseif id=="menu" then "MENÚ" elseif id=="joystick" then "JOYSTICK" elseif id=="jump" then "SALTO" else id end
+    local function title(id)
+        if #id==1 then local token=Modes.keyToken(modeId,id);return if token then Modes.displayToken(modeId,token)else id end
+        return if id=="erase" then "BOR" elseif id=="clear" then "×" elseif id=="menu" then "MENÚ" elseif id=="joystick" then "JOYSTICK" elseif id=="jump" then "SALTO" else id end
     local function draw()
         if not draft then return end
         local w,h=dimensions()
         for id, b in view.ghosts do
             local x,y,bw,bh=Layout.rect(draft,id,w,h)
             b.Position=UDim2.fromOffset(x,y);b.Size=UDim2.fromOffset(bw,bh)
+            b.Visible=#id~=1 or Modes.keyToken(modeId,id)~=nil
+            b.Text=title(id)
             b.BackgroundTransparency=draft.opacity
             b.UIStroke.Color=if selected==id then Color3.fromRGB(255,194,86) else Color3.fromRGB(135,195,208)
             b.UIStroke.Thickness=if selected==id then 3 else 1
@@ -67,6 +73,11 @@ function Editor.create(playerGui, onSave, onClose)
         view.ghosts[id]=b
     end
     local function close() opened=false;gui.Enabled=false;onClose() end
+    function view.setMode(id)
+        local nextId=Modes.get(id).id
+        if modeId~=nextId then selected="1" end
+        modeId=nextId
+    end
     function view.open(profile) draft=Layout.copy(profile);opened=true;gui.Enabled=true;panel.Visible=true;reopen.Visible=false;draw() end
     function view.isOpen() return opened end
     function view.closeSilently() opened=false;gui.Enabled=false end
@@ -74,9 +85,9 @@ function Editor.create(playerGui, onSave, onClose)
     larger.Activated:Connect(function() draft.controls[selected].scale=math.min(1.8,draft.controls[selected].scale+.1);draw() end)
     faint.Activated:Connect(function() draft.opacity=math.min(.95,draft.opacity+.05);draw() end)
     solid.Activated:Connect(function() draft.opacity=math.max(.3,draft.opacity-.05);draw() end)
-    reset.Activated:Connect(function() local w,h=dimensions();draft=Layout.defaults(w,h);draw();status.Text="Diseño original restaurado. Pulsa Guardar para aplicarlo." end)
+    reset.Activated:Connect(function() local w,h=dimensions();draft=Layout.defaults(w,h,modeId=="symbols");draw();status.Text="Diseño original restaurado. Pulsa Guardar para aplicarlo." end)
     save.Activated:Connect(function()
-        local w,h=dimensions();local a,b=Layout.overlap(draft,w,h)
+        local w,h=dimensions();local a,b=Layout.overlap(draft,w,h,Modes.controlIds(modeId))
         if a then status.Text="Separa "..title(a).." y "..title(b).." antes de guardar.";return end
         onSave(Layout.copy(draft));close()
     end)

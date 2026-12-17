@@ -1,9 +1,13 @@
 --!strict
 local InputBuffer = {}
-export type Buffer = { value: string, lastInput: number, timeout: number }
+export type Buffer = { value: string, lastInput: number, timeout: number, length: number }
 
-function InputBuffer.new(timeout: number): Buffer
-    return { value = "", lastInput = 0, timeout = timeout }
+function InputBuffer.new(timeout: number, length: number?): Buffer
+    return { value = "", lastInput = 0, timeout = timeout, length=length or 4 }
+end
+
+function InputBuffer.configure(self: Buffer, length: number)
+    if self.length~=length then self.value="";self.length=length end
 end
 
 function InputBuffer.clear(self: Buffer)
@@ -20,7 +24,7 @@ function InputBuffer.push(self: Buffer, digit: string, now: number): (string, st
     InputBuffer.expire(self, now)
     local value = self.value .. digit
     self.lastInput = now
-    if #value == 4 then
+    if #value == self.length then
         InputBuffer.clear(self)
         return value, value
     end

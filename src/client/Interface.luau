@@ -4,6 +4,7 @@ local Lobby = require(script.Parent.Lobby)
 local TouchControls = require(script.Parent.TouchControls)
 local MapSelection = require(script.Parent.MapSelection)
 local Maps = require(game:GetService("ReplicatedStorage").UmbralShared.Maps)
+local Modes = require(game:GetService("ReplicatedStorage").UmbralShared.Modes)
 
 local ink = Color3.fromRGB(235, 242, 243)
 local muted = Color3.fromRGB(153, 176, 188)
@@ -203,7 +204,7 @@ function Interface.create(playerGui)
     local closeButton = button(modal, "Volver", 32, 376, 476, gold, dark)
 
     local view = {
-        gui = gui, play = playButton, how = howButton, settings = settingsButton,
+        gui = gui, play = playButton, how = howButton, settings = settingsButton, modeSelector=lobby.modeSelector,
         close = closeButton, controls = settingsButtons, modal = nil, reduced = false,
         touch = TouchControls.create(playerGui), isTouch = false,
     }
@@ -315,9 +316,27 @@ function Interface.create(playerGui)
         settingsButtons.motion.Text = if view.isTouch then (if reduce then "Animación: no" else "Animación: sí") else (if reduce then "Movimiento reducido  ·  Activado" else "Movimiento reducido  ·  Desactivado")
     end
 
+    function view.mode(id)
+        view.entryMode=Modes.get(id).id
+        local mode=Modes.get(id)
+        lobby.mode(id)
+        samplePlate.Text=Modes.displayCode(id,mode.example)
+        view.touch.mode(id)
+        for i,cell in slots do
+            cell.Parent.Visible=i<=mode.length
+            cell.Parent.Position=UDim2.fromOffset((if mode.length==3 then 53 else 25)+(i-1)*56,12)
+        end
+        if id=="symbols"then
+            instructions.Text="Lee tres símbolos. En PC usa 1–5: !=1, @=2, #=3, $=4, %=5. En teléfono toca los símbolos. Puedes escribir desde cobertura."
+        else
+            instructions.Text=if view.isTouch then "Joystick para moverte; desliza para mirar. Lee la placa de frente y escribe desde cobertura. El código cambia al eliminar o reaparecer."
+                else "WASD y ratón. Lee la placa de frente y escribe desde cobertura. El código cambia al eliminar o reaparecer."
+        end
+    end
+
     function view.practice(digits, message)
         local cells = {}
-        for i = 1, 4 do cells[i] = if i <= #digits then digits:sub(i, i) else "·" end
+        for i = 1, Modes.get(view.entryMode).length do cells[i] = if i <= #digits then Modes.displayToken(view.entryMode,digits:sub(i, i)) else "·" end
         demoDigits.Text = table.concat(cells, " ")
         demoNote.Text = message or "Escribe el código para probar el ataque"
     end
@@ -325,7 +344,7 @@ function Interface.create(playerGui)
     function view.digits(value)
         for i, cell in slots do
             local digit = value:sub(i, i)
-            cell.Text = if digit ~= "" then digit else "·"
+            cell.Text = if digit ~= "" then Modes.displayToken(view.entryMode,digit) else "·"
             cell.TextColor3 = if digit == "" then muted else gold
             slotBorders[i].Color = if i == #value + 1 then gold else muted
             slotBorders[i].Transparency = if i == #value + 1 then .18 else .72
@@ -350,6 +369,8 @@ function Interface.create(playerGui)
     function view.state(state, userId, supported)
         local playing = state.phase == "playing" and state.participating
         local alive = playing and state.status == "alive"
+        view.mode(if playing and view.modal~="how" then state.modeId else state.selectedMode or state.modeId)
+        lobby.modeSelector.state(state)
         hud.Visible = alive
         crosshair.Visible = alive
         view.lobbyVisible=not playing and state.phase ~= "results" and not (state.phase == "voting" and state.ready)
@@ -407,6 +428,11 @@ function Interface.create(playerGui)
         else
             queueStatus.Text = string.format("%d jugadores en cola · Se necesitan 2 para empezar", state.readyCount)
         end
+        if view.isTouch then
+            queueStatus.Text=if state.phase=="countdown"then "Empieza en "..math.max(0,math.ceil(state.deadline-now)).." s"
+                elseif state.phase=="playing"then"En cola para la siguiente ronda"
+                elseif state.phase=="voting"then"Elige mapa y modo"else "Listos: "..state.readyCount.." / 2"
+        end
         scoreLabels[2].Text = formatTime(state.deadline - now)
         local remaining = state.respawnAt - now
         deathHeading.Text = if state.status == "spawning" then "PREPARANDO APARICIÓN" else "REAPARECES EN"
@@ -415,7 +441,7 @@ function Interface.create(playerGui)
         nextRound.Text = "Regreso al vestíbulo en " .. tostring(math.max(0, math.ceil(state.deadline - now))) .. " s"
         local protected = now < state.protectedUntil
         status.Text = if protected then string.format("PROTECCIÓN  %.1f s", math.max(0, state.protectedUntil - now))
-            else "ESCRIBE LOS 4 DÍGITOS"
+            else (if view.entryMode=="symbols"then"3 SÍMBOLOS · TECLAS 1–5"else"ESCRIBE LOS 4 DÍGITOS")
         status.TextColor3 = if protected then mint else muted
     end
 

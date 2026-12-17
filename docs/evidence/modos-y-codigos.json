@@ -1,0 +1,269 @@
+{
+  "pureTests": 89,
+  "compiledLuauFiles": 65,
+  "staticPureModules": 7,
+  "productionScripts": 20,
+  "qaIncluded": false,
+  "buildSha256": "6a22223099573cc31be67281081680b06a39624a63fa46c691344434fa6934e9",
+  "settings": {
+    "roundSeconds": 120,
+    "minPlayers": 2,
+    "maxPlayers": 8,
+    "symbols": [
+      "!",
+      "@",
+      "#",
+      "$",
+      "%"
+    ],
+    "symbolLength": 3,
+    "numberLength": 4
+  },
+  "a06Modes": {
+    "safe": "706, 281",
+    "virtualPointer": true,
+    "checks": [
+      "symbol preference reaches server and updates selector",
+      "five symbols, three-token practice, erase and no OS keyboard",
+      "editor follows the selected lobby mode",
+      "return to numbers restores four-digit entry and all buttons"
+    ],
+    "viewport": "706, 339",
+    "human": false,
+    "device": "samsung_galaxy_a06",
+    "physicalMultitouch": false
+  },
+  "a06NumericRegression": {
+    "preferred": "Enum.PreferredInput.Touch",
+    "device": "samsung_galaxy_a06",
+    "virtualPointer": true,
+    "checks": [
+      "touch menu has active Play and 44px targets",
+      "12 pad buttons, erase, clear, leading zero, correct and wrong code through InputBindings",
+      "touch settings and Back remain tappable; combat pad hidden",
+      "production ready/unready through menu buttons",
+      "compact vote has two 44px vote buttons and reachable leave"
+    ],
+    "viewport": "704, 337",
+    "human": false,
+    "safeSize": "704, 279",
+    "physicalMultitouch": false
+  },
+  "pcNumericRegression": {
+    "layouts": [
+      {
+        "height": 720,
+        "width": 1280,
+        "texts": 31
+      }
+    ],
+    "backspaceInjected": true,
+    "human": false,
+    "checks": [
+      "desktop 720p: bounds, text, How, Settings, Back",
+      "ready and leave queue through production buttons",
+      "practice wrong and correct codes through VirtualInput",
+      "Backspace erases a practice digit",
+      "options, reduced motion, M, session persistence, unlocked lobby mouse",
+      "text focus disables and restores combat bindings"
+    ]
+  },
+  "pcSymbols": {
+    "mainRowBlockedByVirtualInput": [
+      "One"
+    ],
+    "checks": [
+      "mode preference acknowledged",
+      "numeric keypad maps symbols without Shift",
+      "Backspace removes a symbol",
+      "third symbol completes practice",
+      "no text focus or OS keyboard"
+    ],
+    "viewport": "1280, 720",
+    "human": false,
+    "virtualKeyboard": true
+  },
+  "plateEngine": {
+    "productionConstructorAndRender": true,
+    "checks": [
+      "forehead angle 180 readable=true",
+      "forehead angle 140 readable=true",
+      "forehead angle 220 readable=true",
+      "forehead angle 115 readable=false",
+      "forehead angle 245 readable=false",
+      "forehead angle 90 readable=false",
+      "forehead angle 270 readable=false",
+      "forehead angle 0 readable=false",
+      "symbols are decoded on the real forehead surface",
+      "opaque cover hides remembered forehead board",
+      "returning to view restores the same code",
+      "target character replacement never shows old code",
+      "a new code revision hides an old code without changing life",
+      "round/map transition hides old plate",
+      "out of range does not render",
+      "server discovers only front-facing, unobstructed forehead codes",
+      "stale add/remove packets cannot replace a renewed code"
+    ],
+    "viewport": "1280, 720",
+    "human": false,
+    "realRaycasts": true,
+    "simulatedPlayers": true
+  },
+  "singleClientLiveRounds": {
+    "ok": true,
+    "checks": [
+      "real round begins in the voted symbol mode",
+      "third on-screen symbol reaches real server and receives feedback",
+      "death and respawn renew life/code revision in the actual symbol round",
+      "map vote accepts a new mode and next real round restores numeric controls"
+    ],
+    "finalMap": "puerto",
+    "done": true,
+    "actualClients": 1,
+    "finalMode": "numbers",
+    "finalRound": 2,
+    "human": false,
+    "qaRoundSeconds": 14,
+    "states": [
+      {
+        "phase": "waiting",
+        "mode": "numbers",
+        "round": 0,
+        "life": 0
+      },
+      {
+        "phase": "waiting",
+        "mode": "numbers",
+        "round": 0,
+        "life": 0
+      },
+      {
+        "phase": "countdown",
+        "mode": "numbers",
+        "round": 0,
+        "life": 0
+      },
+      {
+        "phase": "playing",
+        "mode": "symbols",
+        "round": 1,
+        "life": 0
+      },
+      {
+        "phase": "playing",
+        "mode": "symbols",
+        "round": 1,
+        "life": 1
+      },
+      {
+        "phase": "playing",
+        "mode": "symbols",
+        "round": 1,
+        "life": 1
+      },
+      {
+        "phase": "playing",
+        "mode": "symbols",
+        "round": 1,
+        "life": 1
+      },
+      {
+        "phase": "playing",
+        "mode": "symbols",
+        "round": 1,
+        "life": 2
+      },
+      {
+        "phase": "results",
+        "mode": "symbols",
+        "round": 1,
+        "life": 2
+      },
+      {
+        "phase": "voting",
+        "mode": "symbols",
+        "round": 1,
+        "life": 2
+      },
+      {
+        "phase": "voting",
+        "mode": "symbols",
+        "round": 1,
+        "life": 2
+      },
+      {
+        "phase": "voting",
+        "mode": "symbols",
+        "round": 1,
+        "life": 2
+      },
+      {
+        "phase": "waiting",
+        "mode": "symbols",
+        "round": 1,
+        "life": 2
+      },
+      {
+        "phase": "countdown",
+        "mode": "symbols",
+        "round": 1,
+        "life": 2
+      },
+      {
+        "phase": "playing",
+        "mode": "numbers",
+        "round": 2,
+        "life": 2
+      },
+      {
+        "phase": "playing",
+        "mode": "numbers",
+        "round": 2,
+        "life": 3
+      }
+    ]
+  },
+  "singleClientServerProbe": {
+    "draws": [
+      {
+        "capacity": 125,
+        "length": 3,
+        "code": "DBB"
+      },
+      {
+        "capacity": 125,
+        "length": 3,
+        "code": "ACB"
+      },
+      {
+        "capacity": 10000,
+        "length": 4,
+        "code": "3760"
+      }
+    ],
+    "submits": [
+      {
+        "length": 3,
+        "round": 1,
+        "life": 1
+      }
+    ],
+    "forcedDeath": true
+  },
+  "temporaryConfigRestored": true,
+  "deviceRestored": {
+    "device": "default",
+    "edit": "Enum.QualityLevel.Level10",
+    "play": "Enum.QualityLevel.Level10",
+    "saved": "Enum.SavedQualitySetting.QualityLevel5",
+    "qaScript": false
+  },
+  "twoClientThisChange": false,
+  "humanTest": false,
+  "notes": [
+    "Single-client real round cycle used QA-only MinPlayers=1 and 14-second rounds; production is MinPlayers=2 and 120 seconds.",
+    "No opponent elimination was executed with real clients; production kill callbacks were exercised with simulated roster/transport.",
+    "Eight live codes across 1000 renewals is a pure allocator test, not eight Studio clients.",
+    "VirtualInput blocked main-row One as a CoreGUI action; the numeric keypad fallback passed. Physical keys/touch remain pending."
+  ]
+}

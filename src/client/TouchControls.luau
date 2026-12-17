@@ -1,3 +1,4 @@
+local Modes=require(game:GetService("ReplicatedStorage").UmbralShared.Modes)
 -- Number controls and layout adapter; joystick and jump remain Roblox controls.
 local Layout = require(script.Parent.TouchLayout)
 local Editor = require(script.Parent.TouchEditor)
@@ -52,6 +53,8 @@ function TouchControls.create(playerGui)
     local view = {gui = gui, pad = pad, digits = digits, erase = erase, clear = clear, settings = settings, lookZone=lookZone}
     local profile, practiceMode, nativeVisible = nil, false, false
     local previousWidth, previousHeight
+    local modeId="numbers"
+    local profiles={}
     local controls={erase=erase,clear=clear,menu=settings}
     for id, b in digits do controls[id]=b end
     local function safeGui() return playerGui:FindFirstChild("Umbral4") or gui end
@@ -65,23 +68,28 @@ function TouchControls.create(playerGui)
         local w,h=dimensions();if w<100 or h<100 then return end
         if not profile then
             if not gui.Enabled then return end
-            profile=Layout.defaults(w,h)
+            profile=Layout.defaults(w,h,modeId=="symbols")
         end
-        if previousWidth and (w~=previousWidth or h~=previousHeight) and Layout.overlap(profile,w,h) then
+        if previousWidth and (w~=previousWidth or h~=previousHeight) and Layout.overlap(profile,w,h,Modes.controlIds(modeId)) then
             local opacity=profile.opacity
-            profile=Layout.defaults(w,h);profile.opacity=opacity
+            profile=Layout.defaults(w,h,modeId=="symbols");profile.opacity=opacity
         end
         previousWidth,previousHeight=w,h
         local active=profile
         if practiceMode then
-            active=Layout.defaults(w,h)
+            active=Layout.defaults(w,h,modeId=="symbols")
             for index,id in {"1","2","3","4","5","6","7","8","9","erase","0","clear"}do
-                Layout.place(active,id,w-184+(index-1)%3*61,math.max(8,h-206)+math.floor((index-1)/3)*51,w,h)
+                Layout.place(active,id,w-184+(index-1)%3*61,math.max(8,h-(if modeId=="symbols"then 155 else 206))+math.floor((index-1)/3)*51,w,h)
             end
         end
         for id,b in controls do
             local x,y,bw,bh=Layout.rect(active,id,w,h)
             b.Position=UDim2.fromOffset(x,y);b.Size=UDim2.fromOffset(bw,bh)
+            if #id==1 then
+                local token=Modes.keyToken(modeId,id)
+                b.Visible=token~=nil
+                b.Text=if token then Modes.displayToken(modeId,token)else""
+            end
             b.BackgroundTransparency=profile.opacity
             if #id==1 then b.TextSize=math.clamp(28*active.controls[id].scale,24,44) end
         end
@@ -105,8 +113,21 @@ function TouchControls.create(playerGui)
     view.editor=Editor.create(playerGui,function(nextProfile)profile=nextProfile;arrange()end,function()
         if view.onEditClosed then view.onEditClosed()end
     end)
+    function view.mode(id)
+        local nextId=Modes.get(id).id
+        if nextId~=modeId then
+            if profile then profiles[modeId]=profile end
+            modeId=nextId;profile=profiles[modeId];previousWidth,previousHeight=-1,-1
+        end
+        view.editor.setMode(modeId)
+        for key,b in digits do
+            local token=Modes.keyToken(modeId,key)
+            b.Visible=token~=nil;b.Text=if token then Modes.displayToken(modeId,token)else""
+        end
+        arrange()
+    end
     function view.openEditor()
-        if not profile then local w,h=dimensions();profile=Layout.defaults(w,h)end
+        if not profile then local w,h=dimensions();profile=Layout.defaults(w,h,modeId=="symbols")end
         view.editor.open(profile);arrange()
     end
     function view.getProfile() return profile and Layout.copy(profile)end

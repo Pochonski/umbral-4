@@ -8,6 +8,7 @@ local StarterGui = game:GetService("StarterGui")
 
 local shared = ReplicatedStorage:WaitForChild("UmbralShared")
 local Config = require(shared.Config)
+local Modes = require(shared.Modes)
 local Geometry = require(shared.Geometry)
 local Interface = require(script.Parent.Interface)
 local Maps = require(shared.Maps)
@@ -112,6 +113,7 @@ local function openModal(name)
     view.editing(false)
     clearInput()
     view.showModal(name)
+    view.mode(if name=="how" or state.phase~="playing" or not state.participating then state.selectedMode or state.modeId else state.modeId)
     refreshCamera()
 end
 
@@ -120,7 +122,7 @@ local function clearPlates()
     table.clear(plates)
 end
 
-local function addPlate(code)
+local function addPlate(code, modeId)
     local plate = Instance.new("Part")
     plate.Name = "Placa"
     plate.Size = Vector3.new(Config.PlateWidth, Config.PlateHeight, Config.PlateThickness)
@@ -143,7 +145,7 @@ local function addPlate(code)
     gui.Parent = plate
 
     local label = Instance.new("TextLabel")
-    label.Text = code
+    label.Text = Modes.displayCode(modeId,code)
     label.Name = "Código"
     label.Size = UDim2.fromScale(.88, .74)
     label.Position = UDim2.fromScale(.06, .13)
@@ -176,10 +178,12 @@ local function applyPlates(updates, reset)
     for _, update in updates do
         local existing = plates[update.userId]
         if update.code then
+            if existing and (update.lifeId<existing.lifeId or (update.lifeId==existing.lifeId
+                and (update.codeRevision or 0)<existing.codeRevision)) then continue end
             if existing then existing.part:Destroy() end
-            local part, gui = addPlate(update.code)
-            plates[update.userId] = {part = part, gui = gui, lifeId = update.lifeId}
-        elseif existing and existing.lifeId == update.lifeId then
+            local part, gui = addPlate(update.code,state.modeId)
+            plates[update.userId] = {part = part, gui = gui, lifeId = update.lifeId, codeRevision=update.codeRevision or 0}
+        elseif existing and existing.lifeId == update.lifeId and existing.codeRevision==(update.codeRevision or 0) then
             existing.part:Destroy()
             plates[update.userId] = nil
         end
@@ -196,7 +200,7 @@ local function onState(nextState)
             break
         end
     end
-    if state.mapRevision ~= nextState.mapRevision or state.roundId ~= nextState.roundId or state.lifeId ~= nextState.lifeId
+    if state.modeId ~= nextState.modeId or state.mapRevision ~= nextState.mapRevision or state.roundId ~= nextState.roundId or state.lifeId ~= nextState.lifeId
         or state.phase ~= nextState.phase or state.status ~= nextState.status then
         clearInput()
         clearPlates()
@@ -253,6 +257,14 @@ for _, card in view.vote.cards do
 end
 view.vote.leave.Activated:Connect(function() network.Request:FireServer("ready", false) end)
 
+for _,selector in {view.modeSelector,view.vote.modeSelector} do
+    for id,button in selector.buttons do
+        button.Activated:Connect(function()
+            if not state.participating then network.Request:FireServer("mode",id)end
+        end)
+    end
+end
+
 local function applyOptions()
     UserInputService.MouseDeltaSensitivity = sensitivity
     view.options(if isTouch() then touchCamera.sensitivity else sensitivity, volume, reduced)
@@ -299,10 +311,14 @@ local function enterValue(digit)
     local practice = view.modal == "how"
     if not practice and (view.modal or state.phase ~= "playing" or not state.participating
         or state.status ~= "alive" or workspace:GetServerTimeNow() < state.protectedUntil) then return end
+    local inputMode=if practice then state.selectedMode or state.modeId else state.modeId
+    InputBuffer.configure(inputBuffer,Modes.get(inputMode).length)
+    local token=if digit then Modes.keyToken(inputMode,digit)else nil
+    if digit and not token then return end
     local now = os.clock()
     local display, completed
     if digit then
-        display, completed = InputBuffer.push(inputBuffer, digit, now)
+        display, completed = InputBuffer.push(inputBuffer, token, now)
     else
         display = InputBuffer.erase(inputBuffer, now)
     end
@@ -311,7 +327,7 @@ local function enterValue(digit)
     if practice then
         local message
         if completed then
-            local correct = completed == "0917"
+            local correct = completed == Modes.get(inputMode).example
             message = if correct then "✓  Código correcto. Ya puedes jugar." else "Inténtalo otra vez."
             playSound(if correct then confirmed else miss, .53)
         end
@@ -376,7 +392,8 @@ local function renderPlates(camera)
             local character = playerTarget and playerTarget.Character
             local targetRoot = character and character:FindFirstChild("HumanoidRootPart")
             local targetHead = character and character:FindFirstChild("Head")
-            if targetRoot and targetHead and character:GetAttribute("UmbralLifeId") == plate.lifeId then
+            if targetRoot and targetHead and character:GetAttribute("UmbralLifeId") == plate.lifeId
+                and (character:GetAttribute("UmbralCodeRevision") or 0)==plate.codeRevision then
                 local target = Geometry.withPlate(Geometry.pose(targetRoot, targetHead), targetHead.Size.Y, targetHead.Size.Z)
                 local _, inFrame = camera:WorldToViewportPoint(target.plate.Position)
                 boardVisible = inFrame and Geometry.inView(observer, target, cover)

@@ -6,6 +6,8 @@ local TweenService = game:GetService("TweenService")
 local shared = ReplicatedStorage:WaitForChild("UmbralShared")
 local Config = require(shared.Config)
 local Rules = require(shared.Rules)
+local Modes = require(shared.Modes)
+local modeId = "numbers"
 local Geometry = require(shared.Geometry)
 local Arena = require(script.Parent.Arena)
 local Maps = require(shared.Maps)
@@ -64,9 +66,12 @@ local function active(record, now)
 end
 
 local function snapshot(record, ranking)
+    local choices={}
+    for _,r in roster do if r.ready then table.insert(choices,r.modeChoice)end end
     update:FireClient(record.player, "state", {
         phase = phase, roundId = roundId, deadline = deadline, goal = goal,
-        mapId = Arena.id, mapRevision = Arena.revision,
+        mapId = Arena.id, mapRevision = Arena.revision, modeId=modeId, selectedMode=record.modeChoice,
+        modeCounts=Modes.counts(choices),
         vote = if ballot then {id = ballot.id, options = ballot.options, counts = MapVote.counts(ballot),
             selected = ballot.votes[record.player.UserId]} else nil,
         ready = record.ready, readyCount = count("ready"), participating = record.participating,
@@ -82,7 +87,7 @@ local function revoke(target, resetObserver)
         if reveal then
             if reveal.learned then
                 update:FireClient(observer.player, "plates", roundId, observer.lifeId, {
-                    { userId = target.player.UserId, lifeId = reveal.lifeId },
+                    { userId = target.player.UserId, lifeId = reveal.lifeId, codeRevision=reveal.codeRevision },
                 })
             end
             observer.reveals[target.player.UserId] = nil
@@ -99,9 +104,20 @@ end
 local function cancelLife(record)
     if record.code then
         codeIndex[record.code] = nil
+        Rules.releaseCode(codePool,record.code)
         record.code = nil
     end
     revoke(record, true)
+end
+
+local function rotateCode(record)
+    -- Draw before releasing the old value, so a kill cannot keep the same code.
+    local nextCode=assert(Rules.drawCode(codePool,function(low,high)return random:NextInteger(low,high)end))
+    if record.code then codeIndex[record.code]=nil;Rules.releaseCode(codePool,record.code)end
+    revoke(record,false)
+    record.code=nextCode;codeIndex[nextCode]=record
+    record.codeRevision=(record.codeRevision or 0)+1
+    if record.character then record.character:SetAttribute("UmbralCodeRevision",record.codeRevision)end
 end
 
 local function finish(reason)
@@ -135,7 +151,7 @@ local function die(record, killer)
         score.kills += 1
         metrics.hit = (metrics.hit or 0) + 1
         update:FireClient(killer.player, "feedback", "hit", record.player.DisplayName, roundId, killer.lifeId)
-        if score.kills >= goal then finish("goal") end
+        if score.kills >= goal then finish("goal") else rotateCode(killer) end
     end
     if record.humanoid and record.humanoid.Health > 0 then
         record.humanoid.Health = 0
@@ -201,8 +217,7 @@ local function queueSpawn(record, inArena)
                 placeCharacter(record, character, humanoid, root, marker.CFrame)
                 record.lifeId += 1
                 character:SetAttribute("UmbralLifeId", record.lifeId)
-                record.code = assert(Rules.drawCode(codePool, function(low, high) return random:NextInteger(low, high) end))
-                codeIndex[record.code] = record
+                rotateCode(record)
                 record.status = "alive"
                 record.protectedUntil = time() + Config.ProtectionTime
                 local shield = Instance.new("Highlight")
@@ -243,7 +258,10 @@ local function begin(now)
     table.sort(candidates, function(a, b) return a.readyAt < b.readyAt end)
     local enrolled = math.min(#candidates, Config.MaxPlayers)
     roundId += 1
-    scores, codeIndex, codePool, winners, metrics = {}, {}, Rules.newCodePool(), {}, {}
+    local choices={}
+    for index=1,enrolled do table.insert(choices,candidates[index].modeChoice)end
+    modeId=Modes.choose(choices,function(low,high)return random:NextInteger(low,high)end)
+    scores, codeIndex, codePool, winners, metrics = {}, {}, Rules.newCodePool(Modes.capacity(modeId),function(n)return Modes.code(modeId,n)end), {}, {}
     phase, deadline, goal, endReason = "playing", now + Config.RoundDuration, Rules.goal(enrolled), ""
     for index = 1, enrolled do
         local record = candidates[index]
@@ -284,7 +302,7 @@ local function combatPose(record)
 end
 
 local function hasGrant(reveal, target, observer)
-    return Rules.knowsCode(reveal, roundId, observer.lifeId, target.lifeId)
+    return Rules.knowsCode(reveal, roundId, observer.lifeId, target.lifeId, target.codeRevision)
 end
 
 local poses = {}
@@ -312,10 +330,10 @@ local function sample(now)
                 rays += count
             end
             local observed, discovered = Rules.observeCode(reveal, roundId, observer.lifeId,
-                target.lifeId, visible, Config.RevealSamples)
+                target.lifeId, visible, Config.RevealSamples, target.codeRevision)
             observer.reveals[id] = observed
             if discovered then
-                table.insert(updates, { userId = id, lifeId = target.lifeId, code = target.code })
+                table.insert(updates, { userId = id, lifeId = target.lifeId, codeRevision=target.codeRevision, code = target.code })
             end
         end
         if #updates > 0 then
@@ -337,9 +355,9 @@ local function addPlayer(player)
     if roster[player] or player.Parent ~= Players then return end
     local now = time()
     local record = {
-        player = player, ready = false, participating = false,
+        player = player, ready = false, participating = false, modeChoice="numbers", codeRevision=0,
         lifeId = 0, status = "lobby", respawnAt = 0, protectedUntil = 0, killerName = "",
-        reveals = {}, spawnTicket = 0, retryAt = 0, lastSync = -math.huge, lastReady = -math.huge,
+        reveals = {}, spawnTicket = 0, retryAt = 0, lastSync = -math.huge, lastReady = -math.huge, lastMode=-math.huge,
         bucket = {tokens = Config.RequestBurst, updated = now},
         voteBucket = {tokens = 2, updated = now},
     }
@@ -374,13 +392,16 @@ request.OnServerEvent:Connect(function(player, kind, value, selection)
                 local targetPlayer = Players:GetPlayerByUserId(targetId)
                 local target = targetPlayer and roster[targetPlayer]
                 if active(target, now) and hasGrant(reveal, target, record) then
-                    table.insert(plates, {userId = targetId, lifeId = target.lifeId, code = target.code})
+                    table.insert(plates, {userId = targetId, lifeId = target.lifeId, codeRevision=target.codeRevision, code = target.code})
                 elseif reveal.learned then
                     record.reveals[targetId] = nil
                 end
             end
         end
         update:FireClient(player, "plates", roundId, record.lifeId, plates, true)
+    elseif kind=="mode" then
+        if record.participating or not Modes.valid(value) or now-record.lastMode<.24 then return end
+        record.lastMode=now;record.modeChoice=value;dirty=true
     elseif kind == "vote" then
         if phase ~= "voting" or now >= deadline or not record.ready or not ballot then return end
         if not Rules.consume(record.voteBucket, now, 2, 2) then return end
@@ -401,7 +422,7 @@ submit.OnServerEvent:Connect(function(player, requestRound, requestLife, code)
     if not attacker or phase ~= "playing" or now >= deadline then return end
     if not Rules.consume(attacker.bucket, now, Config.RequestRate, Config.RequestBurst) then
         metrics.limited = (metrics.limited or 0) + 1
-        if requestRound == roundId and requestLife == attacker.lifeId and active(attacker, now) and Rules.validCode(code)
+        if requestRound == roundId and requestLife == attacker.lifeId and active(attacker, now) and Modes.validCode(code,modeId)
             and now >= (attacker.nextLimitNotice or 0) then
             attacker.nextLimitNotice = now + 1 / Config.RequestRate
             update:FireClient(player, "feedback", "limited", "", roundId, attacker.lifeId)
@@ -409,7 +430,7 @@ submit.OnServerEvent:Connect(function(player, requestRound, requestLife, code)
         return
     end
     if requestRound ~= roundId or requestLife ~= attacker.lifeId or not active(attacker, now) then return end
-    if not Rules.validCode(code) then
+    if not Modes.validCode(code,modeId) then
         metrics.invalid = (metrics.invalid or 0) + 1
         return
     end

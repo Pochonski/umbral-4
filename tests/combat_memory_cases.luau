@@ -3,6 +3,7 @@ local count = 0
 local function test(name, fn)
     roster, scores, codeIndex, messages, metrics = {}, {}, {}, {}, {}
     clock, phase, roundId = 100, "playing", 8
+    modeId="numbers";codePool=Rules.newCodePool()
     attacker, target = record(1, "0917"), record(2, "0420")
     fn(); count += 1; print("PASS " .. name)
 end
@@ -12,7 +13,7 @@ end
 local function learn()
     attacker.sight[target] = true
     sample(clock)
-    assert(Rules.knowsCode(attacker.reveals[2], roundId, attacker.lifeId, target.lifeId))
+    assert(Rules.knowsCode(attacker.reveals[2], roundId, attacker.lifeId, target.lifeId,target.codeRevision))
 end
 local function hide()
     attacker.sight[target] = false
@@ -71,5 +72,44 @@ end)
 test("rate limiting and malformed input remain enforced", function()
     send({"0420"}); send("nope"); send("0420")
     assert(target.status == "alive" and metrics.invalid == 2 and metrics.limited == 1)
+end)
+test("a kill rotates the killer code without changing its life or known third-party code",function()
+    local observer=record(3,"0666")
+    observer.sight[attacker]=true;attacker.sight[observer]=true
+    learn();local old=attacker.code;local life=attacker.lifeId
+    assert(observer.reveals[1] and attacker.reveals[3])
+    hide();send()
+    assert(attacker.code~=old and attacker.lifeId==life and attacker.codeRevision==1)
+    assert(codeIndex[old]==nil and observer.reveals[1]==nil and attacker.reveals[3])
+end)
+test("stale revision cannot attack a new code in the same life",function()
+    learn();local grant=attacker.reveals[2];local old=target.code
+    rotateCode(target);attacker.reveals[2]=grant;hide()
+    send(old);clock+=.6;send(target.code)
+    assert(target.status=="alive"and scores[1].kills==0)
+    learn();clock+=.6;send();assert(target.status=="dead")
+end)
+test("symbol combat validates three canonical tokens and rotates after a hit",function()
+    roster,scores,codeIndex={},{},{};modeId="symbols"
+    codePool=Rules.newCodePool(125,function(n)return Modes.code(modeId,n)end)
+    attacker,target=record(1,"AAA"),record(2,"ABC")
+    learn();hide();send("!@#");assert(target.status=="alive")
+    clock+=.6;send("ABC");assert(target.status=="dead"and attacker.code~="AAA"and #attacker.code==3)
+end)
+test("mode choices are validated, rate limited and locked for participants",function()
+    request.OnServerEvent.callback(attacker.player,"mode","symbols")
+    assert(attacker.modeChoice=="numbers")
+    attacker.participating=false
+    request.OnServerEvent.callback(attacker.player,"mode","symbols");assert(attacker.modeChoice=="symbols")
+    request.OnServerEvent.callback(attacker.player,"mode","numbers");assert(attacker.modeChoice=="symbols")
+    clock+=.3;request.OnServerEvent.callback(attacker.player,"mode","unknown");assert(attacker.modeChoice=="symbols")
+    request.OnServerEvent.callback(attacker.player,"mode","numbers");assert(attacker.modeChoice=="numbers")
+end)
+test("a two-minute round uses the ready-player winning mode",function()
+    attacker.ready=true;target.ready=true;attacker.readyAt=1;target.readyAt=2
+    attacker.modeChoice="symbols";target.modeChoice="symbols"
+    begin(clock)
+    assert(modeId=="symbols"and deadline==clock+120 and phase=="playing")
+    assert(attacker.participating and target.participating and codePool.capacity==125)
 end)
 print(("PASS %d production combat callback regressions (simulated transport)"):format(count))

@@ -1,3 +1,4 @@
+local ModeSelector=require(script.Parent.ModeSelector)
 local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Maps = require(ReplicatedStorage.UmbralShared.Maps)
@@ -18,13 +19,13 @@ function MapSelection.create(playerGui, reduced)
     local gui = make("ScreenGui", playerGui, {Name="UmbralMapVote",DisplayOrder=7,ResetOnSpawn=false,IgnoreGuiInset=true,Enabled=false})
     make("Frame",gui,{Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.fromRGB(9,17,25),BackgroundTransparency=.18,BorderSizePixel=0,Active=true})
     local safe=make("Frame",gui,{Name="ZonaSegura",Size=UDim2.fromScale(1,1),BackgroundTransparency=1})
-    local panel=make("Frame",safe,{Name="Votacion",Size=UDim2.fromOffset(760,526),AnchorPoint=Vector2.new(.5,.5),
+    local panel=make("Frame",safe,{Name="Votacion",Size=UDim2.fromOffset(760,548),AnchorPoint=Vector2.new(.5,.5),
         Position=UDim2.fromScale(.5,.5),BackgroundColor3=Color3.fromRGB(17,31,43),BorderSizePixel=0})
     make("UICorner",panel,{CornerRadius=UDim.new(0,8)})
     make("UIStroke",panel,{Color=Color3.fromRGB(104,219,218),Transparency=.6})
     local scale=make("UIScale",panel,{})
     local tag=text(panel,"UMBRAL 4 / SIGUIENTE DESTINO",28,20,550,20,12,Color3.fromRGB(104,219,218))
-    local heading=text(panel,"Elige la próxima arena",28,52,640,38,30)
+    local heading=text(panel,"Elige mapa y modo",28,52,640,38,30)
     local timer=text(panel,"",28,98,704,30,15,Color3.fromRGB(166,186,197))
     local cards={}
     for index=1,2 do
@@ -57,7 +58,9 @@ function MapSelection.create(playerGui, reduced)
         BackgroundColor3=Color3.fromRGB(29,45,57),TextColor3=Color3.fromRGB(235,242,243),Font=Enum.Font.GothamMedium,TextSize=14,BorderSizePixel=0})
     Lobby.buttonFeedback(leave,reduced,false)
     local hint=text(panel,"Un voto por persona · Puedes cambiarlo",250,466,482,30,13,Color3.fromRGB(166,186,197))
-    local view={cards=cards,leave=leave,voteId=nil}
+    local modeSelector=ModeSelector.create(panel);modeSelector.resize(250,466,482,54)
+    hint.Visible=false
+    local view={cards=cards,leave=leave,voteId=nil,modeSelector=modeSelector}
     local retryAt=0
     local function tryPreview(card)
         local entry=card.entry
@@ -84,8 +87,9 @@ function MapSelection.create(playerGui, reduced)
         for item,props in desktop do item.Position,item.Size=props.p,props.s; if props.t then item.TextSize=props.t end end
         local function rect(item,x,y,w,h) item.Position=UDim2.fromOffset(x,y);item.Size=UDim2.fromOffset(w,h) end
         tag.Visible=not touch
-        panel.Size=UDim2.fromOffset(if touch then 600 else 760,if touch then 316 else 526)
+        panel.Size=UDim2.fromOffset(if touch then 600 else 760,if touch then 316 else 548)
         for _,card in cards do card.description.Visible=not touch end
+        modeSelector.resize(250,466,482,54);leave.Size=UDim2.fromOffset(200,54)
         if touch then
             safe.Position=UDim2.fromScale(0,0);safe.Size=UDim2.fromScale(1,1)
             local available=safeSize or gui.AbsoluteSize
@@ -100,14 +104,15 @@ function MapSelection.create(playerGui, reduced)
                 rect(card.info,14,110,236,16);card.info.TextSize=10
                 rect(card.button,14,128,236,54)
             end
-            rect(leave,28,254,200,54);rect(hint,244,254,328,50)
+            rect(leave,28,254,200,54);modeSelector.resize(244,254,328,54)
         else
             safe.Position=UDim2.fromOffset(tl.X,tl.Y)
             safe.Size=UDim2.new(1,-tl.X-br.X,1,-tl.Y-br.Y)
-            scale.Scale=math.min(1.2,viewport.Y/720,(viewport.X-tl.X-br.X-40)/760,(viewport.Y-tl.Y-br.Y-40)/526)
+            scale.Scale=math.min(1.2,viewport.Y/720,(viewport.X-tl.X-br.X-40)/760,(viewport.Y-tl.Y-br.Y-40)/548)
         end
     end
     function view.state(state)
+        modeSelector.state(state)
         local vote=state.vote
         gui.Enabled=state.phase=="voting" and state.ready and vote~=nil
         view.voteId=if vote then vote.id else nil
