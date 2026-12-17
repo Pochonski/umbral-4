@@ -1,0 +1,110 @@
+{
+  "publishedVersion": 16,
+  "verifiedAtUtc": "2026-12-17T03:36:44.921Z",
+  "codeCommit": "40760afe26b1ba0a471e69f8826f30fc1366d663",
+  "buildSha256": "b74993c07681b9e8bdbb590e00a3602e1a5e4aae6ab3b69a10c4780aa993560d",
+  "scripts": 18,
+  "sourceMatches": 18,
+  "qaIncluded": false,
+  "universe": {
+    "path": "universes/10777463487",
+    "createTime": "2026-11-18T04:04:17.023Z",
+    "updateTime": "2026-12-17T00:58:33.015Z",
+    "displayName": "Pochonskii's Place: 11182026_1",
+    "description": "Umbral 4 es un juego competitivo multijugador: localiza rivales, lee el número de cuatro dígitos sobre su cabeza y escríbelo para eliminarlos. Muévete, aprovecha las coberturas y compite en tres mapas industriales. Alfa privada para pruebas con teclado y ratón.",
+    "user": "users/12011803732",
+    "visibility": "PRIVATE",
+    "voiceChatEnabled": true,
+    "ageRating": "AGE_RATING_UNSPECIFIED",
+    "desktopEnabled": true,
+    "mobileEnabled": true,
+    "tabletEnabled": false,
+    "consoleEnabled": false,
+    "vrEnabled": false,
+    "rootPlace": "universes/10777463487/places/108621602473142",
+    "templateRootPlace": ""
+  },
+  "recentHistory": {
+    "nextCursor": "version_2zwAAAaKBcg8AoTU",
+    "hasMore": true,
+    "placeVersions": [
+      {
+        "version": "16",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 1,
+        "isPublished": true,
+        "publishStatus": 1,
+        "hasNotes": false,
+        "createdTime": "2026-12-17T03:33:50.417Z",
+        "createdBy": 12011803732
+      },
+      {
+        "version": "15",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 1,
+        "isPublished": true,
+        "publishStatus": 2,
+        "hasNotes": false,
+        "createdTime": "2026-12-17T03:13:48.899Z",
+        "createdBy": 12011803732
+      },
+      {
+        "version": "10",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 1,
+        "isPublished": true,
+        "publishStatus": 2,
+        "hasNotes": false,
+        "createdTime": "2026-12-17T02:33:41.249Z",
+        "createdBy": 12011803732
+      },
+      {
+        "version": "7",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 2,
+        "isPublished": true,
+        "publishStatus": 2,
+        "hasNotes": false,
+        "createdTime": "2026-12-17T01:53:31.463Z",
+        "createdBy": 12011803732
+      },
+      {
+        "version": "5",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 2,
+        "isPublished": true,
+        "publishStatus": 2,
+        "hasNotes": false,
+        "createdTime": "2026-12-17T00:41:05.536Z",
+        "createdBy": 12011803732
+      }
+    ]
+  },
+  "ci": {
+    "conclusion": "success",
+    "url": "https://github.com/Pochonski/umbral-4/actions/runs/49968840940"
+  },
+  "draftPr": 6,
+  "merged": false,
+  "physicalPhoneRetestPending": true
+}

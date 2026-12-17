@@ -21,3 +21,7 @@ SHA-256 del XML local reproducible: `b74993c07681b9e8bdbb590e00a3602e1a5e4aae6ab
 La repetición en teléfono físico y con dos personas sigue pendiente. Entrar a un servidor nuevo, mantener el izquierdo en el joystick y deslizar el derecho por una zona libre fuera de las teclas y del salto. Levantar el izquierdo sin levantar el derecho: la cámara debe seguir respondiendo. Repetir en orden inverso, tocar números y salto sin que giren la cámara y abrir/cerrar MENÚ. Un gesto iniciado sobre un número sigue siendo una pulsación de ese botón; para mirar se inicia fuera de los botones.
 
 La corrección permanece en el PR #6 en borrador; no se fusionan ramas ni se cambian permisos de acceso. Los resultados anteriores de ratón virtual nunca se presentan como pruebas de dedos reales.
+
+## Publicación
+
+Roblox confirmó la **versión 16 publicada**, con teléfonos habilitados y visibilidad `PRIVATE`. Los 18 códigos fuente coincidían con el XML reproducible y no había QA antes de publicar. Commit del código: `40760af`. [CI aprobado](https://github.com/Pochonski/umbral-4/actions/runs/49968840940). [Evidencia remota](evidence/camara-tactil-publicacion.json). Ambos probadores deben abandonar el servidor anterior y entrar juntos a uno nuevo; una sesión ya abierta conserva la versión previa.
