@@ -280,7 +280,7 @@ end
 local function combatPose(record)
     local root, head = parts(record)
     if not root or not Arena.inBounds(root.Position) then return nil end
-    return Geometry.withPlate(Geometry.pose(root, head), head.Size.Y)
+    return Geometry.withPlate(Geometry.pose(root, head), head.Size.Y, head.Size.Z)
 end
 
 local function hasGrant(reveal, target, observer)

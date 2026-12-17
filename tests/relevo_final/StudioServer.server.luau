@@ -69,7 +69,7 @@ local function place(peer, eye, other)
     local pivot = eye - Vector3.yAxis * (head.Position.Y - avatar:GetPivot().Position.Y)
     local facing = Vector3.new(other.X - eye.X, 0, other.Z - eye.Z)
     avatar:PivotTo(CFrame.lookAlong(pivot, facing.Unit))
-    return geometry.withPlate(geometry.pose(root, head), head.Size.Y)
+    return geometry.withPlate(geometry.pose(root, head), head.Size.Y, head.Size.Z)
 end
 
 local function positioned(a, b, from, to)
@@ -89,7 +89,7 @@ end
 local function observe(a, code)
     a.observed = nil
     send(a, "observe", code)
-    await("client BillboardGui observation", function() return a.observed ~= nil end)
+    await("client SurfaceGui observation", function() return a.observed ~= nil end)
     return a.observed
 end
 

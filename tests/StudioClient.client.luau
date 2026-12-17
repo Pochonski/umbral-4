@@ -91,7 +91,7 @@ local function timedCoveredAttack(code, at, aimAt)
     local plates = workspace:WaitForChild("UmbralLocalPlates")
     local function plateVisible()
         for _, part in plates:GetChildren() do
-            local surface = part:FindFirstChildOfClass("BillboardGui")
+            local surface = part:FindFirstChildOfClass("SurfaceGui")
             local label = surface and surface:FindFirstChildOfClass("TextLabel")
             if label and label.Text == code then return surface.Enabled end
         end

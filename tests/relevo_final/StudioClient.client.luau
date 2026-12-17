@@ -41,7 +41,7 @@ bridge.OnClientEvent:Connect(function(command, value)
     elseif command == "observe" then
         local enabled = false
         for _, part in workspace.UmbralLocalPlates:GetChildren() do
-            local gui = part:FindFirstChildOfClass("BillboardGui")
+            local gui = part:FindFirstChildOfClass("SurfaceGui")
             local text = gui and gui:FindFirstChildOfClass("TextLabel")
             if gui and gui.Enabled and text and text.Text == value then enabled = true end
         end

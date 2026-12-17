@@ -173,7 +173,7 @@ function Interface.create(playerGui)
         UDim2.fromOffset(32, 48), UDim2.fromOffset(476, 41), bold)
     canvas(modal, "Separador", UDim2.fromOffset(476, 1), UDim2.fromOffset(32, 101), zero, wash)
     local how = canvas(modal, "Práctica", UDim2.fromScale(1, 1), UDim2.fromScale(0, 0), zero, panel, 1)
-    local instructions = label(how, "WASD para moverte; ratón para mirar. Lee una placa y escribe sus cuatro dígitos, incluso desde cobertura. El código cambia al reaparecer.",
+    local instructions = label(how, "WASD y ratón. Lee la placa de frente; luego puedes escribir desde cobertura. El código cambia al reaparecer.",
         16, nil, ink, UDim2.fromOffset(32, 117), UDim2.fromOffset(476, 65))
     instructions.TextWrapped = true
     local samplePlate = label(how, "0917", 41, center, dark,
@@ -196,6 +196,7 @@ function Interface.create(playerGui)
         volumeDown = button(settings, "−", 398, 197, 46, wash, ink),
         volumeUp = button(settings, "+", 462, 197, 46, wash, ink),
         motion = button(settings, "", 32, 270, 476, wash, ink),
+        layout = button(settings, "Editar controles", 32, 270, 476, wash, ink),
     }
     label(settings, "Los ajustes se conservan durante esta sesión.", 13, center, muted,
         UDim2.fromOffset(32, 330), UDim2.fromOffset(476, 23))
@@ -229,11 +230,12 @@ function Interface.create(playerGui)
         gui.SafeAreaCompatibility = Enum.SafeAreaCompatibility.None
         lobby.inputMode(touch)
         settingsHint.Visible = not touch
-        settingsButtons.sensitivityDown.Visible = not touch
-        settingsButtons.sensitivityUp.Visible = not touch
-        sensitivity.Text = if touch then "Cámara · Desliza para mirar" else string.format("Sensibilidad  ·  %d %%", math.round((view.sensitivityValue or 1)*100))
-        instructions.Text = if touch then "Muévete con el joystick y desliza para mirar. Lee la placa; puedes escribir desde cobertura. El código cambia al reaparecer."
-            else "WASD para moverte; ratón para mirar. Lee una placa y escribe sus cuatro dígitos, incluso desde cobertura. El código cambia al reaparecer."
+        settingsButtons.sensitivityDown.Visible = true
+        settingsButtons.sensitivityUp.Visible = true
+        settingsButtons.layout.Visible = touch
+        sensitivity.Text = string.format("Sensibilidad  ·  %d %%", math.round((view.sensitivityValue or 1)*100))
+        instructions.Text = if touch then "Joystick para moverte; desliza para mirar. Lee la placa de frente y escribe desde cobertura. El código cambia al reaparecer."
+            else "WASD y ratón. Lee la placa de frente; luego puedes escribir desde cobertura. El código cambia al reaparecer."
         eraseHint.Text = if touch then "⌫ BORRA UN DÍGITO   /   × LIMPIA" else "RETROCESO  /  BORRAR DÍGITO"
         for item, props in desktop do
             item.Position, item.Size = props.position, props.size
@@ -253,7 +255,8 @@ function Interface.create(playerGui)
             rect(settingsButtons.sensitivityUp,326,65,54,50)
             rect(settingsButtons.volumeDown,258,123,54,50)
             rect(settingsButtons.volumeUp,326,123,54,50)
-            rect(settingsButtons.motion,20,181,360,50); settingsButtons.motion.TextSize=13
+            rect(settingsButtons.motion,20,181,172,50); settingsButtons.motion.TextSize=12
+            rect(settingsButtons.layout,202,181,178,50); settingsButtons.layout.TextSize=12
             rect(closeButton,20,242,360,50)
         end
         -- Decorative header/separator and session note are redundant in the compact dialog.
@@ -307,9 +310,9 @@ function Interface.create(playerGui)
         lobby.options(reduce)
         for _, refresh in optionFeedback do refresh() end
         view.sensitivityValue = sensitivityValue
-        sensitivity.Text = if view.isTouch then "Cámara · Desliza para mirar" else string.format("Sensibilidad  ·  %d %%", math.round(sensitivityValue * 100))
+        sensitivity.Text = string.format("Sensibilidad  ·  %d %%", math.round(sensitivityValue * 100))
         volume.Text = string.format("Efectos  ·  %d %%", math.round(volumeValue * 100))
-        settingsButtons.motion.Text = if reduce then "Movimiento reducido  ·  Activado" else "Movimiento reducido  ·  Desactivado"
+        settingsButtons.motion.Text = if view.isTouch then (if reduce then "Animación: no" else "Animación: sí") else (if reduce then "Movimiento reducido  ·  Activado" else "Movimiento reducido  ·  Desactivado")
     end
 
     function view.practice(digits, message)
@@ -340,12 +343,17 @@ function Interface.create(playerGui)
         view.fade:Play()
     end
 
+    function view.editing(enabled)
+        view.editingControls=enabled
+        lobby.show(view.lobbyVisible and not enabled)
+    end
     function view.state(state, userId, supported)
         local playing = state.phase == "playing" and state.participating
         local alive = playing and state.status == "alive"
         hud.Visible = alive
         crosshair.Visible = alive
-        lobby.show(not playing and state.phase ~= "results" and not (state.phase == "voting" and state.ready))
+        view.lobbyVisible=not playing and state.phase ~= "results" and not (state.phase == "voting" and state.ready)
+        lobby.show(view.lobbyVisible and not view.editingControls)
         view.vote.state(state)
         resultMapName.Text = ""
         for _, entry in Maps do

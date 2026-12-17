@@ -1,5 +1,7 @@
 # Placas desde cualquier lado y códigos recordados
 
+> Informe histórico de la versión 10. La orientación de la placa fue sustituida después del siguiente playtest: ver [placa frontal y controles](controles-y-placa.md). Se conserva la memoria de códigos.
+
 Informe para el propietario y ChatGPT. El primer playtest humano privado del propietario y su amigo detectó placas intermitentes y ataques rechazados al esconderse. La revisión confirmó tres condiciones anteriores: placa orientada al frente, ángulo obligatorio del objetivo y eliminación del permiso al perder visión. No eran fallos del teclado; contradecían la interacción solicitada después del playtest.
 
 ## Comportamiento corregido

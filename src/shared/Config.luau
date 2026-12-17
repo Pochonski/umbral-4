@@ -12,13 +12,16 @@ local Config = {
     InputTimeout = 2,
     Range = 45,
     AttackerFacing = math.cos(math.rad(65)),
+    TargetFacing = math.cos(math.rad(55)),
     SampleInterval = 0.1,
     RevealSamples = 1,
     RequestRate = 2,
     RequestBurst = 2,
     PlateWidth = 2.25,
     PlateHeight = 0.75,
-    PlateVerticalOffset = 0.65, -- Clearance above the top of the head, not its center.
+    PlateForeheadHeight = 0.25, -- Fraction of head height above its center.
+    PlateSurfaceGap = 0.08,
+    PlateThickness = 0.12,
 }
 
 return table.freeze(Config)

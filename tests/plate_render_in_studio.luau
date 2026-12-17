@@ -1,5 +1,5 @@
 -- Edit-mode engine regression. Uses production constructor/render code, real
--- BillboardGui, models, camera projection and raycasts. Players/transport are fixtures.
+-- SurfaceGui, models, camera projection and raycasts. Players/transport are fixtures.
 local storage = game:GetService("ServerStorage")
 assert(not workspace:FindFirstChild("UmbralQAReadHide"), "Previous fixture needs cleanup")
 local fixture = Instance.new("Folder")
@@ -45,28 +45,38 @@ local view, plates = {}, {}
 return function()
     local part, gui = addPlate("0917")
     plates[22] = {part = part, gui = gui, lifeId = 3}
-    assert(gui:IsA("BillboardGui") and not gui.AlwaysOnTop)
+    assert(gui:IsA("SurfaceGui") and gui.Face == Enum.NormalId.Front and not gui.AlwaysOnTop)
+    assert(math.abs(part.Size.Z - Config.PlateThickness) < .0001 and not part.CanCollide and not part.CanQuery)
     assert(gui:FindFirstChildOfClass("TextLabel").TextScaled)
     local camera = workspace.CurrentCamera
     local oldFrame, oldType = camera.CFrame, camera.CameraType
     local checks = {}
-    local function check(name, fn) fn(); table.insert(checks, name) end
+    local function check(name, fn)
+        local ok, failure = pcall(fn)
+        assert(ok, name .. ": " .. tostring(failure))
+        table.insert(checks, name)
+    end
     local ok, failure = pcall(function()
         camera.CameraType = Enum.CameraType.Scriptable
         camera.CFrame = CFrame.lookAt(fixture.Observer.Head.Position, fixture.Target.Head.Position)
-        for _, yaw in {0, 90, 180, 270} do
-            check("plate readable at target yaw " .. yaw, function()
-                fixture.Target.HumanoidRootPart.CFrame = CFrame.new(fixture.Target.HumanoidRootPart.Position)
-                    * CFrame.Angles(0, math.rad(yaw), 0)
+        for _, item in {{180, true}, {140, true}, {220, true}, {115, false}, {245, false}, {90, false}, {270, false}, {0, false}} do
+            local yaw, expected = item[1], item[2]
+            check("forehead angle " .. yaw .. " readable=" .. tostring(expected), function()
+                fixture.Target.Head.CFrame = CFrame.new(fixture.Target.Head.Position) * CFrame.Angles(0, math.rad(yaw), 0)
                 renderPlates(camera)
-                assert(gui.Enabled, "Plate disappeared on target rotation")
-                assert((part.Position - (fixture.Target.Head.Position
-                    + Vector3.yAxis * (fixture.Target.Head.Size.Y * .5 + Config.PlateVerticalOffset))).Magnitude < .001)
+                assert(gui.Enabled == expected, "Incorrect frontal readability")
+                assert(part.Transparency == 0, "Solid board must remain visible without showing side/rear digits")
+                local wanted = fixture.Target.Head.CFrame * CFrame.new(0,
+                    fixture.Target.Head.Size.Y * Config.PlateForeheadHeight,
+                    -(fixture.Target.Head.Size.Z * .5 + Config.PlateThickness * .5 + Config.PlateSurfaceGap))
+                assert((part.Position - wanted.Position).Magnitude < .001)
+                assert(part.CFrame.LookVector:Dot(wanted.LookVector) > .999)
             end)
         end
+        fixture.Target.Head.CFrame = CFrame.new(fixture.Target.Head.Position) * CFrame.Angles(0, math.pi, 0)
         local wall = Instance.new("Part"); wall.Name = "QA Cover"; wall.Anchored = true
         wall.Size = Vector3.new(6, 8, 1); wall.Position = Vector3.new(-12, 50, -25); wall.Parent = map.Arena
-        check("opaque cover hides learned billboard", function() renderPlates(camera); assert(not gui.Enabled) end)
+        check("opaque cover hides remembered forehead board", function() renderPlates(camera); assert(not gui.Enabled and part.Transparency == 1) end)
         wall.Parent = nil
         check("returning to view restores the same code", function() renderPlates(camera); assert(gui.Enabled) end)
         check("target character replacement never shows old code", function()
@@ -80,13 +90,12 @@ return function()
             local c = fixture.Target:GetPivot(); fixture.Target:PivotTo(c + Vector3.new(0, 0, -60))
             renderPlates(camera); assert(not gui.Enabled); fixture.Target:PivotTo(c)
         end)
-        check("server discovery ignores target rotation but requires sight", function()
+        check("server discovers only front-facing, unobstructed forehead codes", function()
             local a = Geometry.pose(fixture.Observer.HumanoidRootPart, fixture.Observer.Head)
-            for _, yaw in {0, 90, 180, 270} do
-                fixture.Target.HumanoidRootPart.CFrame = CFrame.new(fixture.Target.HumanoidRootPart.Position)
-                    * CFrame.Angles(0, math.rad(yaw), 0)
-                local b = Geometry.withPlate(Geometry.pose(fixture.Target.HumanoidRootPart, fixture.Target.Head), 1)
-                assert(Geometry.eligible(a, b, cover))
+            for _, item in {{0, false}, {90, false}, {180, true}, {270, false}} do
+                fixture.Target.Head.CFrame = CFrame.new(fixture.Target.Head.Position) * CFrame.Angles(0, math.rad(item[1]), 0)
+                local b = Geometry.withPlate(Geometry.pose(fixture.Target.HumanoidRootPart, fixture.Target.Head), 1, 1)
+                assert(Geometry.eligible(a, b, cover) == item[2])
                 wall.Parent = map.Arena; assert(not Geometry.eligible(a, b, cover)); wall.Parent = nil
                 local back = {eye = a.eye, facing = -a.facing}
                 assert(not Geometry.eligible(back, b, cover))

@@ -100,6 +100,9 @@
         "UmbralClient": {
           "$path": "src/client"
         }
+      },
+      "$properties": {
+        "DevTouchMovementMode": "Thumbstick"
       }
     },
     "ServerStorage": {
