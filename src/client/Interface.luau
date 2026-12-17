@@ -136,8 +136,9 @@ function Interface.create(playerGui)
     corner(results, 9)
     stroke(results, muted, .6)
     local resultScale = make("UIScale", results, {})
-    label(results, "ESTACIÓN DE RELEVO", 12, nil, gold,
+    local resultMapName = label(results, "", 12, nil, gold,
         UDim2.fromOffset(25, 19), UDim2.fromOffset(500, 22), bold)
+    resultMapName.Name = "NombreMapa"
     local winnerLabel = label(results, "", 30, nil, ink, UDim2.fromOffset(25, 48), UDim2.fromOffset(500, 47), bold)
     winnerLabel.TextTruncate = Enum.TextTruncate.AtEnd
     label(results, "JUGADOR", 12, nil, muted, UDim2.fromOffset(38, 108), UDim2.fromOffset(280, 20), bold)
@@ -274,8 +275,13 @@ function Interface.create(playerGui)
         crosshair.Visible = alive
         lobby.show(not playing and state.phase ~= "results" and not (state.phase == "voting" and state.ready))
         view.vote.state(state)
+        resultMapName.Text = ""
         for _, entry in Maps do
-            if entry.id == state.mapId then lobby.location(entry.name); break end
+            if entry.id == state.mapId then
+                lobby.location(entry.name)
+                resultMapName.Text = string.upper(entry.name)
+                break
+            end
         end
         blackout.Visible = playing and not alive
         resultsShade.Visible = state.phase == "results"

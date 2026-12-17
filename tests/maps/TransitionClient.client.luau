@@ -6,10 +6,28 @@ local network=R:WaitForChild("UmbralNetwork")
 local bridge=R:WaitForChild("UmbralQA"):WaitForChild("MapBridge")
 local state
 local aliveAt=math.huge
-local report={human=false,rounds={},errors={},echoMs={},frames=0,enabledPlateFrames=0,transitionFrameMs={}}
+local report={human=false,rounds={},errors={},echoMs={},frames=0,enabledPlateFrames=0,transitionFrameMs={},results={},voteClicks={},attackFeedbackMs={}}
 local tagged=setmetatable({},{__mode="k"})
 local lastCharacter
 local echoes={}
+local savedPreviews,partialPreviews,attackStarted
+local virtual=assert(game:GetService("UserInputService"):CreateVirtualInput())
+local function previewMode(mode)
+    if partialPreviews then partialPreviews:Destroy();partialPreviews=nil end
+    if savedPreviews then savedPreviews.Parent=R;savedPreviews=nil end
+    if mode~="complete" then
+        savedPreviews=R.UmbralMapPreviews;savedPreviews.Parent=nil
+        if mode=="partial" then
+            partialPreviews=Instance.new("Folder");partialPreviews.Name="UmbralMapPreviews"
+            for _,model in savedPreviews:GetChildren() do
+                local partial=Instance.new("Model");partial.Name=model.Name
+                model.PreviewPartCount:Clone().Parent=partial;partial.Parent=partialPreviews
+            end
+            partialPreviews.Parent=R
+        end
+    end
+    bridge:FireServer("previewReady",mode)
+end
 local function fault(value)
     if #report.errors<12 and not table.find(report.errors,value) then table.insert(report.errors,value) end
 end
@@ -20,14 +38,32 @@ network.Update.OnClientEvent:Connect(function(kind,...)
             aliveAt=workspace:GetServerTimeNow()
         end
         state=nextState
+        if state.phase=="results" then
+            local mapId=state.mapId
+            task.defer(function()
+                local expected
+                for _,entry in require(R.UmbralShared.Maps) do if entry.id==mapId then expected=string.upper(entry.name) end end
+                local label=P.PlayerGui.Umbral4.Resultados.Tabla:FindFirstChild("NombreMapa")
+                if not label or label.Text~=expected then fault("results heading differs from catalog for "..mapId)
+                else report.results[mapId]=label.Text end
+            end)
+        end
         if state.phase=="playing" and state.status=="alive" and not report.rounds[tostring(state.roundId)] then
             report.rounds[tostring(state.roundId)]={mapId=state.mapId,revision=state.mapRevision,stateAt=workspace:GetServerTimeNow(),
                 previousCharacter=lastCharacter}
         end
         bridge:FireServer("state",state)
     elseif kind=="plates" then
-        local _,_,updates,reset=...;bridge:FireServer("plates",updates,reset)
-    elseif kind=="feedback" then bridge:FireServer("feedback",...) end
+        local round,life,updates,reset=...
+        -- The observer must not treat intentionally injected stale packets as grants.
+        if state and state.roundId==round and state.lifeId==life and state.phase=="playing" and state.status=="alive" then
+            bridge:FireServer("plates",updates,reset)
+        end
+    elseif kind=="feedback" then
+        local result=...
+        if result=="hit" and attackStarted then table.insert(report.attackFeedbackMs,(os.clock()-attackStarted)*1000);attackStarted=nil end
+        bridge:FireServer("feedback",...)
+    end
 end)
 Run.PreRender:Connect(function(dt)
     if not state then return end
@@ -85,7 +121,23 @@ end)
 bridge.OnClientEvent:Connect(function(action,value)
     if action=="ready" then network.Request:FireServer("ready",true)
     elseif action=="vote" then network.Request:FireServer("vote",state.vote.id,value)
-    elseif action=="attack" then network.SubmitCode:FireServer(state.roundId,state.lifeId,value)
+    elseif action=="previewMode" then previewMode(value)
+    elseif action=="voteButton" then
+        local index=assert(table.find(state.vote.options,value.id))
+        local card=P.PlayerGui.UmbralMapVote.ZonaSegura.Votacion["Opcion"..index]
+        local loading=false
+        for _,x in card:GetChildren() do if x:IsA("TextLabel") and x.Text=="Preparando vista…" and x.Visible then loading=true end end
+        assert(card.Votar.Active and (not value.expectLoading or loading),"Expected an active loading vote card")
+        local position=card.Votar.AbsolutePosition+card.Votar.AbsoluteSize/2+game:GetService("GuiService"):GetGuiInset()
+        virtual:SendMousePosition(position);virtual:SendMouseButton(position,Enum.UserInputType.MouseButton1,true,0)
+        task.wait(.05);virtual:SendMouseButton(position,Enum.UserInputType.MouseButton1,false,0)
+        table.insert(report.voteClicks,{mapId=value.id,loading=loading,round=state.roundId})
+    elseif action=="aim" then
+        local opponent=game.Players:GetPlayerByUserId(value)
+        local camera=workspace.CurrentCamera;camera.CameraType=Enum.CameraType.Scriptable
+        camera.CFrame=CFrame.lookAt(P.Character.Head.Position,opponent.Character.Head.Position)
+    elseif action=="staleAttack" then network.SubmitCode:FireServer(value.round,value.life,value.code)
+    elseif action=="attack" then attackStarted=os.clock();network.SubmitCode:FireServer(state.roundId,state.lifeId,value)
     elseif action=="echo" then
         if echoes[value] then table.insert(report.echoMs,(os.clock()-echoes[value])*1000);echoes[value]=nil end
     elseif action=="measureEcho" then
@@ -95,7 +147,7 @@ bridge.OnClientEvent:Connect(function(action,value)
             end
         end)
     elseif action=="report" then
-        local result={human=false,errors=report.errors,frames=report.frames,enabledPlateFrames=report.enabledPlateFrames,echoMs=report.echoMs,rounds={}}
+        local result={human=false,errors=report.errors,frames=report.frames,enabledPlateFrames=report.enabledPlateFrames,echoMs=report.echoMs,rounds={},results=report.results,voteClicks=report.voteClicks,attackFeedbackMs=report.attackFeedbackMs}
         for key,row in report.rounds do
             local clean=table.clone(row);clean.previousCharacter=nil;result.rounds[key]=clean
         end

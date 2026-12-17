@@ -4,7 +4,7 @@
 
 Umbral 4 es un juego competitivo de Roblox para PC. Entre dos y ocho jugadores buscan rivales entre rampas, pasarelas y coberturas. Cada vida tiene un código de cuatro dígitos. Consigues una baja al teclear el código de un rival mientras sigue a la vista.
 
-[Descargar el lugar para Roblox Studio](https://github.com/Pochonski/umbral-4/releases/download/v0.1.0/Umbral4.rbxlx) · [Ver versiones](https://github.com/Pochonski/umbral-4/releases)
+[Descargar v0.1.0 histórica](https://github.com/Pochonski/umbral-4/releases/download/v0.1.0/Umbral4.rbxlx) · [Ver versiones](https://github.com/Pochonski/umbral-4/releases)
 
 ![Terminal industrial de Umbral 4 en Roblox Studio a 1080p](docs/images/terminal-despues-1080.jpg)
 
@@ -18,7 +18,7 @@ El [refinamiento del PR #4](docs/refinamiento-tres-mapas.md) mejora las miniatur
 
 ## Jugar en Roblox Studio
 
-1. Descarga **Umbral4.rbxlx** y ábrelo en [Roblox Studio](https://create.roblox.com/docs/studio/setup).
+1. Abre la compilación de la candidata de tres mapas en [Roblox Studio](https://create.roblox.com/docs/studio/setup), o compílala siguiendo los pasos de abajo. La descarga v0.1.0 es anterior a estos cambios.
 2. En el selector de pruebas, elige **Servidor y clientes**, selecciona **2 clientes** y comienza la prueba.
 3. Pulsa **Jugar** en las dos ventanas cliente. La ronda comienza después de una cuenta regresiva de 10 segundos.
 4. Busca una placa rival y escribe sus cuatro dígitos. El último envía el ataque automáticamente.
@@ -45,10 +45,15 @@ Puedes abrir **Cómo jugar** en una sesión de un solo cliente para practicar co
 Necesitas **Roblox Studio** y **[Rojo 7.7.1](https://github.com/rojo-rbx/rojo/releases/tag/v7.7.1)** para compilar el lugar desde el código fuente. El archivo de la versión se abre directamente en Studio.
 
 ```powershell
-git clone https://github.com/Pochonski/umbral-4.git
+git clone --branch maps/puerto-invernadero https://github.com/Pochonski/umbral-4.git
 cd umbral-4
+git switch maps/puerto-invernadero
+git rev-parse HEAD
 rojo build default.project.json -o Umbral4.rbxlx
+Get-FileHash Umbral4.rbxlx -Algorithm SHA256
 ```
+
+`main` y la descarga **v0.1.0** no contienen esta candidata completa. Si ya tienes un clon, comprueba que no haya cambios propios pendientes antes de cambiar de rama. Para reconstruir una entrega exacta, usa el commit registrado en su manifiesto, no solo el nombre de la rama. El commit de código y SHA-256 de la alfa se registran en `docs/evidence/alpha-build.json`; la guía de acceso está en [Alfa privada](docs/alfa-privada.md).
 
 | Ruta | Contenido |
 | --- | --- |
@@ -72,6 +77,7 @@ Con [Luau CLI 0.747](https://github.com/luau-lang/luau/releases/tag/0.747) y Roj
 luau tests/rules.luau
 luau tests/input_buffer.luau
 luau tests/map_vote.luau
+python tests/client_vote_regression.py (Get-Command luau).Source
 python tests/verify_new_maps.py
 python tests/verify_preview_assets.py
 python tests/build_studio_qa.py (Get-Command rojo).Source Umbral4-QA.rbxlx

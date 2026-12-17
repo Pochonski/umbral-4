@@ -221,7 +221,8 @@ view.close.Activated:Connect(function() openModal(nil) end)
 for _, card in view.vote.cards do
     card.button.Activated:Connect(function()
         if state.phase == "voting" and state.ready and view.vote.voteId then
-            network.Request:FireServer("vote", view.vote.voteId, card.mapId)
+            -- The ballot option is usable before its decorative preview replicates.
+            network.Request:FireServer("vote", view.vote.voteId, card.requestedId)
         end
     end)
 end

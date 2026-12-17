@@ -39,6 +39,7 @@ jobs:
           luau tests/rules.luau
           luau tests/input_buffer.luau
           luau tests/map_vote.luau
+          python3 tests/client_vote_regression.py "$(command -v luau)"
           python3 tests/verify_new_maps.py
           python3 tools/build_maps.py
           python3 tools/build_previews.py

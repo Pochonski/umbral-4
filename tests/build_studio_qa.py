@@ -38,7 +38,8 @@ with tempfile.TemporaryDirectory(prefix="umbral-qa-", dir=root) as directory:
     if len(sys.argv) == 4 and sys.argv[3] == "--maps":
         config = config.replace("VoteDuration = 10", "VoteDuration = 6").replace("RoundDuration = 35", "RoundDuration = 20")
     if transitions:
-        config = config.replace("VoteDuration = 10", "VoteDuration = 8").replace("RoundDuration = 35", "RoundDuration = 26")
+        # Allow real GUI clicks and vote changes under simulated latency.
+        config = config.replace("VoteDuration = 10", "VoteDuration = 14").replace("RoundDuration = 35", "RoundDuration = 26")
         if mode.endswith("-single"): config = config.replace("MinPlayers = 2", "MinPlayers = 1")
     manifest = temporary / "default.project.json"
     for location in (
