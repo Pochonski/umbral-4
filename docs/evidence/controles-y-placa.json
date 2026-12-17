@@ -1,0 +1,157 @@
+{
+  "forehead": {
+    "productionConstructorAndRender": true,
+    "checks": {
+      "1": "forehead angle 180 readable=true",
+      "2": "forehead angle 140 readable=true",
+      "3": "forehead angle 220 readable=true",
+      "4": "forehead angle 115 readable=false",
+      "5": "forehead angle 245 readable=false",
+      "6": "forehead angle 90 readable=false",
+      "7": "forehead angle 270 readable=false",
+      "8": "forehead angle 0 readable=false",
+      "9": "opaque cover hides remembered forehead board",
+      "10": "returning to view restores the same code",
+      "11": "target character replacement never shows old code",
+      "12": "round/map transition hides old plate",
+      "13": "out of range does not render",
+      "14": "server discovers only front-facing, unobstructed forehead codes"
+    },
+    "viewport": "1280, 720",
+    "human": false,
+    "realRaycasts": true,
+    "simulatedPlayers": true
+  },
+  "editorIphone7": {
+    "virtualPointer": true,
+    "checks": {
+      "1": "touch sensitivity setting changes to 115 percent",
+      "2": "individual control drags, resizes and saves with increased transparency",
+      "3": "cancel discards draft changes without losing the saved layout",
+      "4": "restore defaults and save remain available",
+      "5": "native joystick and jump sizes follow their saved editor controls"
+    },
+    "device": "iphone_7",
+    "human": false,
+    "physicalMultitouch": false
+  },
+  "editorA06": {
+    "virtualPointer": true,
+    "checks": {
+      "1": "touch sensitivity setting changes to 115 percent",
+      "2": "individual control drags, resizes and saves with increased transparency",
+      "3": "cancel discards draft changes without losing the saved layout",
+      "4": "restore defaults and save remain available",
+      "5": "native joystick and jump sizes follow their saved editor controls"
+    },
+    "device": "samsung_galaxy_a06",
+    "human": false,
+    "physicalMultitouch": false
+  },
+  "layoutIphone7": {
+    "preferred": "Enum.PreferredInput.Touch",
+    "device": "iphone_7",
+    "virtualPointer": true,
+    "checks": {
+      "1": "touch menu has active Play and 44px targets",
+      "2": "12 pad buttons, erase, clear, leading zero, correct and wrong code through InputBindings",
+      "3": "touch settings and Back remain tappable; combat pad hidden",
+      "4": "production ready/unready through menu buttons",
+      "5": "compact vote has two 44px vote buttons and reachable leave"
+    },
+    "viewport": "666, 374",
+    "human": false,
+    "safeSize": "666, 316",
+    "physicalMultitouch": false
+  },
+  "layoutA06": {
+    "preferred": "Enum.PreferredInput.Touch",
+    "device": "samsung_galaxy_a06",
+    "virtualPointer": true,
+    "checks": {
+      "1": "touch menu has active Play and 44px targets",
+      "2": "12 pad buttons, erase, clear, leading zero, correct and wrong code through InputBindings",
+      "3": "touch settings and Back remain tappable; combat pad hidden",
+      "4": "production ready/unready through menu buttons",
+      "5": "compact vote has two 44px vote buttons and reachable leave"
+    },
+    "viewport": "705, 338",
+    "human": false,
+    "safeSize": "705, 280",
+    "physicalMultitouch": false
+  },
+  "desktop": {
+    "layouts": {
+      "1": {
+        "height": 720,
+        "width": 1280,
+        "texts": 29
+      }
+    },
+    "backspaceInjected": true,
+    "human": false,
+    "checks": {
+      "1": "desktop 720p: bounds, text, How, Settings, Back",
+      "2": "ready and leave queue through production buttons",
+      "3": "practice wrong and correct codes through VirtualInput",
+      "4": "Backspace erases a practice digit",
+      "5": "options, reduced motion, M, session persistence, unlocked lobby mouse",
+      "6": "text focus disables and restores combat bindings"
+    }
+  },
+  "camera": {
+    "firstDegrees": 22.13905374150851,
+    "virtualPointer": true,
+    "checks": {
+      "1": "free-zone camera gesture",
+      "2": "digits do not rotate camera",
+      "3": "native joystick region excludes look gestures",
+      "4": "settings restore AutoRotate",
+      "5": "sensitivity increases actual rotation"
+    },
+    "increasedDegrees": 25.026746235201013,
+    "joystickCameraLeakDegrees": 0,
+    "human": false,
+    "physicalMultitouch": false
+  },
+  "deviceRestored": {
+    "edit": "Enum.QualityLevel.Level10",
+    "device": "default",
+    "performance": {
+      "DisabledControls": {
+        "1": "memory-mode",
+        "2": "memory-tier",
+        "3": "memory-load"
+      },
+      "Values": {
+        "memory-mode": "Not simulated",
+        "graphics-play-quality": "10",
+        "memory-load": "Low",
+        "graphics-mode": "Manual",
+        "graphics-quality": "10",
+        "memory-tier": "16 GB"
+      },
+      "Options": {
+        "memory-tier": {
+          "1": "16 GB"
+        }
+      },
+      "Label": "Q10"
+    },
+    "play": "Enum.QualityLevel.Level10",
+    "saved": "Enum.SavedQualitySetting.QualityLevel5"
+  },
+  "pureTests": 62,
+  "finalCameraRepeat": {"firstDegrees":19.251340532815423,"virtualPointer":true,"checks":{"1":"free-zone camera gesture","2":"digits do not rotate camera","3":"native joystick region excludes look gestures","4":"settings restore AutoRotate","5":"sensitivity increases actual rotation"},"increasedDegrees":22.13903561735225,"joystickCameraLeakDegrees":0,"human":false,"physicalMultitouch":false},
+  "cameraLifecycle": {"uiFixture":true,"human":false,"checks":{"1":"new character enters touch first person","2":"late character part is locally hidden","3":"return to lobby restores AutoRotate and local visibility"}},
+  "compiledFiles": 56,
+  "productionScripts": 17,
+  "sha256": "6be495400827ddcd9385bb2636914eb1c4d8b88adc7e6b43026cc70d937e5a72",
+  "qaIncluded": false,
+  "mapsChanged": false,
+  "settingsPersist": "current player session only; no DataStore",
+  "multiplayerRetest": false,
+  "humanTouchTest": false,
+  "physicalMultitouch": false,
+  "note": "HUD/camera tests used a UI-only playing snapshot while the actual server stayed waiting; transport, eliminations and a real round were not exercised. Simulator screenshots are not full-resolution FPS evidence."
+}

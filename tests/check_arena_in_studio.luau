@@ -49,7 +49,7 @@ result.sight.frontal = geometry.eligible(clear, target, rays)
 assert(result.sight.frontal, "The shared combat rule cannot see the frontal target")
 local rear = geometry.withPlate({eye = target.eye, facing = -Vector3.zAxis}, 1)
 result.sight.rear = geometry.eligible(clear, rear, rays)
-assert(not result.sight.rear)
+assert(not result.sight.rear, "Rear-facing forehead plate must not disclose its code")
 local covered = {eye = Vector3.new(0, 3.5, 5), facing = -Vector3.zAxis}
 local opposite = geometry.withPlate({eye = Vector3.new(0, 3.5, -5), facing = Vector3.zAxis}, 1)
 result.sight.behindCover = geometry.eligible(covered, opposite, rays)

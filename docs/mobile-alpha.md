@@ -1,5 +1,7 @@
 # Umbral 4 — adaptación a teléfono, alfa
 
+> Informe histórico de la primera adaptación. Para los controles editables, sensibilidad táctil y placa frontal actuales, ver [la actualización de controles](controles-y-placa.md).
+
 Informe para el propietario y ChatGPT, 16 de diciembre de 2026 en Costa Rica.
 
 La adaptación está publicada como **versión 7** y los teléfonos están habilitados. Tras la nueva autorización del propietario, el permiso `universe:write` se aplicó y Roblox confirmó `mobileEnabled=true`. El acceso permanece privado; no se fusionaron los PR apilados. La versión 5 queda en el historial como recuperación. **El playtest con teléfono físico sigue pendiente.**

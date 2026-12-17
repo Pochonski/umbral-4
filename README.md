@@ -2,13 +2,13 @@
 
 **Lee el código rival. Escríbelo antes de que te encuentren.**
 
-Umbral 4 es un juego competitivo de Roblox para PC y teléfonos en horizontal (soporte táctil en alfa). Entre dos y ocho jugadores buscan rivales entre rampas, pasarelas y coberturas. Cada vida tiene un código de cuatro dígitos. Consigues una baja al teclear el código de un rival mientras sigue a la vista.
+Umbral 4 es un juego competitivo de Roblox para PC y teléfonos en horizontal (soporte táctil en alfa). Entre dos y ocho jugadores buscan rivales entre rampas, pasarelas y coberturas. Cada vida tiene un código de cuatro dígitos. Consigues una baja al teclear el código de un rival que hayas descubierto en tu vida actual, incluso después de esconderte.
 
 [Descargar v0.1.0 histórica](https://github.com/Pochonski/umbral-4/releases/download/v0.1.0/Umbral4.rbxlx) · [Ver versiones](https://github.com/Pochonski/umbral-4/releases)
 
 ![Terminal industrial de Umbral 4 en Roblox Studio a 1080p](docs/images/terminal-despues-1080.jpg)
 
-La [adaptación móvil](docs/mobile-alpha.md) añade un panel numérico y diseños compactos sin cambiar las reglas del servidor.
+La [adaptación móvil](docs/mobile-alpha.md) añade el panel numérico. La [actualización de controles y placa frontal](docs/controles-y-placa.md) permite personalizar cada botón y la sensibilidad táctil; mantiene los códigos recordados para atacar desde cobertura.
 
 Esta rama añade **Puerto de Carga**, **Invernadero de Protocolo** y votación entre rondas, sobre el menú Terminal industrial y Estación de Relevo. Es una candidata en revisión; el enlace de descarga anterior sigue siendo **v0.1.0**. Para obtener los tres mapas, compila esta rama con Rojo. Consulta el [informe de mapas, pruebas y rendimiento](docs/mapas-y-votacion.md) y el [playtest de 15 minutos](docs/playtest-tres-mapas.md).
 
@@ -25,7 +25,7 @@ El [refinamiento del PR #4](docs/refinamiento-tres-mapas.md) mejora las miniatur
 3. Pulsa **Jugar** en las dos ventanas cliente. La ronda comienza después de una cuenta regresiva de 10 segundos.
 4. Busca una placa rival y escribe sus cuatro dígitos. El último envía el ataque automáticamente.
 
-En teléfono se conservan el joystick, salto y cámara nativos. Toca el panel numérico para atacar: el cuarto dígito envía; **BOR** corrige y **×** limpia. **MENÚ** abre Ajustes. No se abre el teclado del sistema. La comodidad con dos pulgares, la cámara y la lectura de placas requieren el [playtest en teléfono real](docs/mobile-alpha.md); el emulador no acredita rendimiento de hardware móvil.
+En teléfono se conservan el joystick fijo y el salto nativos. La cámara táctil de primera persona tiene sensibilidad regulable. Toca el panel numérico para atacar: el cuarto dígito envía; **BOR** corrige y **×** limpia. **MENÚ** abre Ajustes. En **Ajustes → Editar controles** puedes arrastrar y redimensionar números, joystick, salto y MENÚ, modificar transparencia, guardar o restablecer. Los cambios duran esta sesión y no se guardan entre conexiones. No se abre el teclado del sistema. La comodidad con dos pulgares, la cámara y la lectura de placas requieren el [playtest en teléfono real](docs/mobile-alpha.md); el emulador no acredita rendimiento de hardware móvil.
 
 Puedes abrir **Cómo jugar** en una sesión de un solo cliente para practicar con el código `0917`.
 
@@ -41,7 +41,7 @@ Puedes abrir **Cómo jugar** en una sesión de un solo cliente para practicar co
 
 ## Reglas de la arena
 
-- **La posición importa.** Las placas miran hacia el frente de su dueño. Una pared, la distancia o un giro del rival pueden hacer que pierdas la oportunidad de atacar.
+- **Lee, recuerda y escóndete.** Las placas son paneles sólidos sobre la frente y solo se leen desde el sector frontal, a un máximo de 45 studs y sin paredes de por medio. Después de descubrir un código puedes escribirlo desde cobertura o mirando a otra parte. El conocimiento termina si tú o el rival mueren, se desconectan o acaba la ronda; no se muestran placas a través de paredes.
 - **Cada vida de la ronda tiene un código distinto.** Tras una baja reapareces en seis segundos con un código nuevo. Durante los primeros 2,5 segundos no puedes atacar ni recibir ataques.
 - **La meta depende del tamaño de la ronda.** Se juega a 10 bajas con 2–3 jugadores, 15 con 4–5 y 25 con 6–8. A los cuatro minutos gana quien vaya en cabeza, con victoria compartida si hay empate. Quien llegue en mitad de la partida entra en la ronda siguiente.
 - **Elige el siguiente destino.** Después de los resultados tienes diez segundos para votar entre los otros dos mapas. Puedes cambiar tu voto. El servidor resuelve los empates y la abstención; salir de la cola retira tu voto. El servidor comienza en Estación de Relevo.
@@ -51,9 +51,9 @@ Puedes abrir **Cómo jugar** en una sesión de un solo cliente para practicar co
 Necesitas **Roblox Studio** y **[Rojo 7.7.1](https://github.com/rojo-rbx/rojo/releases/tag/v7.7.1)** para compilar el lugar desde el código fuente. El archivo de la versión se abre directamente en Studio.
 
 ```powershell
-git clone --branch input/mobile-alpha https://github.com/Pochonski/umbral-4.git
+git clone --branch fix/read-and-hide https://github.com/Pochonski/umbral-4.git
 cd umbral-4
-git switch input/mobile-alpha
+git switch fix/read-and-hide
 git rev-parse HEAD
 rojo build default.project.json -o Umbral4.rbxlx
 Get-FileHash Umbral4.rbxlx -Algorithm SHA256
@@ -69,7 +69,7 @@ Get-FileHash Umbral4.rbxlx -Algorithm SHA256
 | [`map`](map) | Arena y vestíbulo editables en Studio |
 | [`tests`](tests) | Pruebas de reglas e integración multijugador |
 
-El servidor envía cada placa solo a los jugadores con alcance, ángulo y línea de visión válidos. Cuando recibe un código, revisa esas condiciones de nuevo y aplica el límite de intentos. El cliente dibuja la placa, lee el teclado y presenta el resultado.
+El servidor descubre códigos con alcance, ángulo de observación y línea de visión válidos, comprobando que se observa el frente de la placa. Guarda cada descubrimiento durante las vidas de ambos y la ronda. Al recibir un código valida ese permiso, vida, ronda, protección y límite de intentos; no exige seguir mirando. El cliente oculta visualmente las placas fuera de vista y no puede declarar descubrimientos.
 
 **Migración obligatoria de esta candidata:** compila y abre una vez el lugar completo. Actualizar solo scripts sobre una copia anterior no instala las plantillas ni las miniaturas de los nuevos mapas.
 

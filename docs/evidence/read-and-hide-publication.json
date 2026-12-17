@@ -1,0 +1,87 @@
+{
+  "verifiedAtUtc": "2026-12-17T02:36:50.152Z",
+  "codeCommit": "f001bfce6dacc8697c751b34ebed7320e01a255b",
+  "publishedVersion": 10,
+  "placeId": 108621602473142,
+  "universeId": 10777463487,
+  "publicationHistory": {
+    "nextCursor": "version_2zwAAAaHs1CnvoTM",
+    "hasMore": false,
+    "placeVersions": [
+      {
+        "version": "10",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 1,
+        "isPublished": true,
+        "publishStatus": 1,
+        "hasNotes": false,
+        "createdTime": "2026-12-17T02:33:41.249Z",
+        "createdBy": 12011803732
+      },
+      {
+        "version": "7",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 2,
+        "isPublished": true,
+        "publishStatus": 2,
+        "hasNotes": false,
+        "createdTime": "2026-12-17T01:53:31.463Z",
+        "createdBy": 12011803732
+      },
+      {
+        "version": "5",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 2,
+        "isPublished": true,
+        "publishStatus": 2,
+        "hasNotes": false,
+        "createdTime": "2026-12-17T00:41:05.536Z",
+        "createdBy": 12011803732
+      },
+      {
+        "version": "3",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 2,
+        "isPublished": true,
+        "publishStatus": 2,
+        "hasNotes": false,
+        "createdTime": "2026-11-18T04:04:49.775Z",
+        "createdBy": 12011803732
+      }
+    ]
+  },
+  "universe": {
+    "visibility": "PRIVATE",
+    "mobileEnabled": true,
+    "desktopEnabled": true,
+    "tabletEnabled": false
+  },
+  "canonicalSha256": "550c23a134499f5363e6edf336240420c59a5f0abd119d041b127e44e5ca3787",
+  "productionScripts": 14,
+  "qaIncluded": false,
+  "sourceComparisonMatches": 14,
+  "ci": {
+    "conclusion": "success",
+    "url": "https://github.com/Pochonski/umbral-4/actions/runs/49960595202"
+  },
+  "pr": "https://github.com/Pochonski/umbral-4/pull/6",
+  "draft": true,
+  "merged": false,
+  "humanRetestPending": true
+}

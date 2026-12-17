@@ -35,12 +35,16 @@ jobs:
         run: |
           mapfile -t scripts < <(git ls-files 'src/*.luau' 'tests/*.luau')
           luau-compile --null "${scripts[@]}"
-          luau-analyze src/client/InputBuffer.luau src/shared/Config.luau src/shared/Rules.luau src/shared/MapVote.luau
+          luau-analyze src/client/InputBuffer.luau src/client/TouchLayout.luau src/client/TouchLook.luau src/shared/Config.luau src/shared/Rules.luau src/shared/MapVote.luau
           luau tests/rules.luau
           luau tests/input_buffer.luau
           luau tests/map_vote.luau
+          luau tests/code_memory.luau
+          luau tests/touch_layout.luau
+          luau tests/touch_look.luau
           python3 tests/client_vote_regression.py "$(command -v luau)"
           python3 tests/mobile_input_regression.py "$(command -v luau)"
+          python3 tests/combat_memory_regression.py "$(command -v luau)"
           python3 tests/verify_new_maps.py
           python3 tools/build_maps.py
           python3 tools/build_previews.py

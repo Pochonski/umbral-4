@@ -1,0 +1,56 @@
+{
+  "codeChange": "read once and type from cover; omnidirectional occluded billboard",
+  "engine": {
+    "productionConstructorAndRender": true,
+    "checks": {
+      "1": "plate readable at target yaw 0",
+      "2": "plate readable at target yaw 90",
+      "3": "plate readable at target yaw 180",
+      "4": "plate readable at target yaw 270",
+      "5": "opaque cover hides learned billboard",
+      "6": "returning to view restores the same code",
+      "7": "target character replacement never shows old code",
+      "8": "round/map transition hides old plate",
+      "9": "out of range does not render",
+      "10": "server discovery ignores target rotation but requires sight"
+    },
+    "viewport": "1685, 1124",
+    "human": false,
+    "realRaycasts": true,
+    "simulatedPlayers": true
+  },
+  "smoke": {
+    "phoneOrientation": "Enum.ScreenOrientation.LandscapeSensor",
+    "network": true,
+    "character": true,
+    "viewport": "1685, 1124",
+    "terminal": true,
+    "context": true,
+    "gui": true
+  },
+  "console": "",
+  "networkSettingsUnchanged": {
+    "inDelay": 150,
+    "inJitter": 70,
+    "outDelay": 180,
+    "outLoss": 0.5,
+    "outJitter": 90,
+    "inLoss": 0.5
+  },
+  "pureTests": 50,
+  "newRegressions": 16,
+  "compiledScripts": 50,
+  "productionScripts": 14,
+  "qaIncluded": false,
+  "sha256": "550c23a134499f5363e6edf336240420c59a5f0abd119d041b127e44e5ca3787",
+  "mapsChanged": false,
+  "twoClientTestThisChange": false,
+  "physicalPhoneTestThisChange": false,
+  "humanReport": "Owner and friend completed first private playtest and reported directional plates and visibility-required attacks.",
+  "limitations": [
+    "No new two-client playtest: previous attempt exhausted available memory.",
+    "Single-client smoke is not combat over a real multiplayer transport.",
+    "Studio render fixtures use simulated players and real engine camera/BillboardGui/raycasts.",
+    "Inherited 3G shaping unchanged; not a new latency combat test."
+  ]
+}

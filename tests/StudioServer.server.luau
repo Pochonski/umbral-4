@@ -151,86 +151,80 @@ local function run()
     place(attacker, side, opposite)
     place(target, opposite, opposite + Vector3.xAxis)
     task.wait(.45)
-    assert(attacker.plates[targetId] == nil, "Facing away leaked a code")
-    pass("rear angle suppresses disclosure")
-
+    assert(attacker.plates[targetId] == nil, "Rear angle disclosed an unseen code")
     place(target, opposite, side)
-    local code = await("face-to-face disclosure", function() return attacker.plates[targetId] end)
+    local code = await("frontal forehead disclosure", function() return attacker.plates[targetId] end)
     assert(#code == 4)
-    pass("frontal unobstructed code received over the live remote")
+    pass("forehead code is discovered only after the target turns toward the observer")
 
     place(attacker, a, b)
     place(target, b, a)
-    attack(attacker, code, "spam")
-    await("rate limit under burst", function() return table.find(attacker.replies, "limited") end)
-    local misses, notices = 0, 0
-    for _, reply in attacker.replies do
-        if reply == "miss" then misses += 1 elseif reply == "limited" then notices += 1 end
-    end
-    assert(misses >= 1 and misses <= 2 and notices == 1)
-    assert(kills(attacker) == 0 and target.state.status == "alive")
-    bridge:FireClient(attacker.player, "sync")
-    await("hidden code has been revoked", function() return attacker.plates[targetId] == nil end)
-    pass("remembered code is rejected behind cover, sync is clean and a 32-message burst is limited")
-
-    wall:Destroy()
-    place(attacker, side, opposite)
-    place(target, opposite, side)
     task.wait(.55)
-    await("code is available again", function() return attacker.plates[targetId] == code end)
+    bridge:FireClient(attacker.player, "sync")
+    task.wait(.4)
+    assert(attacker.plates[targetId] == code, "Sync forgot a learned code behind cover")
+    pass("learned code survives hiding and a sync request")
+    local unknownCode = tostring((tonumber(code:sub(1, 1)) + 1) % 10) .. code:sub(2)
+    attack(attacker, unknownCode, "spam")
+    await("rate limit under burst", function() return table.find(attacker.replies, "limited") end)
+    assert(kills(attacker) == 0 and target.state.status == "alive")
+    pass("32 unknown-code messages are limited without an elimination")
+    task.wait(1.1)
 
     if type(args) == "table" and args.latencyEdges then
-        local cover = Instance.new("Part")
-        cover.Name = "QA Latency Cover"
-        cover.Anchored = true
-        cover.Size = Vector3.new(.6, 10, 2.4)
-        cover.Position = Vector3.new(0, 6, -38)
-        cover.Parent = workspace.UmbralWorld.ActiveArena
         for _, scenario in {"cover", "turn"} do
+            wall.Parent = nil
+            place(attacker, side, opposite)
+            place(target, opposite, side)
+            code = await("current code before transition", function() return attacker.plates[targetId] end)
             attacker.edge = nil
             local feedbackBefore = #attacker.replies
+            local beforeKills, beforeLife = kills(attacker), target.state.lifeId
             local changeAt = workspace:GetServerTimeNow() + 1.25
             bridge:FireClient(attacker.player, "coveredKeyboard",
                 attacker.state.roundId, attacker.state.lifeId, code, changeAt + .025, opposite + Vector3.yAxis * 1.5)
             while workspace:GetServerTimeNow() < changeAt do task.wait() end
             if scenario == "cover" then
-                place(target, Vector3.new(6, 3.4, -32.5), side)
+                wall.Parent = workspace.UmbralWorld.ActiveArena
+                wall.Position = (side + opposite) * .5 + Vector3.new(0, 2, 0)
+                wall.Size = Vector3.new(.55, 12, 5)
             else
                 place(target, opposite, opposite + Vector3.xAxis)
             end
-            local changed = workspace:GetServerTimeNow()
             local result = await("client visibility at final keystroke", function() return attacker.edge end)
             assert(not result.error, result.error)
-            assert(result.before, ("the client was not showing the plate before the transition (local plate parts=%d, viewport=%s)"):format(
-                result.visibleUi, result.frameSize
-            ))
-            await("server rejection after geometry changed", function()
-                return #attacker.replies > feedbackBefore and attacker.replies[#attacker.replies] == "miss"
+            assert(result.before, "Client did not display the code before the transition")
+            await("remembered code accepted after transition", function()
+                return #attacker.replies > feedbackBefore and table.find(attacker.replies, "hit", feedbackBefore + 1)
             end)
-            assert(kills(attacker) == 0 and target.state.status == "alive")
-            await("revocation arrives at client", function() return attacker.plates[targetId] == nil end)
-            print(("[UMBRAL EDGE] %s visibleBefore=%s visibleAtFourth=%s clientPressAfterChangeMs=%.1f server=miss"):format(
-                scenario, tostring(result.before), tostring(result.atSubmit), (result.pressedAt - changed) * 1000
-            ))
-            place(target, opposite, side)
-            await("reveal after returning to open view", function() return attacker.plates[targetId] == code end)
+            assert(kills(attacker) == beforeKills + 1)
+            print(("[UMBRAL EDGE] %s visibleBefore=%s visibleAtFourth=%s server=hit"):format(
+                scenario, tostring(result.before), tostring(result.atSubmit)))
+            wall.Parent = nil
+            await("respawn after memory attack", function()
+                return target.state.status == "alive" and target.state.lifeId > beforeLife
+            end)
         end
-        cover:Destroy()
-        pass("a valid code typed during cover or rear-angle transition is rejected by fresh server geometry")
+        pass("learned codes remain valid across coverage and target rotation under test latency")
     end
+    wall:Destroy()
+    place(attacker, side, opposite)
+    place(target, opposite, side)
+    code = await("code for keyboard test", function() return attacker.plates[targetId] end)
+    local baselineKills = kills(attacker)
 
     attack(attacker, {"malformed"})
     task.wait(.6)
     bridge:FireClient(attacker.player, "attack", attacker.state.roundId - 1, attacker.state.lifeId, code)
     task.wait(.55)
-    assert(kills(attacker) == 0 and target.state.status == "alive", "valid code accepted from an obsolete round")
+    assert(kills(attacker) == baselineKills and target.state.status == "alive", "valid code accepted from an obsolete round")
     attack(attacker, code, "keyboard")
     local keyboard = await("VirtualInput result", function() return attacker.keyboard end, 12)
     assert(keyboard.ok, tostring(keyboard.detail))
-    await("single keyboard kill credited", function() return kills(attacker) == 1 and target.state.status == "dead" end)
+    await("single keyboard kill credited", function() return kills(attacker) == baselineKills + 1 and target.state.status == "dead" end)
     attack(attacker, code, "repeat")
     task.wait(.45)
-    assert(kills(attacker) == 1)
+    assert(kills(attacker) == baselineKills + 1)
     pass("VirtualInput submitted a code and honored modal/text focus and camera transitions")
     print(("[UMBRAL INPUT] movementIntent=%s backspaceInjected=%s mainRowUsed=%d mainRowBlocked=%d keyboardHitMs=%.1f"):format(
         tostring(keyboard.detail.movementIntent), tostring(keyboard.detail.backspaceInjected),
@@ -246,7 +240,7 @@ local function run()
     assert(attacker.plates[targetId] == nil)
     task.wait(.55)
     attack(attacker, code)
-    assert(kills(attacker) == 1)
+    assert(kills(attacker) == baselineKills + 1)
     local nextCode = await("different code for the new life", function() return attacker.plates[targetId] end)
     assert(nextCode ~= code and target.state.status == "alive")
     pass("respawn restores a new life and invalidates the old code")

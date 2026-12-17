@@ -41,10 +41,10 @@ end)
 test("practice never sends attacks",function()
     view.modal="how";code("0917");assert(#sent==0);view.modal=nil
 end)
-for _,mode in {"menu","focused","settings","waiting","dead","spectator","protection"} do
+for _,mode in {"menu","focused","settings","controls","waiting","dead","spectator","protection"} do
     test(mode.." blocks code submission",function()
         GuiService.MenuIsOpen=mode=="menu";focused=mode=="focused"
-        view.modal=if mode=="settings" then "settings" else nil
+        view.modal=if mode=="settings" or mode=="controls" then mode else nil
         state.phase=if mode=="waiting" then "waiting" else "playing"
         state.status=if mode=="dead" then "dead" else "alive"
         state.participating=mode~="spectator";state.protectedUntil=if mode=="protection" then 101 else 0

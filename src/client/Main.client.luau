@@ -13,8 +13,10 @@ local Interface = require(script.Parent.Interface)
 local Maps = require(shared.Maps)
 local InputBuffer = require(script.Parent.InputBuffer)
 local CombatBindings = require(script.Parent.CombatBindings)
+local TouchCamera = require(script.Parent.TouchCamera)
 local player = Players.LocalPlayer
 local view = Interface.create(player:WaitForChild("PlayerGui"))
+local touchCamera = TouchCamera.create(player, view.touch.lookZone)
 local network = ReplicatedStorage:WaitForChild("UmbralNetwork")
 local map = workspace:WaitForChild("UmbralWorld"):WaitForChild("ActiveArena")
 local cover = Geometry.coverParams(map)
@@ -80,6 +82,7 @@ local function refreshCamera()
     local overview = state.phase ~= "playing" or not state.participating
     local aim = state.phase == "playing" and state.participating and state.status == "alive"
         and view.modal == nil and not GuiService.MenuIsOpen
+    touchCamera.setEnabled(aim and isTouch())
     -- Keep the cursor free while the in-round overlay is open, then restore the configured minimum.
     local minZoom = if not overview and not aim then math.min(
         player.CameraMaxZoomDistance, math.max(configuredMinZoom, overlayZoom)
@@ -96,7 +99,7 @@ local function refreshCamera()
         camera.CameraType = Enum.CameraType.Scriptable
         camera.CFrame = vista
         camera.Focus = CFrame.new(vistaTarget)
-    elseif camera and not overview and camera.CameraType == Enum.CameraType.Scriptable then
+    elseif camera and not overview and not (aim and isTouch()) and camera.CameraType == Enum.CameraType.Scriptable then
         camera.CameraType = Enum.CameraType.Custom
         local character = player.Character
         local humanoid = character and character:FindFirstChildOfClass("Humanoid")
@@ -105,6 +108,8 @@ local function refreshCamera()
 end
 
 local function openModal(name)
+    if view.touch.editor.isOpen() then view.touch.editor.closeSilently() end
+    view.editing(false)
     clearInput()
     view.showModal(name)
     refreshCamera()
@@ -118,35 +123,50 @@ end
 local function addPlate(code)
     local plate = Instance.new("Part")
     plate.Name = "Placa"
-    plate.Size = Vector3.new(Config.PlateWidth, Config.PlateHeight, .03)
+    plate.Size = Vector3.new(Config.PlateWidth, Config.PlateHeight, Config.PlateThickness)
     plate.Anchored = true
     plate.CanCollide, plate.CanQuery, plate.CanTouch = false, false, false
     plate.Transparency = 1
+    plate.Material = Enum.Material.SmoothPlastic
+    plate.Color = Color3.fromRGB(38, 52, 62)
     plate.CastShadow = false
     plate.Parent = plateFolder
 
     local gui = Instance.new("SurfaceGui")
     gui.Face = Enum.NormalId.Front
+    gui.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
+    gui.CanvasSize = Vector2.new(252, 84)
     gui.AlwaysOnTop = false
     gui.Enabled = false
     gui.LightInfluence = 0
     gui.Brightness = 1
-    gui.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
-    gui.CanvasSize = Vector2.new(252, 84)
     gui.Parent = plate
 
     local label = Instance.new("TextLabel")
     label.Text = code
-    label.Size = UDim2.fromScale(1, 1)
+    label.Name = "Código"
+    label.Size = UDim2.fromScale(.88, .74)
+    label.Position = UDim2.fromScale(.06, .13)
     label.BackgroundColor3 = Color3.fromRGB(255, 236, 183)
     label.TextColor3 = Color3.fromRGB(22, 35, 43)
     label.TextSize = 69
+    label.TextScaled = true
     label.Font = Enum.Font.RobotoMono
     label.BorderSizePixel = 0
     label.Parent = gui
     local edges = Instance.new("UICorner")
-    edges.CornerRadius = UDim.new(0, 10)
+    edges.CornerRadius = UDim.new(0, 4)
     edges.Parent = label
+    for _, position in {Vector2.new(.025, .15), Vector2.new(.975, .15), Vector2.new(.025, .85), Vector2.new(.975, .85)} do
+        local fastener = Instance.new("Frame")
+        fastener.Name = "Remache"
+        fastener.AnchorPoint = Vector2.new(.5, .5)
+        fastener.Position = UDim2.fromScale(position.X, position.Y)
+        fastener.Size = UDim2.fromOffset(3, 3)
+        fastener.BackgroundColor3 = Color3.fromRGB(171, 188, 190)
+        fastener.BorderSizePixel = 0
+        fastener.Parent = gui
+    end
 
     return plate, gui
 end
@@ -235,15 +255,17 @@ view.vote.leave.Activated:Connect(function() network.Request:FireServer("ready",
 
 local function applyOptions()
     UserInputService.MouseDeltaSensitivity = sensitivity
-    view.options(sensitivity, volume, reduced)
+    view.options(if isTouch() then touchCamera.sensitivity else sensitivity, volume, reduced)
 end
 
 view.controls.sensitivityDown.Activated:Connect(function()
-    sensitivity = math.max(.25, sensitivity - .15)
+    if isTouch() then touchCamera.setSensitivity(touchCamera.sensitivity - .15)
+    else sensitivity = math.max(.25, sensitivity - .15) end
     applyOptions()
 end)
 view.controls.sensitivityUp.Activated:Connect(function()
-    sensitivity = math.min(2, sensitivity + .15)
+    if isTouch() then touchCamera.setSensitivity(touchCamera.sensitivity + .15)
+    else sensitivity = math.min(2, sensitivity + .15) end
     applyOptions()
 end)
 view.controls.volumeDown.Activated:Connect(function()
@@ -260,6 +282,16 @@ view.controls.motion.Activated:Connect(function()
     reduced = not reduced
     applyOptions()
 end)
+
+view.controls.layout.Activated:Connect(function()
+    clearInput()
+    view.showModal(nil)
+    view.modal = "controls"
+    view.editing(true)
+    view.touch.openEditor()
+    refreshCamera()
+end)
+view.touch.onEditClosed = function() openModal("settings") end
 
 -- All physical and touch bindings enter this same guarded buffer.
 local function enterValue(digit)
@@ -295,7 +327,10 @@ local combatContext = CombatBindings.create(view.touch, enterValue, function() e
 end)
 UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(function()
     clearInput()
+    if not isTouch() and view.touch.editor.isOpen() then openModal("settings") end
     view.inputMode(isTouch())
+    applyOptions()
+    refreshCamera()
     lastViewport = nil
     view.state(state, player.UserId, supported())
 end)
@@ -332,28 +367,32 @@ local function renderPlates(camera)
     local rendering = map:GetAttribute("Revision") == state.mapRevision and #map:GetChildren() == 1
         and state.phase == "playing" and state.status == "alive" and not view.modal and not GuiService.MenuIsOpen
     local observer = if rendering and root and head then Geometry.pose(root, head) else nil
+    if observer then observer.eye = origin end
     for id, plate in plates do
         local visible = false
+        local boardVisible = false
         if observer then
             local playerTarget = Players:GetPlayerByUserId(id)
             local character = playerTarget and playerTarget.Character
             local targetRoot = character and character:FindFirstChild("HumanoidRootPart")
             local targetHead = character and character:FindFirstChild("Head")
-            if targetRoot and targetHead then
-                local target = Geometry.withPlate(Geometry.pose(targetRoot, targetHead), targetHead.Size.Z)
+            if targetRoot and targetHead and character:GetAttribute("UmbralLifeId") == plate.lifeId then
+                local target = Geometry.withPlate(Geometry.pose(targetRoot, targetHead), targetHead.Size.Y, targetHead.Size.Z)
                 local _, inFrame = camera:WorldToViewportPoint(target.plate.Position)
-                visible = inFrame and target.plate.LookVector:Dot(origin - target.plate.Position) > 0
-                    and Geometry.eligible(observer, target, cover)
-                if visible then plate.part.CFrame = target.plate end
+                boardVisible = inFrame and Geometry.inView(observer, target, cover)
+                visible = boardVisible and Geometry.frontReadable(observer, target)
+                plate.part.CFrame = target.plate
             end
         end
         if plate.gui.Enabled ~= visible then plate.gui.Enabled = visible end
+        local transparency = if boardVisible then 0 else 1
+        if plate.part.Transparency ~= transparency then plate.part.Transparency = transparency end
     end
     debug.profileend()
 end
 
 local nextUpdate = 0
-RunService:BindToRenderStep("UmbralHUD", Enum.RenderPriority.Camera.Value + 1, function()
+RunService:BindToRenderStep("UmbralHUD", Enum.RenderPriority.Camera.Value + 2, function()
     local camera = workspace.CurrentCamera
     if not camera then return end
     if camera.ViewportSize ~= lastViewport then
