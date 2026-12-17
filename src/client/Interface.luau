@@ -1,6 +1,7 @@
 local TweenService = game:GetService("TweenService")
 local GuiService = game:GetService("GuiService")
 local Lobby = require(script.Parent.Lobby)
+local TouchControls = require(script.Parent.TouchControls)
 local MapSelection = require(script.Parent.MapSelection)
 local Maps = require(game:GetService("ReplicatedStorage").UmbralShared.Maps)
 
@@ -184,7 +185,7 @@ function Interface.create(playerGui)
         UDim2.fromOffset(32, 266), UDim2.fromOffset(476, 34), Enum.Font.RobotoMono)
     local demoNote = label(how, "Escribe el código para probar el ataque", 14, center, ink,
         UDim2.fromOffset(32, 310), UDim2.fromOffset(476, 23))
-    label(how, "RETROCESO  /  BORRAR DÍGITO", 11, center, muted,
+    local eraseHint = label(how, "RETROCESO  /  BORRAR DÍGITO", 11, center, muted,
         UDim2.fromOffset(32, 340), UDim2.fromOffset(476, 18), Enum.Font.RobotoMono)
     local settings = canvas(modal, "Ajustes", UDim2.fromScale(1, 1), UDim2.fromScale(0, 0), zero, panel, 1)
     local sensitivity = label(settings, "", 16, nil, ink, UDim2.fromOffset(32, 133), UDim2.fromOffset(340, 42))
@@ -203,6 +204,7 @@ function Interface.create(playerGui)
     local view = {
         gui = gui, play = playButton, how = howButton, settings = settingsButton,
         close = closeButton, controls = settingsButtons, modal = nil, reduced = false,
+        touch = TouchControls.create(playerGui), isTouch = false,
     }
     view.vote = MapSelection.create(playerGui, function() return view.reduced end)
     local optionFeedback = {}
@@ -211,21 +213,90 @@ function Interface.create(playerGui)
     end
     table.insert(optionFeedback, Lobby.buttonFeedback(closeButton, function() return view.reduced end, true))
 
+    local desktop = {}
+    for _, item in modal:GetDescendants() do
+        if item:IsA("GuiObject") then
+            desktop[item] = {position=item.Position, size=item.Size,
+                textSize=if item:IsA("TextLabel") or item:IsA("TextButton") then item.TextSize else nil}
+        end
+    end
+    local function rect(item, x, y, width, height)
+        item.Position, item.Size = UDim2.fromOffset(x,y), UDim2.fromOffset(width,height)
+    end
+    function view.inputMode(touch)
+        view.isTouch = touch
+        gui.ScreenInsets = if touch then Enum.ScreenInsets.CoreUISafeInsets else Enum.ScreenInsets.DeviceSafeInsets
+        gui.SafeAreaCompatibility = Enum.SafeAreaCompatibility.None
+        lobby.inputMode(touch)
+        settingsHint.Visible = not touch
+        settingsButtons.sensitivityDown.Visible = not touch
+        settingsButtons.sensitivityUp.Visible = not touch
+        sensitivity.Text = if touch then "Cámara · Desliza para mirar" else string.format("Sensibilidad  ·  %d %%", math.round((view.sensitivityValue or 1)*100))
+        instructions.Text = if touch then "Muévete con el joystick. Desliza la zona libre para mirar y toca los cuatro números de la placa rival. El cuarto ataca."
+            else "Muévete con WASD, salta con Espacio y mira con el ratón. Cuando veas la placa de un rival, escribe los cuatro dígitos."
+        eraseHint.Text = if touch then "⌫ BORRA UN DÍGITO   /   × LIMPIA" else "RETROCESO  /  BORRAR DÍGITO"
+        for item, props in desktop do
+            item.Position, item.Size = props.position, props.size
+            if props.textSize then item.TextSize = props.textSize end
+        end
+        modal.Size = UDim2.fromOffset(if touch then 400 else 540, if touch then 304 else 440)
+        if touch then
+            rect(modalTitle,20,18,360,34); modalTitle.TextSize=24
+            rect(instructions,20,63,360,55); instructions.TextSize=15
+            rect(samplePlate,20,127,108,42); samplePlate.TextSize=32
+            rect(demoDigits,140,127,240,42)
+            rect(demoNote,20,181,360,24); demoNote.TextSize=14
+            rect(eraseHint,20,211,360,18)
+            rect(sensitivity,20,65,230,50); sensitivity.TextSize=15
+            rect(volume,20,123,230,50); volume.TextSize=15
+            rect(settingsButtons.sensitivityDown,258,65,54,50)
+            rect(settingsButtons.sensitivityUp,326,65,54,50)
+            rect(settingsButtons.volumeDown,258,123,54,50)
+            rect(settingsButtons.volumeUp,326,123,54,50)
+            rect(settingsButtons.motion,20,181,360,50); settingsButtons.motion.TextSize=13
+            rect(closeButton,20,242,360,50)
+        end
+        -- Decorative header/separator and session note are redundant in the compact dialog.
+        for _, item in modal:GetChildren() do
+            if item:IsA("TextLabel") and item ~= modalTitle then item.Visible = not touch end
+            if item:IsA("Frame") and (item.Name=="Separador" or item.Name=="Acento") then item.Visible=not touch end
+        end
+        for _, item in settings:GetChildren() do
+            if item:IsA("TextLabel") and item ~= sensitivity and item ~= volume then item.Visible=not touch end
+        end
+    end
     function view.resize(viewport)
         local scale = math.clamp(math.min(viewport.X / 680, viewport.Y / 620), .46, 1.15)
-        lobby.resize(viewport)
-        view.vote.resize(viewport)
+        lobby.resize(viewport, gui.AbsoluteSize)
+        view.vote.resize(viewport, view.isTouch, gui.AbsoluteSize)
         deathScale.Scale, resultScale.Scale = scale, scale
         local topLeft, bottomRight = GuiService:GetGuiInset()
-        modalSafe.Position = UDim2.fromOffset(topLeft.X, topLeft.Y)
-        modalSafe.Size = UDim2.new(1, -topLeft.X - bottomRight.X, 1, -topLeft.Y - bottomRight.Y)
-        modalScale.Scale = math.min(1.2, viewport.Y / 720, math.max(.1, (viewport.X - topLeft.X - bottomRight.X - 48) / 540),
-            math.max(.1, (viewport.Y - topLeft.Y - bottomRight.Y - 48) / 440))
-        for _, scaleObject in topScales do scaleObject.Scale = scale end
+        if view.isTouch then
+            modalSafe.Position, modalSafe.Size = UDim2.fromScale(0,0), UDim2.fromScale(1,1)
+            local available = gui.AbsoluteSize
+            local reserve = if view.modal == "how" then 184 else 0
+            modal.Position = UDim2.new(.5, -reserve/2, .5, 0)
+            modalScale.Scale = math.min(1.1, (available.X-reserve-24)/400, (available.Y-12)/304)
+            upper.Position = UDim2.new(.5,0,0,8)
+            bottom.Position = UDim2.new(.5,0,1,-8)
+            for _, scaleObject in topScales do scaleObject.Scale = math.min(.75, available.Y/400, available.X/680) end
+        else
+            modalSafe.Position = UDim2.fromOffset(topLeft.X, topLeft.Y)
+            modalSafe.Size = UDim2.new(1, -topLeft.X - bottomRight.X, 1, -topLeft.Y - bottomRight.Y)
+            modal.Position = UDim2.fromScale(.5,.5)
+            modalScale.Scale = math.min(1.2, viewport.Y / 720, math.max(.1, (viewport.X - topLeft.X - bottomRight.X - 48) / 540),
+                math.max(.1, (viewport.Y - topLeft.Y - bottomRight.Y - 48) / 440))
+            upper.Position = UDim2.new(.5,0,0,27)
+            bottom.Position = UDim2.new(.5,0,1,-47)
+            for _, scaleObject in topScales do scaleObject.Scale = scale end
+        end
+        view.touch.resize(view.modal == "how")
     end
 
     function view.showModal(name)
         view.modal = name
+        local camera = workspace.CurrentCamera
+        if camera then view.resize(camera.ViewportSize) end
         modalShade.Visible = name ~= nil
         modalTitle.Text = if name == "how" then "Cómo jugar" else "Ajustes"
         how.Visible, settings.Visible = name == "how", name == "settings"
@@ -235,7 +306,8 @@ function Interface.create(playerGui)
         view.reduced = reduce
         lobby.options(reduce)
         for _, refresh in optionFeedback do refresh() end
-        sensitivity.Text = string.format("Sensibilidad  ·  %d %%", math.round(sensitivityValue * 100))
+        view.sensitivityValue = sensitivityValue
+        sensitivity.Text = if view.isTouch then "Cámara · Desliza para mirar" else string.format("Sensibilidad  ·  %d %%", math.round(sensitivityValue * 100))
         volume.Text = string.format("Efectos  ·  %d %%", math.round(volumeValue * 100))
         settingsButtons.motion.Text = if reduce then "Movimiento reducido  ·  Activado" else "Movimiento reducido  ·  Desactivado"
     end
@@ -289,7 +361,7 @@ function Interface.create(playerGui)
         playButton.AutoButtonColor = false
         playButton.BackgroundColor3 = if supported then gold else wash
         playButton.TextColor3 = if supported then dark else ink
-        playButton.Text = if not supported then "Requiere teclado y ratón"
+        playButton.Text = if not supported then "Usa teclado o pantalla táctil"
             elseif state.ready then "Salir de la cola" else "Jugar"
         local ownKills = 0
         local leaderKills = 0

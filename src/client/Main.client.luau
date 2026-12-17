@@ -12,6 +12,7 @@ local Geometry = require(shared.Geometry)
 local Interface = require(script.Parent.Interface)
 local Maps = require(shared.Maps)
 local InputBuffer = require(script.Parent.InputBuffer)
+local CombatBindings = require(script.Parent.CombatBindings)
 local player = Players.LocalPlayer
 local view = Interface.create(player:WaitForChild("PlayerGui"))
 local network = ReplicatedStorage:WaitForChild("UmbralNetwork")
@@ -60,7 +61,11 @@ local function playSound(sound, level)
 end
 
 local function supported()
-    return UserInputService.KeyboardEnabled and UserInputService.MouseEnabled
+    return UserInputService.PreferredInput ~= Enum.PreferredInput.Gamepad
+end
+
+local function isTouch()
+    return UserInputService.PreferredInput == Enum.PreferredInput.Touch
 end
 
 local function clearInput()
@@ -256,30 +261,12 @@ view.controls.motion.Activated:Connect(function()
     applyOptions()
 end)
 
-local numberKeys = {}
-for i, name in { "Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine" } do
-    numberKeys[Enum.KeyCode[name]] = tostring(i - 1)
-    numberKeys[Enum.KeyCode["Keypad" .. name]] = tostring(i - 1)
-end
-
-local down = {}
-local function keyPressed(input)
-    local key = input.KeyCode
-    if key == Enum.KeyCode.Escape then
-        clearInput()
-        return
-    end
+-- All physical and touch bindings enter this same guarded buffer.
+local function enterValue(digit)
     if GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox() then return end
-    if key == Enum.KeyCode.M and view.modal ~= "how" then
-        openModal(if view.modal then nil else "settings")
-        return
-    end
     local practice = view.modal == "how"
     if not practice and (view.modal or state.phase ~= "playing" or not state.participating
         or state.status ~= "alive" or workspace:GetServerTimeNow() < state.protectedUntil) then return end
-    local digit = numberKeys[key]
-    if down[key] or (not digit and key ~= Enum.KeyCode.Backspace) then return end
-    down[key] = true
     local now = os.clock()
     local display, completed
     if digit then
@@ -287,7 +274,6 @@ local function keyPressed(input)
     else
         display = InputBuffer.erase(inputBuffer, now)
     end
-
     receiptUntil = if completed then now + (if practice then Config.InputTimeout else .12) else 0
     view.digits(display)
     if practice then
@@ -303,20 +289,38 @@ local function keyPressed(input)
     end
 end
 
-UserInputService.InputBegan:Connect(keyPressed)
-UserInputService.InputEnded:Connect(function(input) down[input.KeyCode] = nil end)
+local combatContext = CombatBindings.create(view.touch, enterValue, function() enterValue(nil) end, clearInput, function()
+    if GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox() or view.modal == "how" then return end
+    openModal(if view.modal then nil else "settings")
+end)
+UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(function()
+    clearInput()
+    view.inputMode(isTouch())
+    lastViewport = nil
+    view.state(state, player.UserId, supported())
+end)
 UserInputService.WindowFocusReleased:Connect(function()
-    table.clear(down)
     clearInput()
 end)
-UserInputService.TextBoxFocused:Connect(clearInput)
+UserInputService.TextBoxFocused:Connect(function()
+    clearInput()
+    combatContext.Enabled = false
+end)
+UserInputService.TextBoxFocusReleased:Connect(function()
+    combatContext.Enabled = not GuiService.MenuIsOpen
+end)
 GuiService.MenuOpened:Connect(function()
+    combatContext.Enabled = false
     clearInput()
     refreshCamera()
 end)
-GuiService.MenuClosed:Connect(refreshCamera)
+GuiService.MenuClosed:Connect(function()
+    combatContext.Enabled = UserInputService:GetFocusedTextBox() == nil
+    refreshCamera()
+end)
 workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(refreshCamera)
 GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(function() lastViewport = nil end)
+view.gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(function() lastViewport = nil end)
 
 local function renderPlates(camera)
     if not next(plates) then return end
@@ -362,9 +366,13 @@ RunService:BindToRenderStep("UmbralHUD", Enum.RenderPriority.Camera.Value + 1, f
         nextUpdate = now + .1
         if InputBuffer.expire(inputBuffer, now) or (receiptUntil > 0 and now >= receiptUntil) then clearInput() end
         view.updateTime(state, workspace:GetServerTimeNow())
+        view.touch.state(isTouch(), state.phase == "playing" and state.participating and state.status == "alive" and not view.modal,
+            view.modal == "how", GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox() ~= nil
+                or (view.modal ~= "how" and workspace:GetServerTimeNow() < state.protectedUntil))
     end
 end)
 
+view.inputMode(isTouch())
 view.state(state, player.UserId, supported())
 view.digits("")
 applyOptions()

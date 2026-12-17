@@ -1,0 +1,113 @@
+{
+  "recordedAtUtc": "2026-12-17T01:57:52.818Z",
+  "codeCommit": "a6b8c039e77aea4c3d6796153dbdf7c3675e729f",
+  "canonicalBuildSha256": "9b2dd1744f82a28f5d66efbdf59b9e540fcfec0dce81b06af4491d1f7989cece",
+  "publishedVersion": 7,
+  "universe": {
+    "response": "GET https://apis.roblox.com/cloud/v2/universes/10777463487 -> 200 OK",
+    "body": {
+      "path": "universes/10777463487",
+      "createTime": "2026-11-18T04:04:17.023Z",
+      "updateTime": "2026-12-17T00:58:33.015Z",
+      "displayName": "Pochonskii's Place: 11182026_1",
+      "description": "Umbral 4 es un juego competitivo multijugador: localiza rivales, lee el número de cuatro dígitos sobre su cabeza y escríbelo para eliminarlos. Muévete, aprovecha las coberturas y compite en tres mapas industriales. Alfa privada para pruebas con teclado y ratón.",
+      "user": "users/12011803732",
+      "visibility": "PRIVATE",
+      "voiceChatEnabled": true,
+      "ageRating": "AGE_RATING_UNSPECIFIED",
+      "desktopEnabled": true,
+      "mobileEnabled": true,
+      "tabletEnabled": false,
+      "consoleEnabled": false,
+      "vrEnabled": false,
+      "rootPlace": "universes/10777463487/places/108621602473142",
+      "templateRootPlace": ""
+    }
+  },
+  "place": {
+    "response": "GET https://apis.roblox.com/cloud/v2/universes/10777463487/places/108621602473142 -> 200 OK",
+    "body": {
+      "path": "universes/10777463487/places/108621602473142",
+      "createTime": "2026-11-18T04:04:16.746Z",
+      "updateTime": "2026-12-17T01:53:31.342Z",
+      "displayName": "Pochonskii's Place: 11182026_1",
+      "description": "Umbral 4 es un juego competitivo multijugador: localiza rivales, lee el número de cuatro dígitos sobre su cabeza y escríbelo para eliminarlos. Muévete, aprovecha las coberturas y compite en tres mapas industriales. Alfa privada para pruebas con teclado y ratón.",
+      "serverSize": 8,
+      "root": true,
+      "universeRuntimeCreation": false,
+      "templatePlace": ""
+    }
+  },
+  "history": {
+    "response": "GET https://apis.roblox.com/place-version-history-api/v1/108621602473142/history?isPublished=true&pageSize=5 -> 200 OK",
+    "body": {
+      "nextCursor": "version_2zwAAAaHs1CnvoTM",
+      "hasMore": false,
+      "placeVersions": [
+        {
+          "version": "7",
+          "title": null,
+          "description": null,
+          "contributors": [
+            12011803732
+          ],
+          "saveType": 2,
+          "isPublished": true,
+          "publishStatus": 1,
+          "hasNotes": false,
+          "createdTime": "2026-12-17T01:53:31.463Z",
+          "createdBy": 12011803732
+        },
+        {
+          "version": "5",
+          "title": null,
+          "description": null,
+          "contributors": [
+            12011803732
+          ],
+          "saveType": 2,
+          "isPublished": true,
+          "publishStatus": 2,
+          "hasNotes": false,
+          "createdTime": "2026-12-17T00:41:05.536Z",
+          "createdBy": 12011803732
+        },
+        {
+          "version": "3",
+          "title": null,
+          "description": null,
+          "contributors": [
+            12011803732
+          ],
+          "saveType": 2,
+          "isPublished": true,
+          "publishStatus": 2,
+          "hasNotes": false,
+          "createdTime": "2026-11-18T04:04:49.775Z",
+          "createdBy": 12011803732
+        }
+      ]
+    }
+  },
+  "inventory": {
+    "universe": 10777463487,
+    "mobileModules": true,
+    "qa": [],
+    "scripts": 14,
+    "orientation": "Enum.ScreenOrientation.LandscapeSensor",
+    "minPlayers": 2,
+    "version": 7,
+    "place": 108621602473142
+  },
+  "sourceComparison": {
+    "modules": 14,
+    "matchingCanonicalSources": 14,
+    "normalization": "CRLF to LF"
+  },
+  "permissionResult": "applied: universe:write true after renewed user authorization",
+  "humanPhonePlaytest": false,
+  "physicalMultitouchVerified": false,
+  "audienceChanged": false,
+  "pullRequestsMerged": false,
+  "note": "Published from verified Studio model; local XML hash identifies reproducible input, not cloud binary."
+}
