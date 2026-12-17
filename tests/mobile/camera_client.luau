@@ -32,6 +32,14 @@ assert(before:Dot(workspace.CurrentCamera.CFrame.LookVector)>.99999,"Digit butto
 local stick=g.TouchGui.TouchControlFrame.ThumbstickFrame
 local angle=drag(stick.AbsolutePosition+stick.AbsoluteSize/2,Vector2.new(15,0))
 assert(angle<.2,"Joystick region leaked into camera gesture")
+local digit=g.UmbralTouch.Teclado.Digito1
+local digitAngle=drag(digit.AbsolutePosition+digit.AbsoluteSize/2,Vector2.new(-30,0))
+assert(digitAngle<.2,"A drag starting on a number claimed camera look")
+local jump=g.TouchGui.TouchControlFrame.JumpButton
+local jumpAngle=drag(jump.AbsolutePosition+jump.AbsoluteSize/2,Vector2.new(-15,0))
+assert(jumpAngle<.2,"Jump region claimed camera look")
+local crossingAngle=drag(digit.AbsolutePosition+Vector2.new(-24,20),Vector2.new(80,0))
+assert(crossingAngle>25,"A look drag froze when crossing the number buttons")
 click(g.UmbralTouch.Ajustes)
 assert(g.Umbral4.Panel.Visible and P.Character.Humanoid.AutoRotate,"Opening settings did not restore native avatar state")
 local settings=g.Umbral4.Panel.ZonaSegura.Contenido.Ajustes
@@ -42,5 +50,7 @@ click(assert(plus));click(assert(back))
 local second=drag(Vector2.new(300,120),Vector2.new(40,0))
 assert(second>first*1.05,"Increasing sensitivity did not increase actual camera rotation")
 return {human=false,virtualPointer=true,physicalMultitouch=false,firstDegrees=first,increasedDegrees=second,
-    joystickCameraLeakDegrees=angle,checks={"free-zone camera gesture","digits do not rotate camera",
-    "native joystick region excludes look gestures","settings restore AutoRotate","sensitivity increases actual rotation"}}
+    joystickCameraLeakDegrees=angle,digitStartDegrees=digitAngle,jumpStartDegrees=jumpAngle,crossingDegrees=crossingAngle,
+    checks={"free-zone camera gesture","digits do not rotate camera","native joystick region excludes look gestures",
+    "number-button drag does not claim look","jump drag does not claim look","camera drag continues across controls",
+    "settings restore AutoRotate","sensitivity increases actual rotation"}}

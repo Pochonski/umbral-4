@@ -1,5 +1,7 @@
 # Placa frontal y controles móviles personalizables
 
+> El playtest físico posterior detectó un problema con el dedo derecho. Ver la [corrección de captura táctil](camara-tactil-correccion.md); la validación con ratón virtual de este informe no equivale a multitouch físico.
+
 Informe para el propietario y ChatGPT. Se conserva el PR #6 en borrador sobre #5. El propietario y su amigo probaron la versión 10 y aclararon la dirección final: placa material sobre la frente, legible solo desde delante, manteniendo la posibilidad de memorizar el código y escribirlo después de esconderse. Además solicitaron botones más transparentes, números mayores, joystick elevado y edición de tamaño, posición y sensibilidad táctil.
 
 ## Cambios

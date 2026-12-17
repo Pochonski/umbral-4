@@ -1,0 +1,39 @@
+{
+  "engine": {
+    "firstDegrees": 22.13904467943214,
+    "digitStartDegrees": 0,
+    "checks": {
+      "1": "free-zone camera gesture",
+      "2": "digits do not rotate camera",
+      "3": "native joystick region excludes look gestures",
+      "4": "number-button drag does not claim look",
+      "5": "jump drag does not claim look",
+      "6": "camera drag continues across controls",
+      "7": "settings restore AutoRotate",
+      "8": "sensitivity increases actual rotation"
+    },
+    "joystickCameraLeakDegrees": 0,
+    "physicalMultitouch": false,
+    "virtualPointer": true,
+    "jumpStartDegrees": 0,
+    "human": false,
+    "crossingDegrees": 44.27807768479467,
+    "increasedDegrees": 25.026746235201013
+  },
+  "deviceRestored": {
+    "device": "default",
+    "saved": "Enum.SavedQualitySetting.QualityLevel5",
+    "play": "Enum.QualityLevel.Level10",
+    "edit": "Enum.QualityLevel.Level10"
+  },
+  "newSyntheticTouchRegressions": 11,
+  "pureTestsTotal": 73,
+  "compiledLuauFiles": 58,
+  "productionScripts": 18,
+  "qaIncluded": false,
+  "canonicalSha256": "b74993c07681b9e8bdbb590e00a3602e1a5e4aae6ab3b69a10c4780aa993560d",
+  "physicalTouchRetestPending": true,
+  "twoPlayerRetestPending": true,
+  "scope": "Only touch gesture acquisition/routing and regression tests. No map, combat, controls layout or server changes.",
+  "knownVsUnknown": "User reported failure on physical phone. Previous mouse fallback worked. Exact physical event trace unavailable; replaced GUI-dependent touch path with dedicated touch signals and per-finger ownership."
+}

@@ -48,7 +48,7 @@ function TouchControls.create(playerGui)
     })
     make("UICorner", settings, {CornerRadius = UDim.new(0, 6)})
     local lookZone = make("Frame", gui, {Name="Mirar", Size=UDim2.fromScale(1,1), BackgroundTransparency=1,
-        Active=true, Visible=false, ZIndex=1})
+        Active=false, Visible=false, ZIndex=1})
     local view = {gui = gui, pad = pad, digits = digits, erase = erase, clear = clear, settings = settings, lookZone=lookZone}
     local profile, practiceMode, nativeVisible = nil, false, false
     local previousWidth, previousHeight
