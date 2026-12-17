@@ -12,6 +12,16 @@ local lastCharacter
 local echoes={}
 local savedPreviews,partialPreviews,attackStarted
 local virtual=assert(game:GetService("UserInputService"):CreateVirtualInput())
+local mobile=workspace:GetAttribute("UmbralMobileQA")==true
+local mobileKeys=0
+local function clickMobile(button)
+    assert(game:GetService("UserInputService").PreferredInput==Enum.PreferredInput.Touch,"Select iPhone 7 device emulator in EACH test client before running mobile QA")
+    local inset=game:GetService("GuiService"):GetGuiInset()
+    -- This integration preset is iPhone 7, whose viewport has no camera cutout.
+    local p=button.AbsolutePosition+button.AbsoluteSize/2+inset
+    virtual:SendMousePosition(p);virtual:SendMouseButton(p,Enum.UserInputType.MouseButton1,true,0)
+    task.wait(.05);virtual:SendMouseButton(p,Enum.UserInputType.MouseButton1,false,0);task.wait(.08)
+end
 local function previewMode(mode)
     if partialPreviews then partialPreviews:Destroy();partialPreviews=nil end
     if savedPreviews then savedPreviews.Parent=R;savedPreviews=nil end
@@ -119,7 +129,10 @@ Run.PreRender:Connect(function(dt)
     end
 end)
 bridge.OnClientEvent:Connect(function(action,value)
-    if action=="ready" then network.Request:FireServer("ready",true)
+    if action=="ready" then
+        if mobile then
+            clickMobile(P.PlayerGui.UmbralTerminal.ZonaSegura.Terminal.Jugar)
+        else network.Request:FireServer("ready",true) end
     elseif action=="vote" then network.Request:FireServer("vote",state.vote.id,value)
     elseif action=="previewMode" then previewMode(value)
     elseif action=="voteButton" then
@@ -137,7 +150,17 @@ bridge.OnClientEvent:Connect(function(action,value)
         local camera=workspace.CurrentCamera;camera.CameraType=Enum.CameraType.Scriptable
         camera.CFrame=CFrame.lookAt(P.Character.Head.Position,opponent.Character.Head.Position)
     elseif action=="staleAttack" then network.SubmitCode:FireServer(value.round,value.life,value.code)
-    elseif action=="attack" then attackStarted=os.clock();network.SubmitCode:FireServer(state.roundId,state.lifeId,value)
+    elseif action=="attack" then
+        attackStarted=os.clock()
+        if mobile then
+            local touch=P.PlayerGui.UmbralTouch
+            assert(touch.Enabled and touch.Teclado.Visible,"Live numeric pad missing")
+            for i=1,#value do
+                local key=touch.Teclado["Digito"..value:sub(i,i)]
+                assert(key.Active and key.Interactable,"Live digit disabled")
+                clickMobile(key);mobileKeys+=1
+            end
+        else network.SubmitCode:FireServer(state.roundId,state.lifeId,value) end
     elseif action=="echo" then
         if echoes[value] then table.insert(report.echoMs,(os.clock()-echoes[value])*1000);echoes[value]=nil end
     elseif action=="measureEcho" then
@@ -147,7 +170,7 @@ bridge.OnClientEvent:Connect(function(action,value)
             end
         end)
     elseif action=="report" then
-        local result={human=false,errors=report.errors,frames=report.frames,enabledPlateFrames=report.enabledPlateFrames,echoMs=report.echoMs,rounds={},results=report.results,voteClicks=report.voteClicks,attackFeedbackMs=report.attackFeedbackMs}
+        local result={human=false,mobile=mobile,mobileKeys=mobileKeys,preferred=tostring(game:GetService("UserInputService").PreferredInput),errors=report.errors,frames=report.frames,enabledPlateFrames=report.enabledPlateFrames,echoMs=report.echoMs,rounds={},results=report.results,voteClicks=report.voteClicks,attackFeedbackMs=report.attackFeedbackMs}
         for key,row in report.rounds do
             local clean=table.clone(row);clean.previousCharacter=nil;result.rounds[key]=clean
         end
@@ -157,4 +180,18 @@ bridge.OnClientEvent:Connect(function(action,value)
         bridge:FireServer("report",result)
     end
 end)
-network.Request:FireServer("sync");bridge:FireServer("initialized")
+network.Request:FireServer("sync")
+if mobile then
+    -- Multiplayer windows do not inherit the host's device preset. Let the
+    -- operator/MCP select iPhone 7 in EACH child window before starting rounds.
+    task.spawn(function()
+        local deadline=os.clock()+60
+        repeat
+            if game:GetService("UserInputService").PreferredInput==Enum.PreferredInput.Touch then
+                bridge:FireServer("initialized");return
+            end
+            task.wait(.1)
+        until os.clock()>deadline
+        fault("Mobile QA was not configured: select iPhone 7 in each client within 60 seconds")
+    end)
+else bridge:FireServer("initialized") end

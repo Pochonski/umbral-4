@@ -165,12 +165,47 @@ function Lobby.create(playerGui)
         for _, refresh in refreshers do refresh() end
     end
     function view.location(name) station.Text = string.upper(name) end
-    function view.resize(viewport)
+    local desktop = {}
+    for _, item in panel:GetDescendants() do
+        if item:IsA("GuiObject") then
+            desktop[item]={position=item.Position,size=item.Size,
+                textSize=if item:IsA("TextLabel") or item:IsA("TextButton") then item.TextSize else nil}
+        end
+    end
+    function view.inputMode(touch)
+        view.touch=touch
+        gui.ScreenInsets=if touch then Enum.ScreenInsets.CoreUISafeInsets else Enum.ScreenInsets.DeviceSafeInsets
+        gui.SafeAreaCompatibility=Enum.SafeAreaCompatibility.None
+        for item, props in desktop do
+            item.Position,item.Size=props.position,props.size
+            if props.textSize then item.TextSize=props.textSize end
+        end
+        panel.Size=UDim2.fromOffset(600,if touch then 304 else 500)
+        local function rect(item,x,y,w,h) item.Position=UDim2.fromOffset(x,y); item.Size=UDim2.fromOffset(w,h) end
+        if touch then
+            rect(inner,8,8,584,288)
+            rect(panel.Titulo,40,44,402,44); panel.Titulo.TextSize=42
+            rect(badge,447,45,85,42); rect(badge.Numero,0,-2,85,44); badge.Numero.TextSize=39
+            rect(panel.Premisa,40,91,520,22); panel.Premisa.TextSize=16
+            rect(status,40,119,520,38); rect(queue,18,0,484,38);queue.TextSize=14
+            rect(play,40,169,520,56)
+            rect(how,40,236,253,56); rect(settings,307,236,253,56)
+        end
+        panel.Controles.Visible=not touch
+        panel.SeparadorSuperior.Visible=not touch
+    end
+    function view.resize(viewport, safeSize)
         local topLeft, bottomRight = GuiService:GetGuiInset()
-        safe.Position = UDim2.fromOffset(topLeft.X, topLeft.Y)
-        safe.Size = UDim2.new(1, -topLeft.X - bottomRight.X, 1, -topLeft.Y - bottomRight.Y)
-        scale.Scale = math.min(1.2, viewport.Y / 720, math.max(.1, (viewport.X - topLeft.X - bottomRight.X - 48) / 600),
-            math.max(.1, (viewport.Y - topLeft.Y - bottomRight.Y - 48) / 500))
+        if view.touch then
+            safe.Position=UDim2.fromScale(0,0); safe.Size=UDim2.fromScale(1,1)
+            local available=safeSize or gui.AbsoluteSize
+            scale.Scale=math.min(1.2,(available.X-24)/600,(available.Y-12)/304)
+        else
+            safe.Position = UDim2.fromOffset(topLeft.X, topLeft.Y)
+            safe.Size = UDim2.new(1, -topLeft.X - bottomRight.X, 1, -topLeft.Y - bottomRight.Y)
+            scale.Scale = math.min(1.2, viewport.Y / 720, math.max(.1, (viewport.X - topLeft.X - bottomRight.X - 48) / 600),
+                math.max(.1, (viewport.Y - topLeft.Y - bottomRight.Y - 48) / 500))
+        end
     end
     return view
 end

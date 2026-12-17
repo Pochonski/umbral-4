@@ -2,11 +2,13 @@
 
 **Lee el código rival. Escríbelo antes de que te encuentren.**
 
-Umbral 4 es un juego competitivo de Roblox para PC. Entre dos y ocho jugadores buscan rivales entre rampas, pasarelas y coberturas. Cada vida tiene un código de cuatro dígitos. Consigues una baja al teclear el código de un rival mientras sigue a la vista.
+Umbral 4 es un juego competitivo de Roblox para PC y teléfonos en horizontal (soporte táctil en alfa). Entre dos y ocho jugadores buscan rivales entre rampas, pasarelas y coberturas. Cada vida tiene un código de cuatro dígitos. Consigues una baja al teclear el código de un rival mientras sigue a la vista.
 
 [Descargar v0.1.0 histórica](https://github.com/Pochonski/umbral-4/releases/download/v0.1.0/Umbral4.rbxlx) · [Ver versiones](https://github.com/Pochonski/umbral-4/releases)
 
 ![Terminal industrial de Umbral 4 en Roblox Studio a 1080p](docs/images/terminal-despues-1080.jpg)
+
+La [adaptación móvil](docs/mobile-alpha.md) añade un panel numérico y diseños compactos sin cambiar las reglas del servidor.
 
 Esta rama añade **Puerto de Carga**, **Invernadero de Protocolo** y votación entre rondas, sobre el menú Terminal industrial y Estación de Relevo. Es una candidata en revisión; el enlace de descarga anterior sigue siendo **v0.1.0**. Para obtener los tres mapas, compila esta rama con Rojo. Consulta el [informe de mapas, pruebas y rendimiento](docs/mapas-y-votacion.md) y el [playtest de 15 minutos](docs/playtest-tres-mapas.md).
 
@@ -23,6 +25,8 @@ El [refinamiento del PR #4](docs/refinamiento-tres-mapas.md) mejora las miniatur
 3. Pulsa **Jugar** en las dos ventanas cliente. La ronda comienza después de una cuenta regresiva de 10 segundos.
 4. Busca una placa rival y escribe sus cuatro dígitos. El último envía el ataque automáticamente.
 
+En teléfono se conservan el joystick, salto y cámara nativos. Toca el panel numérico para atacar: el cuarto dígito envía; **BOR** corrige y **×** limpia. **MENÚ** abre Ajustes. No se abre el teclado del sistema. La comodidad con dos pulgares, la cámara y la lectura de placas requieren el [playtest en teléfono real](docs/mobile-alpha.md); el emulador no acredita rendimiento de hardware móvil.
+
 Puedes abrir **Cómo jugar** en una sesión de un solo cliente para practicar con el código `0917`.
 
 | Control | Acción |
@@ -32,6 +36,8 @@ Puedes abrir **Cómo jugar** en una sesión de un solo cliente para practicar co
 | Retroceso | Borrar el último dígito |
 | Esc | Limpiar la entrada y abrir el menú de Roblox |
 | M | Abrir Ajustes durante la ronda |
+| Joystick, arrastre y salto táctiles | Movimiento y cámara nativos en teléfono |
+| Panel 0–9, BOR y × | Introducir, corregir y limpiar el código en teléfono |
 
 ## Reglas de la arena
 
@@ -45,9 +51,9 @@ Puedes abrir **Cómo jugar** en una sesión de un solo cliente para practicar co
 Necesitas **Roblox Studio** y **[Rojo 7.7.1](https://github.com/rojo-rbx/rojo/releases/tag/v7.7.1)** para compilar el lugar desde el código fuente. El archivo de la versión se abre directamente en Studio.
 
 ```powershell
-git clone --branch maps/puerto-invernadero https://github.com/Pochonski/umbral-4.git
+git clone --branch input/mobile-alpha https://github.com/Pochonski/umbral-4.git
 cd umbral-4
-git switch maps/puerto-invernadero
+git switch input/mobile-alpha
 git rev-parse HEAD
 rojo build default.project.json -o Umbral4.rbxlx
 Get-FileHash Umbral4.rbxlx -Algorithm SHA256
@@ -78,6 +84,7 @@ luau tests/rules.luau
 luau tests/input_buffer.luau
 luau tests/map_vote.luau
 python tests/client_vote_regression.py (Get-Command luau).Source
+python tests/mobile_input_regression.py (Get-Command luau).Source
 python tests/verify_new_maps.py
 python tests/verify_preview_assets.py
 python tests/build_studio_qa.py (Get-Command rojo).Source Umbral4-QA.rbxlx
@@ -97,4 +104,4 @@ Compila el lugar con el manifiesto completo para obtener el mapa actualizado jun
 
 ## Estado
 
-**Candidata de tres mapas · PC.** La integración automatizada con dos clientes y las reglas de votación tienen evidencia en el [informe](docs/mapas-y-votacion.md). Las pruebas con dos personas en computadoras distintas, ocho clientes y hardware modesto siguen pendientes. La puntuación y los ajustes duran la sesión. Esta rama no publica ni fusiona ninguna versión.
+**Candidata de tres mapas · PC y teléfono (alfa).** La integración automatizada con dos clientes y las reglas de votación tienen evidencia en el [informe](docs/mapas-y-votacion.md). Las pruebas con dos personas en computadoras distintas, ocho clientes y hardware modesto siguen pendientes. La puntuación y los ajustes duran la sesión. Esta rama no publica ni fusiona ninguna versión.

@@ -23,8 +23,8 @@ function MapSelection.create(playerGui, reduced)
     make("UICorner",panel,{CornerRadius=UDim.new(0,8)})
     make("UIStroke",panel,{Color=Color3.fromRGB(104,219,218),Transparency=.6})
     local scale=make("UIScale",panel,{})
-    text(panel,"UMBRAL 4 / SIGUIENTE DESTINO",28,20,550,20,12,Color3.fromRGB(104,219,218))
-    text(panel,"Elige la próxima arena",28,52,640,38,30)
+    local tag=text(panel,"UMBRAL 4 / SIGUIENTE DESTINO",28,20,550,20,12,Color3.fromRGB(104,219,218))
+    local heading=text(panel,"Elige la próxima arena",28,52,640,38,30)
     local timer=text(panel,"",28,98,704,30,15,Color3.fromRGB(166,186,197))
     local cards={}
     for index=1,2 do
@@ -51,12 +51,12 @@ function MapSelection.create(playerGui, reduced)
             BackgroundColor3=Color3.fromRGB(255,193,83),TextColor3=Color3.fromRGB(9,17,25),Font=Enum.Font.GothamBold,TextSize=14,BorderSizePixel=0})
         Lobby.buttonFeedback(button,reduced,true)
         cards[index]={frame=card,button=button,name=name,info=info,description=description,world=world,
-            camera=camera,accent=accent,stroke=stroke,loading=loading,mapId=nil}
+            camera=camera,accent=accent,stroke=stroke,loading=loading,mapId=nil,preview=preview,sky=sky}
     end
     local leave=make("TextButton",panel,{Name="Salir",Text="Salir de la cola",Position=UDim2.fromOffset(28,466),Size=UDim2.fromOffset(200,30),
         BackgroundColor3=Color3.fromRGB(29,45,57),TextColor3=Color3.fromRGB(235,242,243),Font=Enum.Font.GothamMedium,TextSize=14,BorderSizePixel=0})
     Lobby.buttonFeedback(leave,reduced,false)
-    text(panel,"Un voto por persona · Puedes cambiarlo",250,466,482,30,13,Color3.fromRGB(166,186,197))
+    local hint=text(panel,"Un voto por persona · Puedes cambiarlo",250,466,482,30,13,Color3.fromRGB(166,186,197))
     local view={cards=cards,leave=leave,voteId=nil}
     local retryAt=0
     local function tryPreview(card)
@@ -72,11 +72,40 @@ function MapSelection.create(playerGui, reduced)
             card.loading.Visible=false
         end
     end
-    function view.resize(viewport)
+    local desktop={}
+    for _,item in panel:GetDescendants() do
+        if item:IsA("GuiObject") then desktop[item]={p=item.Position,s=item.Size,
+            t=if item:IsA("TextLabel") or item:IsA("TextButton") then item.TextSize else nil} end
+    end
+    function view.resize(viewport,touch,safeSize)
         local tl,br=GuiService:GetGuiInset()
-        safe.Position=UDim2.fromOffset(tl.X,tl.Y)
-        safe.Size=UDim2.new(1,-tl.X-br.X,1,-tl.Y-br.Y)
-        scale.Scale=math.min(1.2,viewport.Y/720,(viewport.X-tl.X-br.X-40)/760,(viewport.Y-tl.Y-br.Y-40)/526)
+        gui.ScreenInsets=if touch then Enum.ScreenInsets.CoreUISafeInsets else Enum.ScreenInsets.DeviceSafeInsets
+        gui.SafeAreaCompatibility=Enum.SafeAreaCompatibility.None
+        for item,props in desktop do item.Position,item.Size=props.p,props.s; if props.t then item.TextSize=props.t end end
+        local function rect(item,x,y,w,h) item.Position=UDim2.fromOffset(x,y);item.Size=UDim2.fromOffset(w,h) end
+        tag.Visible=not touch
+        panel.Size=UDim2.fromOffset(if touch then 600 else 760,if touch then 316 else 526)
+        for _,card in cards do card.description.Visible=not touch end
+        if touch then
+            safe.Position=UDim2.fromScale(0,0);safe.Size=UDim2.fromScale(1,1)
+            local available=safeSize or gui.AbsoluteSize
+            scale.Scale=math.min(1.2,(available.X-24)/600,(available.Y-12)/316)
+            rect(heading,28,10,544,30);heading.TextSize=22
+            rect(timer,28,40,544,20);timer.TextSize=12
+            for index,card in cards do
+                rect(card.frame,28+(index-1)*280,64,264,184)
+                rect(card.sky,0,0,264,68);rect(card.preview,0,0,264,68)
+                rect(card.loading,20,23,224,22);rect(card.accent,0,66,264,2)
+                rect(card.name,14,72,236,36);card.name.TextSize=15
+                rect(card.info,14,110,236,16);card.info.TextSize=10
+                rect(card.button,14,128,236,54)
+            end
+            rect(leave,28,254,200,54);rect(hint,244,254,328,50)
+        else
+            safe.Position=UDim2.fromOffset(tl.X,tl.Y)
+            safe.Size=UDim2.new(1,-tl.X-br.X,1,-tl.Y-br.Y)
+            scale.Scale=math.min(1.2,viewport.Y/720,(viewport.X-tl.X-br.X-40)/760,(viewport.Y-tl.Y-br.Y-40)/526)
+        end
     end
     function view.state(state)
         local vote=state.vote

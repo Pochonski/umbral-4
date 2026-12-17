@@ -113,6 +113,12 @@
           "$path": "map/InvernaderoDeProtocolo.rbxmx"
         }
       }
+    },
+    "StarterGui": {
+      "$className": "StarterGui",
+      "$properties": {
+        "ScreenOrientation": "LandscapeSensor"
+      }
     }
   }
 }

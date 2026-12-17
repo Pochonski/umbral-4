@@ -7,15 +7,17 @@ import sys
 import tempfile
 
 root = Path(__file__).resolve().parents[1]
-if len(sys.argv) not in (3, 4) or (len(sys.argv) == 4 and sys.argv[3] not in ("--menu", "--maps", "--transitions", "--transitions-single")):
-    raise SystemExit("Usage: python tests/build_studio_qa.py path_to_rojo output.rbxlx [--menu|--maps|--transitions|--transitions-single]")
+if len(sys.argv) not in (3, 4) or (len(sys.argv) == 4 and sys.argv[3] not in ("--menu", "--maps", "--transitions", "--transitions-single", "--mobile")):
+    raise SystemExit("Usage: python tests/build_studio_qa.py path_to_rojo output.rbxlx [--menu|--maps|--transitions|--transitions-single|--mobile]")
 mode = sys.argv[3] if len(sys.argv) == 4 else ""
-transitions = mode.startswith("--transitions")
+transitions = mode.startswith("--transitions") or mode == "--mobile"
 rojo, output = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
 project = json.loads((root / "default.project.json").read_text(encoding="utf-8"))
 services = project["tree"]
 if mode == "--menu":
     services["Workspace"].setdefault("$attributes", {})["UmbralMenuQA"] = True
+if mode == "--mobile":
+    services["Workspace"].setdefault("$attributes", {})["UmbralMobileQA"] = True
 if transitions:
     services["Workspace"].setdefault("$attributes", {})["UmbralTransitionClients"] = 1 if mode.endswith("-single") else 2
 for group, filename in (

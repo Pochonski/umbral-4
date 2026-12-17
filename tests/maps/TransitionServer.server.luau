@@ -159,6 +159,10 @@ local function run()
             assert(row and row.convergedAfterMs and row.previousCharacterRemoved,"Client transition incomplete")
             print("[REFINE CLIENT ROUND]",q.player.Name,round,game.HttpService:JSONEncode(row))
         end
+        if workspace:GetAttribute("UmbralMobileQA") then
+            assert(q.report.mobile and q.report.preferred=="Enum.PreferredInput.Touch","Expected phone-emulated client report")
+            if q==a then assert(q.report.mobileKeys>=20,"Eliminations bypassed the on-screen keyboard") end
+        end
         q.report.userId=q.player.UserId;table.insert(clients,q.report)
     end
     pass(expected.." client(s): no obsolete plates, no stale packet plate, no old avatars; all four rounds converged")

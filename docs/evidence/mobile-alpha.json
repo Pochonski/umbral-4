@@ -1,0 +1,155 @@
+{
+  "dateLocal": "2026-12-16",
+  "baseCommit": "691d348a72fe5e20dbe9e4c1bfc520ce0b0da47c",
+  "human": false,
+  "phoneHardware": false,
+  "physicalMultitouch": false,
+  "phones": [
+    {
+      "preferred": "Enum.PreferredInput.Touch",
+      "device": "iphone_17_pro",
+      "virtualPointer": true,
+      "checks": {
+        "1": "touch menu has active Play and 44px targets",
+        "3": "touch settings and Back remain tappable; combat pad hidden",
+        "2": "12 pad buttons, erase, clear, leading zero, correct and wrong code through InputBindings",
+        "5": "compact vote has two 44px vote buttons and reachable leave",
+        "4": "production ready/unready through menu buttons"
+      },
+      "viewport": "750, 382",
+      "human": false,
+      "safeSize": "750, 324",
+      "physicalMultitouch": false
+    },
+    {
+      "preferred": "Enum.PreferredInput.Touch",
+      "device": "samsung_galaxy_a06",
+      "virtualPointer": true,
+      "checks": {
+        "1": "touch menu has active Play and 44px targets",
+        "3": "touch settings and Back remain tappable; combat pad hidden",
+        "2": "12 pad buttons, erase, clear, leading zero, correct and wrong code through InputBindings",
+        "5": "compact vote has two 44px vote buttons and reachable leave",
+        "4": "production ready/unready through menu buttons"
+      },
+      "viewport": "706, 339",
+      "human": false,
+      "safeSize": "706, 281",
+      "physicalMultitouch": false
+    },
+    {
+      "preferred": "Enum.PreferredInput.Touch",
+      "device": "iphone_7",
+      "virtualPointer": true,
+      "checks": {
+        "1": "touch menu has active Play and 44px targets",
+        "3": "touch settings and Back remain tappable; combat pad hidden",
+        "2": "12 pad buttons, erase, clear, leading zero, correct and wrong code through InputBindings",
+        "5": "compact vote has two 44px vote buttons and reachable leave",
+        "4": "production ready/unready through menu buttons"
+      },
+      "viewport": "667, 375",
+      "human": false,
+      "safeSize": "667, 317",
+      "physicalMultitouch": false
+    }
+  ],
+  "desktop": {
+    "layouts": {
+      "1": {
+        "height": 720,
+        "width": 1280,
+        "texts": 29
+      }
+    },
+    "backspaceInjected": true,
+    "human": false,
+    "checks": {
+      "1": "desktop 720p: bounds, text, How, Settings, Back",
+      "3": "practice wrong and correct codes through VirtualInput",
+      "2": "ready and leave queue through production buttons",
+      "5": "options, reduced motion, M, session persistence, unlocked lobby mouse",
+      "4": "Backspace erases a practice digit",
+      "6": "text focus disables and restores combat bindings"
+    }
+  },
+  "lobbyProfile": {
+    "p95": 17.788900062441826,
+    "median": 16.67659915983677,
+    "viewport": "750, 382",
+    "context": "Studio phone emulator, host PC, lobby only; not phone hardware",
+    "frames": 180
+  },
+  "liveHud": {
+    "cameraDragChanged": 0,
+    "cameraMode": "Enum.CameraMode.LockFirstPerson",
+    "jump": "572, 227 / 70, 70",
+    "pad": "495, 29 / 160, 188",
+    "overlap": false
+  },
+  "restored": {
+    "savedQuality": "Enum.SavedQualitySetting.QualityLevel5",
+    "editQuality": "Enum.QualityLevel.Level10",
+    "device": "default",
+    "performance": {
+      "DisabledControls": {
+        "1": "memory-mode",
+        "3": "memory-load",
+        "2": "memory-tier"
+      },
+      "Values": {
+        "memory-mode": "Not simulated",
+        "graphics-play-quality": "10",
+        "memory-load": "Low",
+        "graphics-mode": "Manual",
+        "graphics-quality": "10",
+        "memory-tier": "16 GB"
+      },
+      "Options": {
+        "memory-tier": {
+          "1": "16 GB"
+        }
+      },
+      "Label": "Q10"
+    },
+    "quality": "Enum.QualityLevel.Level10"
+  },
+  "multiplayer": {
+    "completed": false,
+    "result": "Timed out: alive round 1",
+    "fixtureIssue": "Child clients did not inherit phone emulator. Logs: Expected an emulated phone.",
+    "minFreePhysicalMemoryKiB": 292448,
+    "childrenEndedNormally": true,
+    "retryDeferred": true,
+    "plannedPhonePreset": "iphone_7",
+    "requiredClientSetupWithinSeconds": 60
+  },
+  "nativeCameraCheck": {
+    "completed": false,
+    "virtualPointerLookVectorDelta": 0,
+    "computerUseError": "Computer Use was not approved to use Roblox Studio"
+  },
+  "publishing": {
+    "completed": false,
+    "mobileEnabledVerified": false,
+    "universeWritePermission": "User declined",
+    "nativeStudioAccess": "Computer Use was not approved to use Roblox Studio",
+    "remoteVersionPreserved": 5
+  },
+  "cli": {
+    "compiledLuauFiles": 46,
+    "pureTests": 34,
+    "newMobileRegressions": 10,
+    "staticModules": [
+      "InputBuffer",
+      "Config",
+      "Rules",
+      "MapVote"
+    ],
+    "reproducibleRojoBuild": true,
+    "productionScripts": 14,
+    "qaInProduction": false,
+    "mapDiff": false,
+    "sha256": "2b82d6b14c46d905eca5f8e60bf153c9fc1117aecc721a31e640b8d48e3c61bf"
+  }
+}
