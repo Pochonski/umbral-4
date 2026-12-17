@@ -10,7 +10,7 @@ El teléfono utiliza el joystick, salto y cámara nativos de Roblox, en horizont
 
 `CombatBindings` utiliza InputContext/InputAction/InputBinding para compartir las acciones del teclado físico y de los botones. `PreferredInput` selecciona la presentación y responde al cambio de dispositivo. La misma función de entrada mantiene las comprobaciones de fase, participación, vida, protección, menú de Roblox y foco de texto. El contexto se desactiva mientras un TextBox tiene foco o está abierto el menú de Roblox; así no consume teclas del chat. No hay autoapuntado, autocompletado ni ampliación de las reglas de visibilidad.
 
-`TouchControls` crea exclusivamente interfaz local. Menú, práctica, ajustes y votación tienen composiciones compactas; se respetan CoreUISafeInsets, los recortes de pantalla y los cambios de tamaño del área segura. Se conservaron los diseños de PC. Los tres mapas, coberturas, placas físicas y todo el código de servidor y compartido permanecen iguales.
+`TouchControls` crea exclusivamente interfaz local. Menú, práctica, ajustes y votación tienen composiciones compactas; se respetan CoreUISafeInsets, los recortes de pantalla y los cambios de tamaño del área segura. Se conservaron los diseños de PC. En teléfono se muestra la indicación de arrastrar para mirar; se ocultan los botones de sensibilidad del ratón, que no modifican la cámara táctil nativa. Los tres mapas, coberturas, placas físicas y todo el código de servidor y compartido permanecen iguales.
 
 ## Resultados comprobados
 

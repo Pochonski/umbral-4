@@ -229,6 +229,9 @@ function Interface.create(playerGui)
         gui.SafeAreaCompatibility = Enum.SafeAreaCompatibility.None
         lobby.inputMode(touch)
         settingsHint.Visible = not touch
+        settingsButtons.sensitivityDown.Visible = not touch
+        settingsButtons.sensitivityUp.Visible = not touch
+        sensitivity.Text = if touch then "Cámara · Desliza para mirar" else string.format("Sensibilidad  ·  %d %%", math.round((view.sensitivityValue or 1)*100))
         instructions.Text = if touch then "Muévete con el joystick. Desliza la zona libre para mirar y toca los cuatro números de la placa rival. El cuarto ataca."
             else "Muévete con WASD, salta con Espacio y mira con el ratón. Cuando veas la placa de un rival, escribe los cuatro dígitos."
         eraseHint.Text = if touch then "⌫ BORRA UN DÍGITO   /   × LIMPIA" else "RETROCESO  /  BORRAR DÍGITO"
@@ -303,7 +306,8 @@ function Interface.create(playerGui)
         view.reduced = reduce
         lobby.options(reduce)
         for _, refresh in optionFeedback do refresh() end
-        sensitivity.Text = string.format("Sensibilidad  ·  %d %%", math.round(sensitivityValue * 100))
+        view.sensitivityValue = sensitivityValue
+        sensitivity.Text = if view.isTouch then "Cámara · Desliza para mirar" else string.format("Sensibilidad  ·  %d %%", math.round(sensitivityValue * 100))
         volume.Text = string.format("Efectos  ·  %d %%", math.round(volumeValue * 100))
         settingsButtons.motion.Text = if reduce then "Movimiento reducido  ·  Activado" else "Movimiento reducido  ·  Desactivado"
     end

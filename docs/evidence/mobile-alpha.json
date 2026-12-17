@@ -11,10 +11,10 @@
       "virtualPointer": true,
       "checks": {
         "1": "touch menu has active Play and 44px targets",
-        "3": "touch settings and Back remain tappable; combat pad hidden",
         "2": "12 pad buttons, erase, clear, leading zero, correct and wrong code through InputBindings",
-        "5": "compact vote has two 44px vote buttons and reachable leave",
-        "4": "production ready/unready through menu buttons"
+        "3": "touch settings and Back remain tappable; combat pad hidden",
+        "4": "production ready/unready through menu buttons",
+        "5": "compact vote has two 44px vote buttons and reachable leave"
       },
       "viewport": "750, 382",
       "human": false,
@@ -27,10 +27,10 @@
       "virtualPointer": true,
       "checks": {
         "1": "touch menu has active Play and 44px targets",
-        "3": "touch settings and Back remain tappable; combat pad hidden",
         "2": "12 pad buttons, erase, clear, leading zero, correct and wrong code through InputBindings",
-        "5": "compact vote has two 44px vote buttons and reachable leave",
-        "4": "production ready/unready through menu buttons"
+        "3": "touch settings and Back remain tappable; combat pad hidden",
+        "4": "production ready/unready through menu buttons",
+        "5": "compact vote has two 44px vote buttons and reachable leave"
       },
       "viewport": "706, 339",
       "human": false,
@@ -43,10 +43,10 @@
       "virtualPointer": true,
       "checks": {
         "1": "touch menu has active Play and 44px targets",
-        "3": "touch settings and Back remain tappable; combat pad hidden",
         "2": "12 pad buttons, erase, clear, leading zero, correct and wrong code through InputBindings",
-        "5": "compact vote has two 44px vote buttons and reachable leave",
-        "4": "production ready/unready through menu buttons"
+        "3": "touch settings and Back remain tappable; combat pad hidden",
+        "4": "production ready/unready through menu buttons",
+        "5": "compact vote has two 44px vote buttons and reachable leave"
       },
       "viewport": "667, 375",
       "human": false,
@@ -66,10 +66,10 @@
     "human": false,
     "checks": {
       "1": "desktop 720p: bounds, text, How, Settings, Back",
-      "3": "practice wrong and correct codes through VirtualInput",
       "2": "ready and leave queue through production buttons",
-      "5": "options, reduced motion, M, session persistence, unlocked lobby mouse",
+      "3": "practice wrong and correct codes through VirtualInput",
       "4": "Backspace erases a practice digit",
+      "5": "options, reduced motion, M, session persistence, unlocked lobby mouse",
       "6": "text focus disables and restores combat bindings"
     }
   },
@@ -94,8 +94,8 @@
     "performance": {
       "DisabledControls": {
         "1": "memory-mode",
-        "3": "memory-load",
-        "2": "memory-tier"
+        "2": "memory-tier",
+        "3": "memory-load"
       },
       "Values": {
         "memory-mode": "Not simulated",
@@ -150,6 +150,22 @@
     "productionScripts": 14,
     "qaInProduction": false,
     "mapDiff": false,
-    "sha256": "2b82d6b14c46d905eca5f8e60bf153c9fc1117aecc721a31e640b8d48e3c61bf"
+    "sha256": "9b2dd1744f82a28f5d66efbdf59b9e540fcfec0dce81b06af4491d1f7989cece"
+  },
+  "finalSettingsRegression": {
+    "preferred": "Enum.PreferredInput.Touch",
+    "device": "samsung_galaxy_a06",
+    "virtualPointer": true,
+    "checks": {
+      "1": "touch menu has active Play and 44px targets",
+      "2": "12 pad buttons, erase, clear, leading zero, correct and wrong code through InputBindings",
+      "3": "touch settings and Back remain tappable; combat pad hidden",
+      "4": "production ready/unready through menu buttons",
+      "5": "compact vote has two 44px vote buttons and reachable leave"
+    },
+    "viewport": "705, 338",
+    "human": false,
+    "safeSize": "705, 280",
+    "physicalMultitouch": false
   }
 }
