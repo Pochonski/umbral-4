@@ -28,4 +28,10 @@ Los permisos de códigos siguen dependiendo de poses replicadas; esto no constit
 
 Repetir con las dos personas: entrar en un servidor nuevo, leer la misma placa al rodear al rival, memorizarla, esconderse tras una pared y escribir. Debe eliminar si ambos siguen vivos sin protección. Tras reaparecer, el código antiguo debe fallar y el nuevo exigir un descubrimiento. Confirmar que la placa desaparece visualmente tras la pared, aunque el código recordado siga siendo válido. Repetir una vez en PC y otra en teléfono.
 
-La rama `fix/read-and-hide` se apila sobre `input/mobile-alpha`, conservando los PR previos en borrador y sin fusionarlos. La publicación privada se registra separadamente cuando Roblox confirma su historial.
+La rama `fix/read-and-hide` se apila sobre `input/mobile-alpha`, conservando los PR previos en borrador y sin fusionarlos. El [PR #6](https://github.com/Pochonski/umbral-4/pull/6) permanece abierto en borrador.
+
+## Publicación privada confirmada
+
+Roblox confirmó la **versión 10 publicada** del lugar `108621602473142` (universo `10777463487`). Teléfonos y PC siguen habilitados, tablets deshabilitadas y visibilidad `PRIVATE`. No se modificaron permisos de jugadores ni audiencia. Antes de publicar, los 14 códigos fuente del modelo de Studio coincidían con el XML canónico y no había objetos QA. Evidencia: [read-and-hide-publication.json](evidence/read-and-hide-publication.json).
+
+Commit del código: `f001bfce6dacc8697c751b34ebed7320e01a255b`. [GitHub Actions aprobado](https://github.com/Pochonski/umbral-4/actions/runs/49960595202). Las dos personas deben salir de servidores anteriores y entrar juntas a uno nuevo. La corrección tiene pruebas automáticas y del motor; sigue pendiente el segundo playtest humano con estas reglas.
