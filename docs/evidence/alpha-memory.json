@@ -1,0 +1,20 @@
+{
+  "zero": {
+    "minimumAvailableBytes": 2074406912,
+    "aborted": false,
+    "thresholdBytes": 1342177280,
+    "samples": 145
+  },
+  "4g": {
+    "minimumAvailableBytes": 1990299648,
+    "aborted": false,
+    "thresholdBytes": 1342177280,
+    "samples": 145
+  },
+  "3g": {
+    "minimumAvailableBytes": 2007994368,
+    "aborted": false,
+    "thresholdBytes": 1342177280,
+    "samples": 156
+  }
+}

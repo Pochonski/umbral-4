@@ -1,0 +1,43 @@
+{
+  "checkedAt": "2026-12-16",
+  "source": "Stats.PerformanceStats.Ping via MCP Client (5 samples, 1 second spacing)",
+  "fourG": {
+    "userId": -1,
+    "viewport": "689, 623",
+    "pingMs": [
+      125.03800201416016,
+      126.68299865722656,
+      129.34300231933594,
+      122.07599639892578,
+      119.32499694824219
+    ]
+  },
+  "threeG": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"profile\":\"3g\",\"source\":\"Stats.PerformanceStats.Ping\",\"viewport\":\"689, 623\",\"userId\":-1,\"pingMs\":{\"1\":380.9849853515625,\"3\":400.4849853515625,\"2\":406.5469970703125,\"5\":402.864013671875,\"4\":405.0679931640625}}"
+      }
+    ],
+    "isError": false
+  },
+  "configured4g": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"before\":{\"OutboundNetworkMinDelayMs\":0,\"OutboundNetworkJitterMs\":0,\"InboundNetworkJitterMs\":0,\"InboundNetworkMinDelayMs\":0,\"InboundNetworkLossPercent\":0,\"OutboundNetworkLossPercent\":0},\"applied\":{\"InboundNetworkJitterMs\":20,\"OutboundNetworkJitterMs\":30,\"InboundNetworkMinDelayMs\":45,\"OutboundNetworkLossPercent\":0.5,\"InboundNetworkLossPercent\":0.4000000059604645,\"OutboundNetworkMinDelayMs\":55}}"
+      }
+    ],
+    "isError": false
+  },
+  "configured3g": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"before\":{\"OutboundNetworkMinDelayMs\":55,\"OutboundNetworkJitterMs\":30,\"InboundNetworkJitterMs\":20,\"InboundNetworkMinDelayMs\":45,\"InboundNetworkLossPercent\":0.4000000059604645,\"OutboundNetworkLossPercent\":0.5},\"applied\":{\"InboundNetworkJitterMs\":70,\"OutboundNetworkJitterMs\":90,\"InboundNetworkMinDelayMs\":150,\"OutboundNetworkLossPercent\":0.5,\"InboundNetworkLossPercent\":0.5,\"OutboundNetworkMinDelayMs\":180}}"
+      }
+    ],
+    "isError": false
+  },
+  "baselineEnginePingCollected": false
+}

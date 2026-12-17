@@ -10,7 +10,7 @@ Umbral 4 es un juego competitivo de Roblox para PC. Entre dos y ocho jugadores b
 
 Esta rama añade **Puerto de Carga**, **Invernadero de Protocolo** y votación entre rondas, sobre el menú Terminal industrial y Estación de Relevo. Es una candidata en revisión; el enlace de descarga anterior sigue siendo **v0.1.0**. Para obtener los tres mapas, compila esta rama con Rojo. Consulta el [informe de mapas, pruebas y rendimiento](docs/mapas-y-votacion.md) y el [playtest de 15 minutos](docs/playtest-tres-mapas.md).
 
-El [refinamiento del PR #4](docs/refinamiento-tres-mapas.md) mejora las miniaturas y corrige su carga tardía, con pruebas de transición bajo latencia y revisión de Spawn 03/09. La prueba con dos oponentes bajo latencia permanece pendiente por memoria.
+El [refinamiento del PR #4](docs/refinamiento-tres-mapas.md) mejora las miniaturas y su carga tardía. La [candidata de alfa privada](docs/alfa-privada-informe.md) corrige el voto mientras cargan, el nombre del mapa en resultados y las instrucciones de compilación. Su recorrido de combate y transición pasó con dos clientes bajo tres perfiles de red. El playtest humano, ocho participantes y hardware modesto siguen pendientes.
 
 ![Puerto de Carga: torre de transferencia y contenedores](docs/images/puerto-primera-persona.jpg)
 

@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"human\":false,\"syntheticStates\":true,\"results\":{\"1\":{\"mapId\":\"relevo\",\"heading\":\"ESTACI\u00f3N DE RELEVO\"},\"3\":{\"mapId\":\"invernadero\",\"heading\":\"INVERNADERO DE PROTOCOLO\"},\"2\":{\"mapId\":\"puerto\",\"heading\":\"PUERTO DE CARGA\"}}}"
+    }
+  ],
+  "isError": false
+}
