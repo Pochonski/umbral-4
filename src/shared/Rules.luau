@@ -11,6 +11,32 @@ export type Score = {
 
 export type Bucket = { tokens: number, updated: number }
 export type CodePool = { used: {[string]: boolean}, nextFree: number }
+export type CodeGrant = { roundId: number, observerLifeId: number, lifeId: number, samples: number, learned: boolean }
+
+function Rules.knowsCode(grant: CodeGrant?, roundId: number, observerLifeId: number, targetLifeId: number): boolean
+    return grant ~= nil and grant.learned and grant.roundId == roundId
+        and grant.observerLifeId == observerLifeId and grant.lifeId == targetLifeId
+end
+
+-- Only server-validated sightings call this. Losing sight resets an incomplete
+-- observation, but never erases a code already learned during these two lives.
+function Rules.observeCode(grant: CodeGrant?, roundId: number, observerLifeId: number,
+    targetLifeId: number, visible: boolean, requiredSamples: number): (CodeGrant?, boolean)
+    if grant and (grant.roundId ~= roundId or grant.observerLifeId ~= observerLifeId or grant.lifeId ~= targetLifeId) then
+        grant = nil
+    end
+    if not visible then
+        if grant then grant.samples = 0 end
+        return grant, false
+    end
+    local observed: CodeGrant = grant or {
+        roundId = roundId, observerLifeId = observerLifeId, lifeId = targetLifeId, samples = 0, learned = false,
+    }
+    observed.samples = math.min(observed.samples + 1, requiredSamples)
+    local discovered = not observed.learned and observed.samples >= requiredSamples
+    if discovered then observed.learned = true end
+    return observed, discovered
+end
 
 function Rules.validCode(value: unknown): boolean
     return type(value) == "string" and #value == 4 and value:match("^[0-9]+$") ~= nil

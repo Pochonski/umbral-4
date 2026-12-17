@@ -173,7 +173,7 @@ function Interface.create(playerGui)
         UDim2.fromOffset(32, 48), UDim2.fromOffset(476, 41), bold)
     canvas(modal, "Separador", UDim2.fromOffset(476, 1), UDim2.fromOffset(32, 101), zero, wash)
     local how = canvas(modal, "Práctica", UDim2.fromScale(1, 1), UDim2.fromScale(0, 0), zero, panel, 1)
-    local instructions = label(how, "Muévete con WASD, salta con Espacio y mira con el ratón. Cuando veas la placa de un rival, escribe los cuatro dígitos.",
+    local instructions = label(how, "WASD para moverte; ratón para mirar. Lee una placa y escribe sus cuatro dígitos, incluso desde cobertura. El código cambia al reaparecer.",
         16, nil, ink, UDim2.fromOffset(32, 117), UDim2.fromOffset(476, 65))
     instructions.TextWrapped = true
     local samplePlate = label(how, "0917", 41, center, dark,
@@ -232,8 +232,8 @@ function Interface.create(playerGui)
         settingsButtons.sensitivityDown.Visible = not touch
         settingsButtons.sensitivityUp.Visible = not touch
         sensitivity.Text = if touch then "Cámara · Desliza para mirar" else string.format("Sensibilidad  ·  %d %%", math.round((view.sensitivityValue or 1)*100))
-        instructions.Text = if touch then "Muévete con el joystick. Desliza la zona libre para mirar y toca los cuatro números de la placa rival. El cuarto ataca."
-            else "Muévete con WASD, salta con Espacio y mira con el ratón. Cuando veas la placa de un rival, escribe los cuatro dígitos."
+        instructions.Text = if touch then "Muévete con el joystick y desliza para mirar. Lee la placa; puedes escribir desde cobertura. El código cambia al reaparecer."
+            else "WASD para moverte; ratón para mirar. Lee una placa y escribe sus cuatro dígitos, incluso desde cobertura. El código cambia al reaparecer."
         eraseHint.Text = if touch then "⌫ BORRA UN DÍGITO   /   × LIMPIA" else "RETROCESO  /  BORRAR DÍGITO"
         for item, props in desktop do
             item.Position, item.Size = props.position, props.size

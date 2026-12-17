@@ -2,7 +2,7 @@
 
 **Lee el código rival. Escríbelo antes de que te encuentren.**
 
-Umbral 4 es un juego competitivo de Roblox para PC y teléfonos en horizontal (soporte táctil en alfa). Entre dos y ocho jugadores buscan rivales entre rampas, pasarelas y coberturas. Cada vida tiene un código de cuatro dígitos. Consigues una baja al teclear el código de un rival mientras sigue a la vista.
+Umbral 4 es un juego competitivo de Roblox para PC y teléfonos en horizontal (soporte táctil en alfa). Entre dos y ocho jugadores buscan rivales entre rampas, pasarelas y coberturas. Cada vida tiene un código de cuatro dígitos. Consigues una baja al teclear el código de un rival que hayas descubierto en tu vida actual, incluso después de esconderte.
 
 [Descargar v0.1.0 histórica](https://github.com/Pochonski/umbral-4/releases/download/v0.1.0/Umbral4.rbxlx) · [Ver versiones](https://github.com/Pochonski/umbral-4/releases)
 
@@ -41,7 +41,7 @@ Puedes abrir **Cómo jugar** en una sesión de un solo cliente para practicar co
 
 ## Reglas de la arena
 
-- **La posición importa.** Las placas miran hacia el frente de su dueño. Una pared, la distancia o un giro del rival pueden hacer que pierdas la oportunidad de atacar.
+- **Lee, recuerda y escóndete.** Las placas se leen desde cualquier lado, a un máximo de 45 studs y sin paredes de por medio. Después de descubrir un código puedes escribirlo desde cobertura o mirando a otra parte. El conocimiento termina si tú o el rival mueren, se desconectan o acaba la ronda; no se muestran placas a través de paredes.
 - **Cada vida de la ronda tiene un código distinto.** Tras una baja reapareces en seis segundos con un código nuevo. Durante los primeros 2,5 segundos no puedes atacar ni recibir ataques.
 - **La meta depende del tamaño de la ronda.** Se juega a 10 bajas con 2–3 jugadores, 15 con 4–5 y 25 con 6–8. A los cuatro minutos gana quien vaya en cabeza, con victoria compartida si hay empate. Quien llegue en mitad de la partida entra en la ronda siguiente.
 - **Elige el siguiente destino.** Después de los resultados tienes diez segundos para votar entre los otros dos mapas. Puedes cambiar tu voto. El servidor resuelve los empates y la abstención; salir de la cola retira tu voto. El servidor comienza en Estación de Relevo.
@@ -51,9 +51,9 @@ Puedes abrir **Cómo jugar** en una sesión de un solo cliente para practicar co
 Necesitas **Roblox Studio** y **[Rojo 7.7.1](https://github.com/rojo-rbx/rojo/releases/tag/v7.7.1)** para compilar el lugar desde el código fuente. El archivo de la versión se abre directamente en Studio.
 
 ```powershell
-git clone --branch input/mobile-alpha https://github.com/Pochonski/umbral-4.git
+git clone --branch fix/read-and-hide https://github.com/Pochonski/umbral-4.git
 cd umbral-4
-git switch input/mobile-alpha
+git switch fix/read-and-hide
 git rev-parse HEAD
 rojo build default.project.json -o Umbral4.rbxlx
 Get-FileHash Umbral4.rbxlx -Algorithm SHA256
@@ -69,7 +69,7 @@ Get-FileHash Umbral4.rbxlx -Algorithm SHA256
 | [`map`](map) | Arena y vestíbulo editables en Studio |
 | [`tests`](tests) | Pruebas de reglas e integración multijugador |
 
-El servidor envía cada placa solo a los jugadores con alcance, ángulo y línea de visión válidos. Cuando recibe un código, revisa esas condiciones de nuevo y aplica el límite de intentos. El cliente dibuja la placa, lee el teclado y presenta el resultado.
+El servidor descubre códigos con alcance, ángulo de observación y línea de visión válidos, sin exigir que el rival mire al atacante. Guarda cada descubrimiento durante las vidas de ambos y la ronda. Al recibir un código valida ese permiso, vida, ronda, protección y límite de intentos; no exige seguir mirando. El cliente oculta visualmente las placas fuera de vista y no puede declarar descubrimientos.
 
 **Migración obligatoria de esta candidata:** compila y abre una vez el lugar completo. Actualizar solo scripts sobre una copia anterior no instala las plantillas ni las miniaturas de los nuevos mapas.
 

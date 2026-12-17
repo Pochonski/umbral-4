@@ -90,7 +90,7 @@ Run.PreRender:Connect(function(dt)
     if plates then
         for _,part in plates:GetChildren() do
             tagged[part]=tagged[part] or {round=state.roundId,revision=state.mapRevision}
-            local gui=part:FindFirstChildOfClass("SurfaceGui")
+            local gui=part:FindFirstChildOfClass("BillboardGui")
             local label=gui and gui:FindFirstChildOfClass("TextLabel")
             if label and label.Text=="QA-OLD" then fault("old round packet created a plate") end
             if gui and gui.Enabled then

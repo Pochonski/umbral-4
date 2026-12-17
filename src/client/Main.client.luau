@@ -125,14 +125,12 @@ local function addPlate(code)
     plate.CastShadow = false
     plate.Parent = plateFolder
 
-    local gui = Instance.new("SurfaceGui")
-    gui.Face = Enum.NormalId.Front
+    local gui = Instance.new("BillboardGui")
+    gui.Size = UDim2.fromScale(Config.PlateWidth, Config.PlateHeight)
     gui.AlwaysOnTop = false
     gui.Enabled = false
     gui.LightInfluence = 0
     gui.Brightness = 1
-    gui.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
-    gui.CanvasSize = Vector2.new(252, 84)
     gui.Parent = plate
 
     local label = Instance.new("TextLabel")
@@ -141,6 +139,7 @@ local function addPlate(code)
     label.BackgroundColor3 = Color3.fromRGB(255, 236, 183)
     label.TextColor3 = Color3.fromRGB(22, 35, 43)
     label.TextSize = 69
+    label.TextScaled = true
     label.Font = Enum.Font.RobotoMono
     label.BorderSizePixel = 0
     label.Parent = gui
@@ -332,6 +331,7 @@ local function renderPlates(camera)
     local rendering = map:GetAttribute("Revision") == state.mapRevision and #map:GetChildren() == 1
         and state.phase == "playing" and state.status == "alive" and not view.modal and not GuiService.MenuIsOpen
     local observer = if rendering and root and head then Geometry.pose(root, head) else nil
+    if observer then observer.eye = origin end
     for id, plate in plates do
         local visible = false
         if observer then
@@ -339,11 +339,10 @@ local function renderPlates(camera)
             local character = playerTarget and playerTarget.Character
             local targetRoot = character and character:FindFirstChild("HumanoidRootPart")
             local targetHead = character and character:FindFirstChild("Head")
-            if targetRoot and targetHead then
-                local target = Geometry.withPlate(Geometry.pose(targetRoot, targetHead), targetHead.Size.Z)
+            if targetRoot and targetHead and character:GetAttribute("UmbralLifeId") == plate.lifeId then
+                local target = Geometry.withPlate(Geometry.pose(targetRoot, targetHead), targetHead.Size.Y)
                 local _, inFrame = camera:WorldToViewportPoint(target.plate.Position)
-                visible = inFrame and target.plate.LookVector:Dot(origin - target.plate.Position) > 0
-                    and Geometry.eligible(observer, target, cover)
+                visible = inFrame and Geometry.eligible(observer, target, cover)
                 if visible then plate.part.CFrame = target.plate end
             end
         end

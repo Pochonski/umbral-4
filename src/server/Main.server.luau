@@ -80,7 +80,7 @@ local function revoke(target, resetObserver)
     for _, observer in roster do
         local reveal = observer.reveals[target.player.UserId]
         if reveal then
-            if reveal.visible then
+            if reveal.learned then
                 update:FireClient(observer.player, "plates", roundId, observer.lifeId, {
                     { userId = target.player.UserId, lifeId = reveal.lifeId },
                 })
@@ -200,6 +200,7 @@ local function queueSpawn(record, inArena)
                 record.lastSpawn = marker
                 placeCharacter(record, character, humanoid, root, marker.CFrame)
                 record.lifeId += 1
+                character:SetAttribute("UmbralLifeId", record.lifeId)
                 record.code = assert(Rules.drawCode(codePool, function(low, high) return random:NextInteger(low, high) end))
                 codeIndex[record.code] = record
                 record.status = "alive"
@@ -279,17 +280,11 @@ end
 local function combatPose(record)
     local root, head = parts(record)
     if not root or not Arena.inBounds(root.Position) then return nil end
-    return Geometry.withPlate(Geometry.pose(root, head), head.Size.Z)
+    return Geometry.withPlate(Geometry.pose(root, head), head.Size.Y)
 end
 
-local function canSee(attacker, target)
-    local origin, opponent = combatPose(attacker), combatPose(target)
-    return origin ~= nil and opponent ~= nil and Geometry.eligible(origin, opponent, Arena.raycast)
-end
-
-local function hasGrant(reveal, target, now)
-    return reveal and reveal.visible and reveal.lifeId == target.lifeId
-        and now - reveal.seenAt <= Config.RevealLifetime
+local function hasGrant(reveal, target, observer)
+    return Rules.knowsCode(reveal, roundId, observer.lifeId, target.lifeId)
 end
 
 local poses = {}
@@ -316,20 +311,11 @@ local function sample(now)
                 pairChecks += 1
                 rays += count
             end
-            if visible then
-                if not reveal or reveal.lifeId ~= target.lifeId then
-                    reveal = { lifeId = target.lifeId, samples = 0, visible = false }
-                    observer.reveals[id] = reveal
-                end
-                reveal.samples += 1
-                reveal.seenAt = now
-                if not reveal.visible and reveal.samples >= Config.RevealSamples then
-                    reveal.visible = true
-                    table.insert(updates, { userId = id, lifeId = target.lifeId, code = target.code })
-                end
-            elseif reveal then
-                if reveal.visible then table.insert(updates, { userId = id, lifeId = reveal.lifeId }) end
-                observer.reveals[id] = nil
+            local observed, discovered = Rules.observeCode(reveal, roundId, observer.lifeId,
+                target.lifeId, visible, Config.RevealSamples)
+            observer.reveals[id] = observed
+            if discovered then
+                table.insert(updates, { userId = id, lifeId = target.lifeId, code = target.code })
             end
         end
         if #updates > 0 then
@@ -387,9 +373,9 @@ request.OnServerEvent:Connect(function(player, kind, value, selection)
             for targetId, reveal in record.reveals do
                 local targetPlayer = Players:GetPlayerByUserId(targetId)
                 local target = targetPlayer and roster[targetPlayer]
-                if active(target, now) and hasGrant(reveal, target, now) and canSee(record, target) then
+                if active(target, now) and hasGrant(reveal, target, record) then
                     table.insert(plates, {userId = targetId, lifeId = target.lifeId, code = target.code})
-                elseif reveal.visible then
+                elseif reveal.learned then
                     record.reveals[targetId] = nil
                 end
             end
@@ -430,7 +416,7 @@ submit.OnServerEvent:Connect(function(player, requestRound, requestLife, code)
     local target = codeIndex[code]
     local reveal = target and attacker.reveals[target.player.UserId]
     if target and target ~= attacker and active(target, now)
-        and hasGrant(reveal, target, now) and canSee(attacker, target) then
+        and combatPose(attacker) and combatPose(target) and hasGrant(reveal, target, attacker) then
         die(target, attacker)
     else
         metrics.miss = (metrics.miss or 0) + 1

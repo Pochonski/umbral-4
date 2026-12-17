@@ -15,11 +15,10 @@ function Geometry.pose(root: BasePart, head: BasePart): Pose
     return { eye = head.Position, facing = horizontal(root.CFrame.LookVector) }
 end
 
-function Geometry.withPlate(pose: Pose, headDepth: number): TargetPose
+function Geometry.withPlate(pose: Pose, headHeight: number): TargetPose
     local facing = pose.facing
     local center = pose.eye
-        + Vector3.new(0, Config.PlateVerticalOffset, 0)
-        + facing * (headDepth * 0.5 + Config.PlateForwardOffset)
+        + Vector3.new(0, headHeight * 0.5 + Config.PlateVerticalOffset, 0)
     local plate = if facing == Vector3.zero then CFrame.new(center) else CFrame.lookAlong(center, facing)
     return { eye = pose.eye, facing = facing, plate = plate }
 end
@@ -47,7 +46,6 @@ function Geometry.eligible(attacker: Pose, target: TargetPose, geometry: Raycast
     local direction = horizontal(difference)
     if direction == Vector3.zero then return false, 0 end
     if attacker.facing:Dot(direction) < Config.AttackerFacing then return false, 0 end
-    if target.facing:Dot(-direction) < Config.TargetFacing then return false, 0 end
     if Geometry.covered(attacker.eye, target.eye, geometry) then return false, 1 end
     return not Geometry.covered(attacker.eye, target.plate.Position, geometry), 2
 end

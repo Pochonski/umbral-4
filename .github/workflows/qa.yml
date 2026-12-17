@@ -39,8 +39,10 @@ jobs:
           luau tests/rules.luau
           luau tests/input_buffer.luau
           luau tests/map_vote.luau
+          luau tests/code_memory.luau
           python3 tests/client_vote_regression.py "$(command -v luau)"
           python3 tests/mobile_input_regression.py "$(command -v luau)"
+          python3 tests/combat_memory_regression.py "$(command -v luau)"
           python3 tests/verify_new_maps.py
           python3 tools/build_maps.py
           python3 tools/build_previews.py

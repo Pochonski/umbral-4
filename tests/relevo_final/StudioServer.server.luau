@@ -69,7 +69,7 @@ local function place(peer, eye, other)
     local pivot = eye - Vector3.yAxis * (head.Position.Y - avatar:GetPivot().Position.Y)
     local facing = Vector3.new(other.X - eye.X, 0, other.Z - eye.Z)
     avatar:PivotTo(CFrame.lookAlong(pivot, facing.Unit))
-    return geometry.withPlate(geometry.pose(root, head), head.Size.Z)
+    return geometry.withPlate(geometry.pose(root, head), head.Size.Y)
 end
 
 local function positioned(a, b, from, to)
@@ -89,7 +89,7 @@ end
 local function observe(a, code)
     a.observed = nil
     send(a, "observe", code)
-    await("client SurfaceGui observation", function() return a.observed ~= nil end)
+    await("client BillboardGui observation", function() return a.observed ~= nil end)
     return a.observed
 end
 
@@ -153,20 +153,15 @@ local function edgeRun(a, b)
         assert(observe(a, code), case.name .. " showed no plate with stable open sight")
         positioned(a, b, hidden[1], hidden[2])
         aim(a, b)
-        await("code revoked in " .. case.name, function() return not getCode(a, b) end)
+        task.wait(.3)
+        assert(getCode(a, b) == code, case.name .. " forgot the learned code")
         assert(not observe(a, code), case.name .. " kept rendering a blocked plate")
-        assert(fire(a, code) == "miss" and b.state.status == "alive", case.name .. " accepted a hidden rival")
-        positioned(a, b, table.unpack(open))
-        aim(a, b)
-        await("open again in " .. case.name, function() return getCode(a, b) == code end)
-        task.wait(.30)
-        assert(observe(a, code), case.name .. " failed to show the reopened plate")
         assert(fire(a, code, if index == #cases then "keyboard" else "attack") == "hit",
-            case.name .. " unexpectedly rejected the visible plate")
+            case.name .. " rejected a remembered code behind cover")
         await("respawn after " .. case.name, function() return alive(b, 1) end)
         print("[RELEVO EDGE] " .. json:JSONEncode({
             sector = case.name, blocker = hidden[3], margin = hidden[4],
-            originalAllows = case.relief, hidden = "miss", visible = "hit",
+            originalAllows = case.relief, hiddenAfterDiscovery = "hit", renderedWhileHidden = false,
             from = tostring(hidden[1]), to = tostring(hidden[2]),
         }))
     end
