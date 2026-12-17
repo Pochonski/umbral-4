@@ -130,11 +130,16 @@
     "computerUseError": "Computer Use was not approved to use Roblox Studio"
   },
   "publishing": {
-    "completed": false,
-    "mobileEnabledVerified": false,
-    "universeWritePermission": "User declined",
-    "nativeStudioAccess": "Computer Use was not approved to use Roblox Studio",
-    "remoteVersionPreserved": 5
+    "completed": true,
+    "mobileEnabledVerified": true,
+    "universeWritePermission": "applied after renewed authorization",
+    "publishedVersion": 7,
+    "visibility": "PRIVATE",
+    "desktopEnabled": true,
+    "tabletEnabled": false,
+    "serverSize": 8,
+    "evidence": "mobile-publication.json",
+    "humanPhonePlaytest": false
   },
   "cli": {
     "compiledLuauFiles": 46,

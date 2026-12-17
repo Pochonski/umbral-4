@@ -2,7 +2,7 @@
 
 Informe para el propietario y ChatGPT, 16 de diciembre de 2026 en Costa Rica.
 
-La adaptación está implementada y verificada mediante las pruebas descritas aquí. **No está publicada ni habilitada en Roblox**: la solicitud del permiso de configuración `universe:write` recibió `User declined`. No se reintentó ni se utilizó otra vía para modificar la misma configuración. La versión publicada 5 se conserva. Tampoco se fusionaron los PR apilados.
+La adaptación está publicada como **versión 7** y los teléfonos están habilitados. Tras la nueva autorización del propietario, el permiso `universe:write` se aplicó y Roblox confirmó `mobileEnabled=true`. El acceso permanece privado; no se fusionaron los PR apilados. La versión 5 queda en el historial como recuperación. **El playtest con teléfono físico sigue pendiente.**
 
 ## Diseño e implementación
 
@@ -66,10 +66,17 @@ Las capturas proceden de Roblox Studio, sin imágenes generadas. Menú y prácti
 
 Los resultados sin procesar están en [mobile-alpha.json](evidence/mobile-alpha.json). El manifiesto de compilación y estado del PR/CI se registra junto a esta entrega. GitHub Actions ejecuta las diez regresiones nuevas además de los verificadores existentes; las pruebas de Studio no se ejecutan en Actions.
 
-## Playtest real cuando se autorice la activación
+## Playtest real con la versión 7
 
 Usar un teléfono y otra computadora/cuenta, o dos teléfonos, dentro de la misma experiencia limitada. Cerrar las sesiones antiguas y entrar a un servidor de la versión nueva. Ambos pulsan Jugar. Mantener el teléfono en horizontal.
 
 Durante diez minutos: mover el joystick mientras se escriben códigos; alternar giro de cámara y números; corregir con BOR y limpiar con ×; asomarse en esquinas; comparar sombras y sol; morir y reaparecer; abrir/cerrar MENÚ; cambiar voto y comprobar los tres mapas. Registrar dispositivo, versión de sistema, orientación, zona, acción, resultado esperado/observado y repeticiones. Un bloqueo de edad, región o controles parentales se registra aparte del soporte de dispositivo.
 
-**Recomendación:** candidata para revisión y playtest privado móvil. No declararla perfecta ni validada en hardware real. La activación y publicación permanecen bloqueadas por el permiso rechazado; no se modificó la audiencia ni el acceso del amigo.
+**Recomendación:** candidata para revisión y playtest privado móvil. No declararla perfecta ni validada en hardware real. La publicación y la habilitación de teléfonos están verificadas. Se conservó la audiencia privada y el acceso existente del amigo.
+
+
+## Activación verificada para probar
+
+Roblox confirmó la versión 7 publicada, teléfonos y PC habilitados, tablets deshabilitadas y capacidad de ocho jugadores. El modelo abierto del lugar publicado contiene 14 scripts, ningún script QA, `MinPlayers=2`, orientación horizontal y ambos módulos móviles. Los 14 códigos fuente coincidían con la compilación canónica antes de publicarla. Evidencia: [mobile-publication.json](evidence/mobile-publication.json). La comprobación de acceso al lugar no equivale a una prueba física del teléfono.
+
+Ambas personas deben salir de servidores anteriores y volver a entrar desde https://www.roblox.com/games/108621602473142 con sus cuentas autorizadas. Entrar al mismo servidor mediante Unirse al amigo y pulsar Jugar. En teléfono, mantener horizontal y usar joystick, teclado numérico, BOR, × y MENÚ. La ficha todavía utiliza el nombre anterior del lugar.
