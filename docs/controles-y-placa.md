@@ -46,3 +46,9 @@ La placa se presenta en un rig R6 de prueba creado con el motor en el mapa; no e
 Entrar ambos en un servidor nuevo. Ver el frente de la placa, rodear al rival y comprobar que no se lee lateralmente; esconderse y escribir el código memorizado. En teléfono abrir Ajustes, cambiar sensibilidad y editar un número, joystick y salto; guardar y volver a correr, mirar, saltar y escribir simultáneamente. Repetir después de morir. Registrar cualquier giro involuntario al tocar controles o pérdida de movimiento.
 
 La adaptación de UI nativa depende de los nombres actuales ThumbstickFrame y JumpButton; si Roblox los cambia habrá que revisar el adaptador. La escala del joystick mantiene el movimiento nativo, pero su comodidad y respuesta analógica requieren dedos reales. Avatares con accesorios grandes pueden tapar físicamente la placa y requieren una política visual posterior. La nueva cámara debe validarse con dos personas en hardware real antes de considerarla estabilizada. No se afirma que funcione perfectamente en todos los teléfonos.
+
+## Publicación privada
+
+Roblox confirmó la **versión 15 publicada** del lugar `108621602473142`, universo `10777463487`. Teléfonos y PC siguen habilitados, tablets deshabilitadas y visibilidad `PRIVATE`. Los 17 códigos fuente del modelo de Studio coincidían con la compilación canónica antes de publicar, sin objetos QA. No se cambiaron permisos ni audiencia y no se fusionó ningún PR. [Evidencia de publicación](evidence/controles-publicacion.json).
+
+Commit del código: `773c78d2138e81aa0106a9e304cc00bdf2dcec03`. [GitHub Actions aprobado](https://github.com/Pochonski/umbral-4/actions/runs/49966589291). [PR #6 en borrador](https://github.com/Pochonski/umbral-4/pull/6). Las dos personas deben salir de sus servidores antiguos y entrar juntas en uno nuevo para cargar esta versión.

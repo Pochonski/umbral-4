@@ -1,0 +1,109 @@
+{
+  "publishedVersion": 15,
+  "verifiedAtUtc": "2026-12-17T03:20:17.824Z",
+  "codeCommit": "773c78d2138e81aa0106a9e304cc00bdf2dcec03",
+  "canonicalSha256": "6be495400827ddcd9385bb2636914eb1c4d8b88adc7e6b43026cc70d937e5a72",
+  "history": {
+    "nextCursor": "version_2zwAAAaHs1CnvoTM",
+    "hasMore": false,
+    "placeVersions": [
+      {
+        "version": "15",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 1,
+        "isPublished": true,
+        "publishStatus": 1,
+        "hasNotes": false,
+        "createdTime": "2026-12-17T03:13:48.899Z",
+        "createdBy": 12011803732
+      },
+      {
+        "version": "10",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 1,
+        "isPublished": true,
+        "publishStatus": 2,
+        "hasNotes": false,
+        "createdTime": "2026-12-17T02:33:41.249Z",
+        "createdBy": 12011803732
+      },
+      {
+        "version": "7",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 2,
+        "isPublished": true,
+        "publishStatus": 2,
+        "hasNotes": false,
+        "createdTime": "2026-12-17T01:53:31.463Z",
+        "createdBy": 12011803732
+      },
+      {
+        "version": "5",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 2,
+        "isPublished": true,
+        "publishStatus": 2,
+        "hasNotes": false,
+        "createdTime": "2026-12-17T00:41:05.536Z",
+        "createdBy": 12011803732
+      },
+      {
+        "version": "3",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 2,
+        "isPublished": true,
+        "publishStatus": 2,
+        "hasNotes": false,
+        "createdTime": "2026-11-18T04:04:49.775Z",
+        "createdBy": 12011803732
+      }
+    ]
+  },
+  "universe": {
+    "path": "universes/10777463487",
+    "createTime": "2026-11-18T04:04:17.023Z",
+    "updateTime": "2026-12-17T00:58:33.015Z",
+    "displayName": "Pochonskii's Place: 11182026_1",
+    "description": "Umbral 4 es un juego competitivo multijugador: localiza rivales, lee el número de cuatro dígitos sobre su cabeza y escríbelo para eliminarlos. Muévete, aprovecha las coberturas y compite en tres mapas industriales. Alfa privada para pruebas con teclado y ratón.",
+    "user": "users/12011803732",
+    "visibility": "PRIVATE",
+    "voiceChatEnabled": true,
+    "ageRating": "AGE_RATING_UNSPECIFIED",
+    "desktopEnabled": true,
+    "mobileEnabled": true,
+    "tabletEnabled": false,
+    "consoleEnabled": false,
+    "vrEnabled": false,
+    "rootPlace": "universes/10777463487/places/108621602473142",
+    "templateRootPlace": ""
+  },
+  "scripts": 17,
+  "sourceMatches": 17,
+  "qaIncluded": false,
+  "ci": "https://github.com/Pochonski/umbral-4/actions/runs/49966589291",
+  "ciConclusion": "success",
+  "draftPr": "https://github.com/Pochonski/umbral-4/pull/6",
+  "merged": false,
+  "humanRetestPending": true,
+  "preferencesPersist": "session only"
+}
