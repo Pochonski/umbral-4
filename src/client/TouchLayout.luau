@@ -24,7 +24,7 @@ function Layout.place(profile, id, x, y, width, height)
     spec.x = math.clamp((x - 8) / math.max(1, width - w - 16), 0, 1)
     spec.y = math.clamp((y - 8) / math.max(1, height - h - 16), 0, 1)
 end
-function Layout.defaults(width, height)
+function Layout.defaults(width, height, compact)
     local profile = {opacity = .8, controls = {}}
     for _, id in Layout.ids do profile.controls[id] = {x = 0, y = 0, scale = 1} end
     local left = width - 178 - (if height < 306 then 94 else 12)
@@ -32,16 +32,22 @@ function Layout.defaults(width, height)
     for index, id in {"1", "2", "3", "4", "5", "6", "7", "8", "9", "erase", "0", "clear"} do
         Layout.place(profile, id, left + (index - 1) % 3 * 61, top + math.floor((index - 1) / 3) * 51, width, height)
     end
+    if compact then
+        local y=math.max(8,height-147-(if height<306 then 8 else 92))
+        for index,id in {"1","2","3","4","5"}do Layout.place(profile,id,left+(index-1)%3*61,y+math.floor((index-1)/3)*51,width,height)end
+        Layout.place(profile,"erase",left,y+102,width,height);Layout.place(profile,"clear",left+122,y+102,width,height)
+    end
     Layout.place(profile, "menu", 12, 8, width, height)
     Layout.place(profile, "joystick", 25, height - 70 - 50, width, height)
     Layout.place(profile, "jump", width - 82, height - 78, width, height)
     return profile
 end
-function Layout.overlap(profile, width, height)
-    for i, a in Layout.ids do
+function Layout.overlap(profile, width, height, activeIds)
+    local ids=activeIds or Layout.ids
+    for i, a in ids do
         local ax, ay, aw, ah = Layout.rect(profile, a, width, height)
-        for j = i + 1, #Layout.ids do
-            local b = Layout.ids[j]
+        for j = i + 1, #ids do
+            local b = ids[j]
             local bx, by, bw, bh = Layout.rect(profile, b, width, height)
             if ax < bx + bw - 1 and ax + aw > bx + 1 and ay < by + bh - 1 and ay + ah > by + 1 then return a, b end
         end

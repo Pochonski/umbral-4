@@ -1,3 +1,4 @@
+local ModeSelector=require(script.Parent.ModeSelector)
 -- Presentation only: queue membership and combat remain owned by Main and the server.
 local TweenService = game:GetService("TweenService")
 local GuiService = game:GetService("GuiService")
@@ -89,7 +90,7 @@ function Lobby.create(playerGui)
         NumberSequenceKeypoint.new(0, .15), NumberSequenceKeypoint.new(.5, .46), NumberSequenceKeypoint.new(1, 0),
     })})
     local safe = make("Frame", gui, {Name = "ZonaSegura", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1)})
-    local panel = frame(safe, "Terminal", 0, 0, 600, 500, steel)
+    local panel = frame(safe, "Terminal", 0, 0, 600, 560, steel)
     panel.AnchorPoint = Vector2.new(.5, .5)
     panel.Position = UDim2.fromScale(.5, .5)
     round(panel, 8)
@@ -97,7 +98,7 @@ function Lobby.create(playerGui)
     make("UIGradient", panel, {Rotation = 90,
         Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(193, 209, 222))})
     local scale = make("UIScale", panel, {})
-    local inner = frame(panel, "Marco", 8, 8, 584, 484, steel)
+    local inner = frame(panel, "Marco", 8, 8, 584, 544, steel)
     inner.BackgroundTransparency = 1
     round(inner, 5)
     border(inner, muted, .91)
@@ -111,7 +112,7 @@ function Lobby.create(playerGui)
     local badge = frame(panel, "Cuatro", 447, 105, 85, 74, amber)
     round(badge, 3)
     text(badge, "Numero", "4", 0, -2, 85, 78, 69, deep, Enum.Font.GothamBold, Enum.TextXAlignment.Center)
-    text(panel, "Premisa", "Lee su número. Escríbelo. Sobrevive.", 40, 188, 520, 27, 18, white,
+    text(panel, "Premisa", "Lee su código. Escríbelo. Sobrevive.", 40, 188, 520, 27, 18, white,
         Enum.Font.GothamMedium, Enum.TextXAlignment.Center)
     local status = frame(panel, "Estado", 40, 242, 520, 58, deep)
     round(status, 4)
@@ -129,13 +130,14 @@ function Lobby.create(playerGui)
         round(item, 4)
         return item
     end
-    local play = button("Jugar", "Jugar", 40, 320, 520, 60, true)
-    local how = button("ComoJugar", "Cómo jugar", 40, 394, 253, 46, false)
-    local settings = button("Ajustes", "Ajustes", 307, 394, 253, 46, false)
-    text(panel, "Controles", "TECLADO + RATÓN   /   4 DÍGITOS", 40, 462, 520, 18, 11, muted,
+    local play = button("Jugar", "Jugar", 40, 376, 520, 60, true)
+    local how = button("ComoJugar", "Cómo jugar", 40, 448, 253, 46, false)
+    local settings = button("Ajustes", "Ajustes", 307, 448, 253, 46, false)
+    text(panel, "Controles", "TECLADO + RATÓN   /   4 DÍGITOS", 40, 522, 520, 18, 11, muted,
         Enum.Font.RobotoMono, Enum.TextXAlignment.Center)
 
-    local view = {play = play, how = how, settings = settings, queue = queue, reduced = false}
+    local modeSelector=ModeSelector.create(panel);modeSelector.resize(40,310,520,50)
+    local view = {play = play, how = how, settings = settings, queue = queue, reduced = false, modeSelector=modeSelector}
     local refreshers = {}
     for _, item in {play, how, settings} do
         table.insert(refreshers, Lobby.buttonFeedback(item, function() return view.reduced end, item == play))
@@ -165,6 +167,9 @@ function Lobby.create(playerGui)
         for _, refresh in refreshers do refresh() end
     end
     function view.location(name) station.Text = string.upper(name) end
+    function view.mode(id)
+        panel.Controles.Text=if id=="symbols"then "TECLAS 1–5   /   3 SÍMBOLOS"else "TECLADO + RATÓN   /   4 DÍGITOS"
+    end
     local desktop = {}
     for _, item in panel:GetDescendants() do
         if item:IsA("GuiObject") then
@@ -180,16 +185,19 @@ function Lobby.create(playerGui)
             item.Position,item.Size=props.position,props.size
             if props.textSize then item.TextSize=props.textSize end
         end
-        panel.Size=UDim2.fromOffset(600,if touch then 304 else 500)
+        panel.Size=UDim2.fromOffset(600,if touch then 304 else 560)
         local function rect(item,x,y,w,h) item.Position=UDim2.fromOffset(x,y); item.Size=UDim2.fromOffset(w,h) end
+        modeSelector.resize(40,310,520,50)
         if touch then
             rect(inner,8,8,584,288)
-            rect(panel.Titulo,40,44,402,44); panel.Titulo.TextSize=42
-            rect(badge,447,45,85,42); rect(badge.Numero,0,-2,85,44); badge.Numero.TextSize=39
-            rect(panel.Premisa,40,91,520,22); panel.Premisa.TextSize=16
-            rect(status,40,119,520,38); rect(queue,18,0,484,38);queue.TextSize=14
-            rect(play,40,169,520,56)
-            rect(how,40,236,253,56); rect(settings,307,236,253,56)
+            rect(station,76,9,350,18);rect(panel.Identificador,445,9,115,18)
+            rect(panel.Titulo,40,31,402,42); panel.Titulo.TextSize=40
+            rect(badge,447,31,85,42); rect(badge.Numero,0,-2,85,44); badge.Numero.TextSize=39
+            rect(panel.Premisa,40,74,520,19); panel.Premisa.TextSize=14
+            rect(status,40,94,520,22); rect(queue,18,0,484,22);queue.TextSize=13
+            modeSelector.resize(40,120,520,52)
+            rect(play,40,176,520,56)
+            rect(how,40,240,253,56); rect(settings,307,240,253,56)
         end
         panel.Controles.Visible=not touch
         panel.SeparadorSuperior.Visible=not touch
@@ -204,7 +212,7 @@ function Lobby.create(playerGui)
             safe.Position = UDim2.fromOffset(topLeft.X, topLeft.Y)
             safe.Size = UDim2.new(1, -topLeft.X - bottomRight.X, 1, -topLeft.Y - bottomRight.Y)
             scale.Scale = math.min(1.2, viewport.Y / 720, math.max(.1, (viewport.X - topLeft.X - bottomRight.X - 48) / 600),
-                math.max(.1, (viewport.Y - topLeft.Y - bottomRight.Y - 48) / 500))
+                math.max(.1, (viewport.Y - topLeft.Y - bottomRight.Y - 48) / 560))
         end
     end
     return view

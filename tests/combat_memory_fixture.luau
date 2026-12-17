@@ -1,6 +1,10 @@
 -- Transport/poses are simulated; callbacks below are extracted unchanged from production.
 local Rules = require("../src/shared/Rules")
 local Config = require("../src/shared/Config")
+local Modes = require("../src/shared/Modes")
+local modeId="numbers"
+local codePool=Rules.newCodePool()
+local random={NextInteger=function(_,low) return low end}
 local clock = 100
 local function time() return clock end
 local roster, scores, codeIndex = {}, {}, {}
@@ -28,14 +32,16 @@ local RunService = {IsStudio = function() return false end}
 local debug = {profilebegin = function() end, profileend = function() end}
 local snapshot = function() end
 local finish = function() error("Unexpected round completion") end
+local queueSpawn=function(r)r.status="spawning"end
 local function record(id, code)
     local player = {UserId = id, DisplayName = "Player" .. id, Parent = Players}
     local r = {player = player, participating = true, status = "alive", lifeId = 3,
         protectedUntil = 0, humanoid = {Health = 100}, code = code, reveals = {},
         bucket = {tokens = 2, updated = clock}, sight = {}, inBounds = true,
-        lastSync = -math.huge}
+        lastSync = -math.huge, lastMode=-math.huge, modeChoice="numbers", codeRevision=0}
     roster[player] = r
     scores[id] = {userId = id, name = player.DisplayName, kills = 0, deaths = 0, left = false}
     codeIndex[code] = r
+    codePool.used[code]=true;codePool.active[code]=true
     return r
 end

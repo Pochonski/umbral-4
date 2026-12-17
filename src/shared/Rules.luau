@@ -10,19 +10,20 @@ export type Score = {
 }
 
 export type Bucket = { tokens: number, updated: number }
-export type CodePool = { used: {[string]: boolean}, nextFree: number }
-export type CodeGrant = { roundId: number, observerLifeId: number, lifeId: number, samples: number, learned: boolean }
+export type CodePool = { used: {[string]: boolean}, active: {[string]: boolean}, nextFree: number, capacity: number, encode: (number)->string }
+export type CodeGrant = { roundId: number, observerLifeId: number, lifeId: number, codeRevision: number, samples: number, learned: boolean }
 
-function Rules.knowsCode(grant: CodeGrant?, roundId: number, observerLifeId: number, targetLifeId: number): boolean
+function Rules.knowsCode(grant: CodeGrant?, roundId: number, observerLifeId: number, targetLifeId: number, revision: number?): boolean
     return grant ~= nil and grant.learned and grant.roundId == roundId
-        and grant.observerLifeId == observerLifeId and grant.lifeId == targetLifeId
+        and grant.observerLifeId == observerLifeId and grant.lifeId == targetLifeId and grant.codeRevision==(revision or 0)
 end
 
 -- Only server-validated sightings call this. Losing sight resets an incomplete
 -- observation, but never erases a code already learned during these two lives.
 function Rules.observeCode(grant: CodeGrant?, roundId: number, observerLifeId: number,
-    targetLifeId: number, visible: boolean, requiredSamples: number): (CodeGrant?, boolean)
-    if grant and (grant.roundId ~= roundId or grant.observerLifeId ~= observerLifeId or grant.lifeId ~= targetLifeId) then
+    targetLifeId: number, visible: boolean, requiredSamples: number, revision: number?): (CodeGrant?, boolean)
+    if grant and (grant.roundId ~= roundId or grant.observerLifeId ~= observerLifeId or grant.lifeId ~= targetLifeId
+        or grant.codeRevision~=(revision or 0)) then
         grant = nil
     end
     if not visible then
@@ -30,7 +31,7 @@ function Rules.observeCode(grant: CodeGrant?, roundId: number, observerLifeId: n
         return grant, false
     end
     local observed: CodeGrant = grant or {
-        roundId = roundId, observerLifeId = observerLifeId, lifeId = targetLifeId, samples = 0, learned = false,
+        roundId = roundId, observerLifeId = observerLifeId, lifeId = targetLifeId, codeRevision=revision or 0, samples = 0, learned = false,
     }
     observed.samples = math.min(observed.samples + 1, requiredSamples)
     local discovered = not observed.learned and observed.samples >= requiredSamples
@@ -42,28 +43,42 @@ function Rules.validCode(value: unknown): boolean
     return type(value) == "string" and #value == 4 and value:match("^[0-9]+$") ~= nil
 end
 
-function Rules.newCodePool(): CodePool
-    return { used = {}, nextFree = 0 }
+function Rules.newCodePool(capacity: number?, encode: ((number)->string)?): CodePool
+    return { used = {}, active = {}, nextFree = 0, capacity=capacity or 10000,
+        encode=encode or function(ordinal) return string.format("%04d",ordinal) end }
 end
 
 function Rules.drawCode(pool: CodePool, pick: (number, number) -> number): string?
+    local capacity=pool.capacity
     for _ = 1, 12 do
-        local code = string.format("%04d", pick(0, 9999))
+        local code = pool.encode(pick(0, capacity-1))
         if not pool.used[code] then
-            pool.used[code] = true
+            pool.used[code] = true;pool.active[code]=true
             return code
         end
     end
-    while pool.nextFree < 10000 do
-        local code = string.format("%04d", pool.nextFree)
+    while pool.nextFree < capacity do
+        local code = pool.encode(pool.nextFree)
         pool.nextFree += 1
         if not pool.used[code] then
-            pool.used[code] = true
+            pool.used[code] = true;pool.active[code]=true
+            return code
+        end
+    end
+    -- Three symbols have only 125 combinations. Recycle retired strings only
+    -- after trying the whole catalog, never a live player's code.
+    for ordinal=0,capacity-1 do
+        local code=pool.encode(ordinal)
+        if not pool.active[code] then
+            pool.used={};for active in pool.active do pool.used[active]=true end
+            pool.used[code]=true;pool.active[code]=true;pool.nextFree=0
             return code
         end
     end
     return nil
 end
+
+function Rules.releaseCode(pool: CodePool, code: string) pool.active[code]=nil end
 
 function Rules.consume(bucket: Bucket, now: number, rate: number, capacity: number): boolean
     bucket.tokens = math.min(capacity, bucket.tokens + math.max(0, now - bucket.updated) * rate)

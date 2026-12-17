@@ -13,6 +13,7 @@ def section(start, end):
 callbacks = "\n".join((
     section("local function revoke(", "local function finish("),
     section("local function die(", "local function placeCharacter("),
+    section("local function begin(", "local function reset("),
     section("local function hasGrant(", "local function addPlayer("),
     section("request.OnServerEvent:Connect(", "local nextSample = 0"),
 ))

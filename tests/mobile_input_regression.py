@@ -12,6 +12,7 @@ source = (root / "src/client/Main.client.luau").read_text(encoding="utf-8")
 callback = source[source.index("local function enterValue(digit)"):source.index("local combatContext = CombatBindings.create(view.touch")]
 prefix = '''
 local InputBuffer=require("../src/client/InputBuffer")
+local Modes=require("../src/shared/Modes")
 local Config={InputTimeout=2}
 local inputBuffer=InputBuffer.new(2)
 local state={phase="playing",participating=true,status="alive",protectedUntil=0,roundId=12,lifeId=9}
@@ -53,6 +54,14 @@ for _,mode in {"menu","focused","settings","controls","waiting","dead","spectato
         state.phase="playing";state.status="alive";state.participating=true;state.protectedUntil=0
     end)
 end
+test("symbol mode submits exactly three mapped keys",function()
+    state.modeId="symbols";code("123");assert(#sent==1 and sent[1].code=="ABC")
+    state.modeId="numbers"
+end)
+test("unavailable symbol keys do not erase a prefix",function()
+    state.modeId="symbols";enterValue("1");enterValue("9");assert(inputBuffer.value=="A")
+    state.modeId="numbers"
+end)
 print("PASS "..count.." shared mobile/keyboard regressions; physical input not simulated")
 '''
 if len(sys.argv) != 2:
