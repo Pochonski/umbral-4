@@ -1,0 +1,113 @@
+{
+  "codeCommit": "918a349b29ee849162b8f596a1dae75f875f45c2",
+  "branch": "gameplay/short-rounds-symbols",
+  "pr": "https://github.com/Pochonski/umbral-4/pull/7",
+  "sha256": "6a22223099573cc31be67281081680b06a39624a63fa46c691344434fa6934e9",
+  "artifact": "Umbral4-Modos-Codigos.rbxlx",
+  "productionInventory": {
+    "configProduction": true,
+    "qa": [],
+    "scripts": 20
+  },
+  "sourceSync": {
+    "canonicalScriptCount": 20,
+    "eachSourceComparedAndAsserted": true
+  },
+  "githubActions": "https://github.com/Pochonski/umbral-4/actions/runs/49980705346",
+  "history": {
+    "nextCursor": "version_2zwAAAaKBtF9HoTc",
+    "hasMore": true,
+    "placeVersions": [
+      {
+        "version": "21",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 1,
+        "isPublished": true,
+        "publishStatus": 1,
+        "hasNotes": false,
+        "createdTime": "2026-12-17T05:05:59.725Z",
+        "createdBy": 12011803732
+      },
+      {
+        "version": "16",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 1,
+        "isPublished": true,
+        "publishStatus": 2,
+        "hasNotes": false,
+        "createdTime": "2026-12-17T03:33:50.417Z",
+        "createdBy": 12011803732
+      },
+      {
+        "version": "15",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 1,
+        "isPublished": true,
+        "publishStatus": 2,
+        "hasNotes": false,
+        "createdTime": "2026-12-17T03:13:48.899Z",
+        "createdBy": 12011803732
+      },
+      {
+        "version": "10",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 1,
+        "isPublished": true,
+        "publishStatus": 2,
+        "hasNotes": false,
+        "createdTime": "2026-12-17T02:33:41.249Z",
+        "createdBy": 12011803732
+      },
+      {
+        "version": "7",
+        "title": null,
+        "description": null,
+        "contributors": [
+          12011803732
+        ],
+        "saveType": 2,
+        "isPublished": true,
+        "publishStatus": 2,
+        "hasNotes": false,
+        "createdTime": "2026-12-17T01:53:31.463Z",
+        "createdBy": 12011803732
+      }
+    ]
+  },
+  "universe": {
+    "path": "universes/10777463487",
+    "createTime": "2026-11-18T04:04:17.023Z",
+    "updateTime": "2026-12-17T00:58:33.015Z",
+    "displayName": "Pochonskii's Place: 11182026_1",
+    "description": "Umbral 4 es un juego competitivo multijugador: localiza rivales, lee el número de cuatro dígitos sobre su cabeza y escríbelo para eliminarlos. Muévete, aprovecha las coberturas y compite en tres mapas industriales. Alfa privada para pruebas con teclado y ratón.",
+    "user": "users/12011803732",
+    "visibility": "PRIVATE",
+    "voiceChatEnabled": true,
+    "ageRating": "AGE_RATING_UNSPECIFIED",
+    "desktopEnabled": true,
+    "mobileEnabled": true,
+    "tabletEnabled": false,
+    "consoleEnabled": false,
+    "vrEnabled": false,
+    "rootPlace": "universes/10777463487/places/108621602473142",
+    "templateRootPlace": ""
+  },
+  "humanTwoPlayerPlaytest": "pending",
+  "remoteSettingsChanged": false
+}

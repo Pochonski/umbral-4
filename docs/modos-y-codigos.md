@@ -55,3 +55,13 @@ Las pruebas CLI están en el workflow QA y en `tests/modes.luau`, `tests/mobile_
 Quedan pendientes la prueba con dos jugadores reales, lectura de símbolos durante movimiento, eliminaciones simultáneas con renovación inmediata y latencia entre dos rivales. La renovación puede invalidar un código que alguien estaba escribiendo justo cuando el objetivo consigue otra baja: es parte de la regla nueva y necesita evaluación de comodidad. No se forzaron dos procesos cliente con aproximadamente 4,7 GiB libres, dada la presión de memoria registrada antes. Ocho clientes y hardware modesto siguen pendientes. No hay mediciones comparables de FPS antes/después que permitan afirmar mejoras.
 
 El dispositivo y las calidades se restauraron; el perfil 3G heredado de Studio no se modificó y no se incluye en la experiencia. El playtest publicado debe empezar en un servidor nuevo.
+
+## Publicación privada y revisión
+
+La versión **21** se publicó el 16 de diciembre de 2026 a las 23:05 de Costa Rica (17 de diciembre, 05:05 UTC), conservando la visibilidad privada y el acceso móvil. El historial de Roblox devuelve `isPublished=true` y `publishStatus=1`. No se cambiaron permisos ni se fusionaron ramas. La versión publicada anterior era la 16.
+
+Código: `918a349b29ee849162b8f596a1dae75f875f45c2`. Antes de publicar se compararon los 20 Sources del lugar con la compilación canónica; se verificó que no hubiera QA y que Config conservara mínimo 2 y duración 120. El SHA-256 anterior corresponde al archivo local reproducible, no a una descarga de la versión alojada por Roblox.
+
+[PR #7 en borrador](https://github.com/Pochonski/umbral-4/pull/7), apilado sobre `fix/read-and-hide`. [GitHub Actions aprobado](https://github.com/Pochonski/umbral-4/actions/runs/49980705346). [Evidencia de publicación](evidence/modos-publicacion.json).
+
+Para jugar, ambos deben salir de los servidores anteriores y volver a entrar a [Umbral 4](https://www.roblox.com/games/108621602473142). Elegir el mismo modo antes de Jugar. Comprobar que una eliminación renueve el código del atacante, que el código retirado deje de servir y que el modo Símbolos acepte el tercer signo. Registrar dispositivo, modo, mapa y lo observado si ocurre un error. Esta validación humana sigue pendiente.
