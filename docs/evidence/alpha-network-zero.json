@@ -1,0 +1,270 @@
+{
+  "profile": "zero",
+  "done": true,
+  "result": "{\"ok\":true,\"clients\":[{\"enabledPlateFrames\":1236,\"errors\":[],\"frames\":8342,\"attackFeedbackMs\":[33.355700004904068,33.74729999632109,34.452100000635258,32.94080000341637,34.536400002252779],\"userId\":-2,\"rounds\":{\"1\":{\"previousCharacterRemoved\":true,\"revision\":1,\"mapId\":\"relevo\",\"spawnCount\":12,\"convergedAfterMs\":61.76900863647461,\"activeModels\":1,\"stateAt\":1797465306.266764,\"viewport\":\"687, 455\"},\"4\":{\"previousCharacterRemoved\":true,\"revision\":4,\"mapId\":\"relevo\",\"spawnCount\":12,\"convergedAfterMs\":9.284019470214844,\"activeModels\":1,\"stateAt\":1797465438.726222,\"viewport\":\"687, 396\"},\"3\":{\"previousCharacterRemoved\":true,\"revision\":3,\"mapId\":\"invernadero\",\"spawnCount\":12,\"convergedAfterMs\":8.013010025024414,\"activeModels\":1,\"stateAt\":1797465394.419241,\"viewport\":\"687, 396\"},\"2\":{\"previousCharacterRemoved\":true,\"revision\":2,\"mapId\":\"puerto\",\"spawnCount\":12,\"convergedAfterMs\":4.528999328613281,\"activeModels\":1,\"stateAt\":1797465350.153843,\"viewport\":\"687, 396\"}},\"echoMs\":[32.494999999471477,261.1098000052152,714.705700003833,255.5614000011701,207.09609999903479,45.736400003079328,185.97170000430197,98.22039999562549],\"voteClicks\":[{\"loading\":true,\"round\":1,\"mapId\":\"puerto\"},{\"loading\":true,\"round\":1,\"mapId\":\"invernadero\"},{\"loading\":true,\"round\":1,\"mapId\":\"puerto\"},{\"loading\":true,\"round\":2,\"mapId\":\"relevo\"},{\"loading\":false,\"round\":2,\"mapId\":\"invernadero\"},{\"loading\":false,\"round\":3,\"mapId\":\"relevo\"},{\"loading\":false,\"round\":3,\"mapId\":\"relevo\"}],\"transitionFrames\":3502,\"transitionFrameP95Ms\":17.87949912250042,\"human\":false,\"results\":{\"relevo\":\"ESTACI\u00f3N DE RELEVO\",\"puerto\":\"PUERTO DE CARGA\",\"invernadero\":\"INVERNADERO DE PROTOCOLO\"}},{\"enabledPlateFrames\":188,\"errors\":[],\"frames\":8031,\"attackFeedbackMs\":[],\"userId\":-1,\"rounds\":{\"1\":{\"previousCharacterRemoved\":true,\"revision\":1,\"mapId\":\"relevo\",\"spawnCount\":12,\"convergedAfterMs\":85.96682548522949,\"activeModels\":1,\"stateAt\":1797465308.136424,\"viewport\":\"689, 623\"},\"4\":{\"previousCharacterRemoved\":true,\"revision\":4,\"mapId\":\"relevo\",\"spawnCount\":12,\"convergedAfterMs\":8.887052536010743,\"activeModels\":1,\"stateAt\":1797465438.71089,\"viewport\":\"689, 623\"},\"3\":{\"previousCharacterRemoved\":true,\"revision\":3,\"mapId\":\"invernadero\",\"spawnCount\":12,\"convergedAfterMs\":6.334066390991211,\"activeModels\":1,\"stateAt\":1797465394.429455,\"viewport\":\"689, 623\"},\"2\":{\"previousCharacterRemoved\":true,\"revision\":2,\"mapId\":\"puerto\",\"spawnCount\":12,\"convergedAfterMs\":13.118982315063477,\"activeModels\":1,\"stateAt\":1797465350.150429,\"viewport\":\"689, 623\"}},\"echoMs\":[34.721199997875377,2430.241699999897,1968.7525000044844,710.2835999976378,217.04070000123466,80.92100000067149,58.92479999602074,68.27269999484997],\"voteClicks\":[{\"loading\":true,\"round\":1,\"mapId\":\"puerto\"},{\"loading\":true,\"round\":1,\"mapId\":\"invernadero\"},{\"loading\":true,\"round\":1,\"mapId\":\"puerto\"},{\"loading\":true,\"round\":2,\"mapId\":\"relevo\"},{\"loading\":false,\"round\":2,\"mapId\":\"invernadero\"},{\"loading\":false,\"round\":3,\"mapId\":\"relevo\"},{\"loading\":false,\"round\":3,\"mapId\":\"relevo\"}],\"transitionFrames\":3442,\"transitionFrameP95Ms\":17.99199916422367,\"human\":false,\"results\":{\"relevo\":\"ESTACI\u00f3N DE RELEVO\",\"puerto\":\"PUERTO DE CARGA\",\"invernadero\":\"INVERNADERO DE PROTOCOLO\"}}],\"checks\":[\"relevo: one complete arena, new avatars in bounds, old map/avatar removed\",\"relevo: code disclosure, server-confirmed elimination and respawn under test profile\",\"round boundary: real elimination leaves a respawn pending beyond round deadline\",\"missing: both production vote buttons submit while previews are in the expected state\",\"missing previews: changing vote moves counts instead of accumulating votes\",\"relevo \u2192 puerto: lobby avatars and 2 vote(s) before replacement\",\"puerto: one complete arena, new avatars in bounds, old map/avatar removed\",\"puerto: previous round attack cannot eliminate a current opponent\",\"puerto: code disclosure, server-confirmed elimination and respawn under test profile\",\"partial: both production vote buttons submit while previews are in the expected state\",\"puerto \u2192 invernadero: lobby avatars and 2 vote(s) before replacement\",\"invernadero: one complete arena, new avatars in bounds, old map/avatar removed\",\"invernadero: previous round attack cannot eliminate a current opponent\",\"invernadero: code disclosure, server-confirmed elimination and respawn under test profile\",\"complete: both production vote buttons submit while previews are in the expected state\",\"invernadero \u2192 relevo: lobby avatars and 2 vote(s) before replacement\",\"relevo: one complete arena, new avatars in bounds, old map/avatar removed\",\"relevo: previous round attack cannot eliminate a current opponent\",\"relevo: code disclosure, server-confirmed elimination and respawn under test profile\",\"2 client(s): no obsolete plates, no stale packet plate, no old avatars; all four rounds converged\"],\"clientCount\":2,\"human\":false,\"transitions\":[{\"serverVoteDeadline\":1797465346.650236,\"voteId\":1,\"to\":\"puerto\",\"from\":\"relevo\"},{\"serverVoteDeadline\":1797465390.932036,\"voteId\":2,\"to\":\"invernadero\",\"from\":\"puerto\"},{\"serverVoteDeadline\":1797465435.213322,\"voteId\":3,\"to\":\"relevo\",\"from\":\"invernadero\"}],\"opponentCombat\":true}",
+  "engineOk": true,
+  "parsed": {
+    "ok": true,
+    "clients": [
+      {
+        "enabledPlateFrames": 1236,
+        "errors": [],
+        "frames": 8342,
+        "attackFeedbackMs": [
+          33.355700004904065,
+          33.74729999632109,
+          34.452100000635255,
+          32.94080000341637,
+          34.536400002252776
+        ],
+        "userId": -2,
+        "rounds": {
+          "1": {
+            "previousCharacterRemoved": true,
+            "revision": 1,
+            "mapId": "relevo",
+            "spawnCount": 12,
+            "convergedAfterMs": 61.76900863647461,
+            "activeModels": 1,
+            "stateAt": 1797465306.266764,
+            "viewport": "687, 455"
+          },
+          "4": {
+            "previousCharacterRemoved": true,
+            "revision": 4,
+            "mapId": "relevo",
+            "spawnCount": 12,
+            "convergedAfterMs": 9.284019470214844,
+            "activeModels": 1,
+            "stateAt": 1797465438.726222,
+            "viewport": "687, 396"
+          },
+          "3": {
+            "previousCharacterRemoved": true,
+            "revision": 3,
+            "mapId": "invernadero",
+            "spawnCount": 12,
+            "convergedAfterMs": 8.013010025024414,
+            "activeModels": 1,
+            "stateAt": 1797465394.419241,
+            "viewport": "687, 396"
+          },
+          "2": {
+            "previousCharacterRemoved": true,
+            "revision": 2,
+            "mapId": "puerto",
+            "spawnCount": 12,
+            "convergedAfterMs": 4.528999328613281,
+            "activeModels": 1,
+            "stateAt": 1797465350.153843,
+            "viewport": "687, 396"
+          }
+        },
+        "echoMs": [
+          32.494999999471474,
+          261.1098000052152,
+          714.705700003833,
+          255.5614000011701,
+          207.09609999903478,
+          45.736400003079325,
+          185.97170000430197,
+          98.22039999562548
+        ],
+        "voteClicks": [
+          {
+            "loading": true,
+            "round": 1,
+            "mapId": "puerto"
+          },
+          {
+            "loading": true,
+            "round": 1,
+            "mapId": "invernadero"
+          },
+          {
+            "loading": true,
+            "round": 1,
+            "mapId": "puerto"
+          },
+          {
+            "loading": true,
+            "round": 2,
+            "mapId": "relevo"
+          },
+          {
+            "loading": false,
+            "round": 2,
+            "mapId": "invernadero"
+          },
+          {
+            "loading": false,
+            "round": 3,
+            "mapId": "relevo"
+          },
+          {
+            "loading": false,
+            "round": 3,
+            "mapId": "relevo"
+          }
+        ],
+        "transitionFrames": 3502,
+        "transitionFrameP95Ms": 17.87949912250042,
+        "human": false,
+        "results": {
+          "relevo": "ESTACI\u00f3N DE RELEVO",
+          "puerto": "PUERTO DE CARGA",
+          "invernadero": "INVERNADERO DE PROTOCOLO"
+        }
+      },
+      {
+        "enabledPlateFrames": 188,
+        "errors": [],
+        "frames": 8031,
+        "attackFeedbackMs": [],
+        "userId": -1,
+        "rounds": {
+          "1": {
+            "previousCharacterRemoved": true,
+            "revision": 1,
+            "mapId": "relevo",
+            "spawnCount": 12,
+            "convergedAfterMs": 85.96682548522949,
+            "activeModels": 1,
+            "stateAt": 1797465308.136424,
+            "viewport": "689, 623"
+          },
+          "4": {
+            "previousCharacterRemoved": true,
+            "revision": 4,
+            "mapId": "relevo",
+            "spawnCount": 12,
+            "convergedAfterMs": 8.887052536010742,
+            "activeModels": 1,
+            "stateAt": 1797465438.71089,
+            "viewport": "689, 623"
+          },
+          "3": {
+            "previousCharacterRemoved": true,
+            "revision": 3,
+            "mapId": "invernadero",
+            "spawnCount": 12,
+            "convergedAfterMs": 6.334066390991211,
+            "activeModels": 1,
+            "stateAt": 1797465394.429455,
+            "viewport": "689, 623"
+          },
+          "2": {
+            "previousCharacterRemoved": true,
+            "revision": 2,
+            "mapId": "puerto",
+            "spawnCount": 12,
+            "convergedAfterMs": 13.118982315063477,
+            "activeModels": 1,
+            "stateAt": 1797465350.150429,
+            "viewport": "689, 623"
+          }
+        },
+        "echoMs": [
+          34.721199997875374,
+          2430.241699999897,
+          1968.7525000044843,
+          710.2835999976378,
+          217.04070000123465,
+          80.92100000067148,
+          58.92479999602074,
+          68.27269999484997
+        ],
+        "voteClicks": [
+          {
+            "loading": true,
+            "round": 1,
+            "mapId": "puerto"
+          },
+          {
+            "loading": true,
+            "round": 1,
+            "mapId": "invernadero"
+          },
+          {
+            "loading": true,
+            "round": 1,
+            "mapId": "puerto"
+          },
+          {
+            "loading": true,
+            "round": 2,
+            "mapId": "relevo"
+          },
+          {
+            "loading": false,
+            "round": 2,
+            "mapId": "invernadero"
+          },
+          {
+            "loading": false,
+            "round": 3,
+            "mapId": "relevo"
+          },
+          {
+            "loading": false,
+            "round": 3,
+            "mapId": "relevo"
+          }
+        ],
+        "transitionFrames": 3442,
+        "transitionFrameP95Ms": 17.99199916422367,
+        "human": false,
+        "results": {
+          "relevo": "ESTACI\u00f3N DE RELEVO",
+          "puerto": "PUERTO DE CARGA",
+          "invernadero": "INVERNADERO DE PROTOCOLO"
+        }
+      }
+    ],
+    "checks": [
+      "relevo: one complete arena, new avatars in bounds, old map/avatar removed",
+      "relevo: code disclosure, server-confirmed elimination and respawn under test profile",
+      "round boundary: real elimination leaves a respawn pending beyond round deadline",
+      "missing: both production vote buttons submit while previews are in the expected state",
+      "missing previews: changing vote moves counts instead of accumulating votes",
+      "relevo \u2192 puerto: lobby avatars and 2 vote(s) before replacement",
+      "puerto: one complete arena, new avatars in bounds, old map/avatar removed",
+      "puerto: previous round attack cannot eliminate a current opponent",
+      "puerto: code disclosure, server-confirmed elimination and respawn under test profile",
+      "partial: both production vote buttons submit while previews are in the expected state",
+      "puerto \u2192 invernadero: lobby avatars and 2 vote(s) before replacement",
+      "invernadero: one complete arena, new avatars in bounds, old map/avatar removed",
+      "invernadero: previous round attack cannot eliminate a current opponent",
+      "invernadero: code disclosure, server-confirmed elimination and respawn under test profile",
+      "complete: both production vote buttons submit while previews are in the expected state",
+      "invernadero \u2192 relevo: lobby avatars and 2 vote(s) before replacement",
+      "relevo: one complete arena, new avatars in bounds, old map/avatar removed",
+      "relevo: previous round attack cannot eliminate a current opponent",
+      "relevo: code disclosure, server-confirmed elimination and respawn under test profile",
+      "2 client(s): no obsolete plates, no stale packet plate, no old avatars; all four rounds converged"
+    ],
+    "clientCount": 2,
+    "human": false,
+    "transitions": [
+      {
+        "serverVoteDeadline": 1797465346.650236,
+        "voteId": 1,
+        "to": "puerto",
+        "from": "relevo"
+      },
+      {
+        "serverVoteDeadline": 1797465390.932036,
+        "voteId": 2,
+        "to": "invernadero",
+        "from": "puerto"
+      },
+      {
+        "serverVoteDeadline": 1797465435.213322,
+        "voteId": 3,
+        "to": "relevo",
+        "from": "invernadero"
+      }
+    ],
+    "opponentCombat": true
+  }
+}

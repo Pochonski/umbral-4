@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-16",
+  "universeId": 10777463487,
+  "placeId": 108621602473142,
+  "method": "GET",
+  "endpoint": "/cloud/v2/universes/10777463487/places/108621602473142",
+  "scopes": ["universe.place:read"],
+  "result": "Could not acquire an Open Cloud access token: Scope 'universe.place:read' has not been granted.",
+  "currentCapacityVerified": false,
+  "remoteChanges": false,
+  "historicalCapacity": {"date": "2026-11-18", "maxPlayers": 50, "isCurrentEvidence": false},
+  "recommendation": "Read current capacity using authorized access; if above eight, request approval to lower it. No queue redesign."
+}

@@ -1,0 +1,7 @@
+{
+  "expectedFailure": true,
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "C:/Users/Joseph Fonseca/AppData/Local/Temp/umbral-vote-baseline-bmhn2bmx/tests/vote-regression-kj67v5z_.luau:30: Preview loading prevented vote\nstacktrace:\n[C] function assert\nC:/Users/Joseph Fonseca/AppData/Local/Temp/umbral-vote-baseline-bmhn2bmx/tests/vote-regression-kj67v5z_.luau:30\nC:/Users/Joseph Fonseca/AppData/Local/Temp/umbral-vote-baseline-bmhn2bmx/tests/vote-regression-kj67v5z_.luau:24 function test\nC:/Users/Joseph Fonseca/AppData/Local/Temp/umbral-vote-baseline-bmhn2bmx/tests/vote-regression-kj67v5z_.luau:26\nTraceback (most recent call last):\n  File \"C:\\Users\\JOSEPH~1\\AppData\\Local\\Temp\\umbral-vote-baseline-bmhn2bmx\\tests\\client_vote_regression.py\", line 78, in <module>\n    subprocess.run([sys.argv[1], str(fixture)], cwd=root, check=True)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['C:\\\\Users\\\\Joseph Fonseca\\\\Documents\\\\Codex\\\\2026-11-16\\\\ay-dame-a-configurar-roblox-studio\\\\work\\\\umbral-tools\\\\luau\\\\luau.exe', 'C:\\\\Users\\\\Joseph Fonseca\\\\AppData\\\\Local\\\\Temp\\\\umbral-vote-baseline-bmhn2bmx\\\\tests\\\\vote-regression-kj67v5z_.luau']' returned non-zero exit status 1.\n",
+  "baselineCommit": "ac26f24"
+}
