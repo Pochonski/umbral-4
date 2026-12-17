@@ -1,0 +1,17 @@
+{
+  "codeCommit": "1d122ce49c3bfb6c95a0fc930a46a69bbf9d1b91",
+  "branch": "maps/puerto-invernadero",
+  "file": "Umbral4-Alfa-Privada.rbxlx",
+  "sha256": "f55ce9d786dc0e300dd5d385c76df8a5ab5b78257316f595cc16f2ef1e910176",
+  "scriptCount": 12,
+  "qaIncluded": false,
+  "rojo": "7.7.1",
+  "luau": "0.747",
+  "maps": [
+    "relevo",
+    "puerto",
+    "invernadero"
+  ],
+  "publishedThisStage": false,
+  "note": "Later evidence/documentation commits may change HEAD without changing this compiled source."
+}

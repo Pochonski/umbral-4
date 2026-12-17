@@ -1,0 +1,106 @@
+{
+  "compiledFiles": 42,
+  "pureTests": 17,
+  "clientVoteTests": 7,
+  "allPassed": true,
+  "mapsIdenticalAfterNormalization": true,
+  "checks": [
+    {
+      "name": "Compile Luau",
+      "exitCode": 0,
+      "stdout": "Compiled 4 KLOC into 240 KB bytecode (read 0.01s, parse 0.00s, compile 0.01s)\n",
+      "stderr": ""
+    },
+    {
+      "name": "Analyze pure modules",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "rules",
+      "exitCode": 0,
+      "stdout": "PASS codes preserve leading zeroes and reject malformed remote values\nPASS a collision never reuses a code in the same round\nPASS a depleted code pool fails without giving out a duplicate\nPASS burst has two attempts and refills at two per second\nPASS round goals cover the intended population bands\nPASS a score tie shares first place and ignores departures\nPASS a round without eligible participants has no winner\nPASS 7 rule tests\n",
+      "stderr": ""
+    },
+    {
+      "name": "input_buffer",
+      "exitCode": 0,
+      "stdout": "PASS the fourth digit sends once and clears the editable buffer\nPASS backspace corrects a pending digit and preserves leading zeroes\nPASS a new key cannot complete an expired entry between HUD updates\nPASS clearing on focus change drops the partial attack\n",
+      "stderr": ""
+    },
+    {
+      "name": "map_vote",
+      "exitCode": 0,
+      "stdout": "PASS current map cannot be offered or selected\nPASS ballot generation and malformed options are rejected\nPASS one vote can change without accumulating votes\nPASS departures and unready remove votes\nPASS a strict majority wins independently of the random selector\nPASS a tie and abstention select only permitted alternatives\nPASS 6 map vote tests\n",
+      "stderr": ""
+    },
+    {
+      "name": "Client vote regression",
+      "exitCode": 0,
+      "stdout": "PASS vote works with missing folder\nPASS vote works with partial model\nPASS vote works with preparing preview\nPASS vote can change before either preview is ready\nPASS preview completion does not change vote identity\nPASS unready and non-voting states do not send\nPASS server still rejects invalid ballot generation and option\nPASS 7 client vote regressions (callback + rules, no GUI/input simulation)\n",
+      "stderr": ""
+    },
+    {
+      "name": "Map integrity",
+      "exitCode": 0,
+      "stdout": "{\n  \"structural\": \"PASS\",\n  \"relevoUnchanged\": true,\n  \"maps\": {\n    \"PuertoDeCarga\": {\n      \"parts\": 278,\n      \"spawns\": 12,\n      \"localLights\": 2,\n      \"sha256\": \"dfce5efc5c25508daa2ca55a60e77637251caf083532a23862cba666b56d0ece\"\n    },\n    \"InvernaderoDeProtocolo\": {\n      \"parts\": 264,\n      \"spawns\": 12,\n      \"localLights\": 4,\n      \"sha256\": \"5c01d925af1e4540fe974a7d6d125cfcc1c2b9926a84259729290f0fcb688455\"\n    }\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "Preview integrity",
+      "exitCode": 0,
+      "stdout": "PASS EstacionDeRelevo: 240 native parts, matching source, complete metadata, camera and query flags\nPASS PuertoDeCarga: 240 native parts, matching source, complete metadata, camera and query flags\nPASS InvernaderoDeProtocolo: 238 native parts, matching source, complete metadata, camera and query flags\n",
+      "stderr": ""
+    },
+    {
+      "name": "Regenerate new maps",
+      "exitCode": 0,
+      "stdout": "PuertoDeCarga: 278 parts\nInvernaderoDeProtocolo: 264 parts\n",
+      "stderr": ""
+    },
+    {
+      "name": "Regenerate previews",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "Preserve Relevo",
+      "exitCode": 0,
+      "stdout": "Verified 123 identical physics/query/touch volumes\nVerified 14 identical arena markers\nVerified 389 identical relief volumes\nNon-interactive anchored parts: 369 -> 369\nVisible non-colliding relief included in raycasts: 389 -> 389\n",
+      "stderr": ""
+    },
+    {
+      "name": "Umbral4-Alfa-Privada",
+      "exitCode": 0,
+      "stdout": "Building project 'Umbral 4'\nBuilt project to Umbral4-Alfa-Privada.rbxlx\n",
+      "stderr": ""
+    },
+    {
+      "name": "Umbral4-Alfa-Rebuild",
+      "exitCode": 0,
+      "stdout": "Building project 'Umbral 4'\nBuilt project to Umbral4-Alfa-Rebuild.rbxlx\n",
+      "stderr": ""
+    },
+    {
+      "name": "Script sync",
+      "exitCode": 0,
+      "stdout": "Created sourcemap at C:\\Users\\Joseph Fonseca\\Documents\\Codex\\2026-11-16\\ay-dame-a-configurar-roblox-studio\\outputs\\alpha-privada-2026-12-16\\sync.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "Release integrity",
+      "exitCode": 0,
+      "stdout": "Verified 12 scripts, 12 spawn markers and no QA instances\nVerified two complete map templates and three bounded native previews\nSHA-256 f55ce9d786dc0e300dd5d385c76df8a5ab5b78257316f595cc16f2ef1e910176\n",
+      "stderr": ""
+    },
+    {
+      "name": "Transition QA build",
+      "exitCode": 0,
+      "stdout": "Building project 'Umbral 4'\nBuilt project to Umbral4-Alfa-QA.rbxlx\n",
+      "stderr": ""
+    }
+  ],
+  "releaseSha256": "f55ce9d786dc0e300dd5d385c76df8a5ab5b78257316f595cc16f2ef1e910176"
+}
